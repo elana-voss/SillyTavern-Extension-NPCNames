@@ -147,3 +147,30 @@ first | spanish | Abi | ambiguous | name-dataset MX | child,youngAdult,adult | m
 first | spanish | Nani | ambiguous | name-dataset ES | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
 first | spanish | Cristi | ambiguous | name-dataset ES | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
 first | spanish | Coco | ambiguous | name-dataset MX | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Debo | ambiguous | name-dataset AR | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Tata | ambiguous | name-dataset CO | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Natu | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | unremarkable | uncommon | sliceOfLife | -
+first | spanish | Joa | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Vicen | ambiguous | name-dataset ES | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Aby | ambiguous | name-dataset MX | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Flori | ambiguous | name-dataset ES | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | floral
+first | spanish | Anel | ambiguous | name-dataset MX | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Matu | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Pitu | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Ady | ambiguous | name-dataset MX | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Sele | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Berna | ambiguous | name-dataset MX | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Mane | ambiguous | name-dataset MX | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Chiqui | ambiguous | name-dataset AR | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Agu | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Pelu | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | unremarkable | uncommon | sliceOfLife | -
+first | spanish | Ary | ambiguous | name-dataset MX | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Nery | ambiguous | name-dataset MX | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Toti | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Poli | ambiguous | name-dataset AR | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Oli | ambiguous | name-dataset MX | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Yona | ambiguous | name-dataset AR | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Nené | ambiguous | Wikidata | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Arly | ambiguous | Wikidata | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Reny | ambiguous | Wikidata | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Cruz de Jesús | ambiguous | Wikidata | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | religious
