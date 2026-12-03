@@ -450,3 +450,246 @@ icelandic/5 | Davíð | men | male name | control | male
 icelandic/6 | Vinjar | men | male, rare | control | male
 icelandic/7 | Karkur | unknown | cannot confirm it is in use | ambiguous | ambiguous
 icelandic/8 | Elísabet | women | female name | control | female
+# The second pass, the eight cultures without a confirmed one: numbers with b.
+chinese/b1 | Lin | both | 林 both, 琳 women, 麟 霖 men | new | -
+chinese/b2 | Qianhui | women | female; characters not shown | control | female
+chinese/b3 | Chunyu | both | 春雨 borne by both; less sure | new | -
+chinese/b4 | Rong | both | 榮 men mostly, 蓉 women | new | -
+chinese/b5 | Ya-ting | women | female name | control | female
+chinese/b6 | Yanfen | women | female name | control | female
+chinese/b7 | Nan | both | 楠 given to both sexes | new | -
+chinese/b8 | Rui | both | 瑞 銳 睿 men, 蕊 芮 women | new | -
+chinese/b9 | Bīnbīn | both | 彬彬 given to both sexes | new | -
+chinese/b10 | Qun | both | 群 given to both sexes | new | -
+chinese/b11 | Ran | both | 然 given to both sexes | new | -
+chinese/b12 | Tai | unknown | 台 alone is rare; sex unverified | ambiguous | ambiguous
+german/b1 | Dagmar | women | female name | control | female
+german/b2 | Otti | short form | short for Ottilie, Otto | new | -
+german/b3 | Flo | short form | short for Florian, Florentine | new | -
+german/b4 | Domi | short form | short for Dominik, Dominique | new | -
+german/b5 | Friedel | both | registered for men and women, older | new | -
+german/b6 | Michi | short form | short for Michael, Michaela | new | -
+german/b7 | Nicola | women | female in German use; male rare | new | -
+german/b8 | Petzi | short form | nickname | new | -
+german/b9 | Didi | short form | nickname of Dieter | new | -
+german/b10 | Daniel | men | male name | control | male
+german/b11 | Hansi | short form | pet form of Hans, Johanna | new | -
+german/b12 | Pauli | short form | pet form of Paul, Paula | new | -
+german/b13 | Nikola | both | women and men in Germany; less sure | new | -
+german/b14 | Dani | short form | short for Daniel, Daniela | new | -
+german/b15 | Lou | both | given to girls and boys; less sure | new | -
+german/b16 | Oli | short form | short for Oliver | new | -
+german/b17 | Chrisi | short form | short for Christian, Christina | new | -
+german/b18 | Jan | men | male name | control | male
+german/b19 | Geri | short form | short for Gerhard, Gerald | new | -
+german/b20 | Manu | short form | short for Manuel, Manuela | new | -
+german/b21 | Ulli | short form | short for Ulrich, Ulrike | new | -
+german/b22 | Herbert | men | male name | control | male
+german/b23 | Jona | both | boys mostly, girls too | new | -
+german/b24 | Jo | short form | short for Joachim, Josef, Johanna | new | -
+german/b25 | Kay | men | male in Germany; female Kay rare | new | -
+german/b26 | Friedl | both | Austrian, both; near a pet form; less sure | new | -
+german/b27 | Alwine | women | female name | control | female
+german/b28 | Kim | women | female mostly; male bearers few | new | -
+german/b29 | Sigi | short form | short for Siegfried, Sieglinde | new | -
+german/b30 | Gernot | men | male name | control | male
+german/b31 | Kris | short form | short for Kristian, Kristina | new | -
+german/b32 | Maxi | women | given to girls; boys' is short; less sure | new | -
+german/b33 | Niki | short form | short for Nikolaus, Nicole | new | -
+german/b34 | Bernd | men | male name | control | male
+german/b35 | Sonja | women | female name | control | female
+german/b36 | Conny | short form | short for Cornelia, Konrad, Cornelius | ambiguous | ambiguous
+german/b37 | Steff | short form | short for Stefan, Stefanie | new | -
+german/b38 | Berni | short form | short for Bernhard, Bernadette | new | -
+german/b39 | Ronni | short form | spelling of Ronny, pet form | new | -
+ghanaian/b1 | Selasi | both | Ewe; given to both sexes | new | -
+ghanaian/b2 | Nii | men | Ga male name and title | control | male
+ghanaian/b3 | Promise | both | English virtue name, both; less sure | new | -
+ghanaian/b4 | Makafui | both | Ewe; given to both sexes | new | -
+ghanaian/b5 | Dela | both | Ewe, both; less sure | new | -
+ghanaian/b6 | Mawuena | both | Ewe; given to both sexes | new | -
+ghanaian/b7 | Sena | both | Ewe; given to both sexes | new | -
+ghanaian/b8 | Nhana | not a name | stylised spelling of Nana | new | -
+ghanaian/b9 | Ransford | men | male name | control | male
+ghanaian/b10 | Fortune | both | English virtue name, both; less sure | new | -
+ghanaian/b11 | Eyram | both | Ewe; given to both sexes | new | -
+ghanaian/b12 | Nhanha | not a name | stylised spelling of Nana | new | -
+ghanaian/b13 | Kwasi | men | Akan male day name | control | male
+ghanaian/b14 | Nharna | not a name | stylised spelling of Nana | new | -
+ghanaian/b15 | Piesie | both | Akan firstborn name, both; less sure | new | -
+ghanaian/b16 | Forgive | unknown | exists; use by sex unverified | new | -
+ghanaian/b17 | Afua | women | Akan female day name | control | female
+ghanaian/b18 | Seyram | both | Ewe; given to both sexes | new | -
+ghanaian/b19 | Elorm | both | Ewe; given to both sexes | new | -
+ghanaian/b20 | Nana | both | Akan name and title, both | held | female
+ghanaian/b21 | Delali | both | Ewe; given to both sexes | new | -
+ghanaian/b22 | Kwabena | men | Akan male day name | control | male
+ghanaian/b23 | Kafui | both | Ewe; given to both sexes | new | -
+icelandic/b1 | Páll | men | male name | control | male
+icelandic/b2 | Friðlín | unknown | cannot confirm it is in use | ambiguous | ambiguous
+icelandic/b3 | Drauma | unknown | cannot confirm it is in use | ambiguous | ambiguous
+icelandic/b4 | Viglín | unknown | cannot confirm it is in use | ambiguous | ambiguous
+icelandic/b5 | Davíð | men | male name | control | male
+icelandic/b6 | Karkur | unknown | cannot confirm it is in use | ambiguous | ambiguous
+icelandic/b7 | Elísabet | women | female name | control | female
+japanese/b1 | Naoki | men | male name | control | male
+japanese/b2 | Rui | both | 塁 類 men, 留衣 women | new | -
+japanese/b3 | Yu | both | 優 and others, both sexes | held | female
+japanese/b4 | Atsushi | men | male name | control | male
+japanese/b5 | Masumi | both | 真澄 both, 真寿美 women | new | -
+japanese/b6 | Nao | both | women mostly; 直 men | held | female
+japanese/b7 | Kaname | both | 要; men mostly, women too | new | -
+japanese/b8 | Iori | both | 伊織 given to both sexes | new | -
+japanese/b9 | Izumi | both | 泉 given to both sexes | new | -
+japanese/b10 | Hikaru | both | 光 given to both sexes | held | male
+japanese/b11 | Rin | both | 凛 women mostly, men too | held | female
+japanese/b12 | Hijiri | both | 聖 given to both sexes | new | -
+japanese/b13 | Toru | men | male name | control | male
+japanese/b14 | Masami | both | 正己 men, 雅美 women | new | -
+japanese/b15 | Kazuhiro | men | male name | control | male
+japanese/b16 | Tsubasa | both | 翼; men mostly, women too | new | -
+japanese/b17 | Rei | both | 玲 given to both sexes | new | -
+japanese/b18 | Shohei | men | male name | control | male
+japanese/b19 | Mahiro | both | both whatever the characters | new | -
+japanese/b20 | Toshimi | both | men and women by character; less sure | new | -
+japanese/b21 | Chiaki | both | women mostly, men too | new | -
+japanese/b22 | Hinata | both | given to both sexes | held | female
+japanese/b23 | Junko | women | female name | control | female
+japanese/b24 | Hiroshi | men | male name | control | male
+japanese/b25 | Yuu | both | same name as Yu; both | new | -
+japanese/b26 | Juri | women | 朱里 樹里 are female | new | -
+japanese/b27 | Mutsumi | both | 睦 both, 睦美 women | new | -
+japanese/b28 | Yuuki | both | Yūki, both by character | new | -
+japanese/b29 | Kei | both | men mostly, women too | held | male
+japanese/b30 | Kenichi | men | male name | control | male
+japanese/b31 | Hitomi | women | female name | control | female
+japanese/b32 | Mitsuki | both | 美月 women, 光希 both | new | -
+japanese/b33 | Shion | both | given to both sexes | new | -
+japanese/b34 | Rio | women | female mostly; male bearers few | new | -
+japanese/b35 | Misao | both | 操 given to both sexes | new | -
+japanese/b36 | Akira | both | men mostly; 晶 women too | held | male
+japanese/b37 | Yuki | both | 裕貴 men, 由貴 由紀 women | held | female
+japanese/b38 | Aki | women | female; male bearers few | held | male
+japanese/b39 | Teru | unknown | no characters; mostly short for Teru- names | new | -
+japanese/b40 | Tomo | both | 友 知; also a short form; less sure | new | -
+japanese/b41 | Haru | both | 陽 晴 春 遥, both sexes | new | -
+japanese/b42 | Mami | women | female name | control | female
+japanese/b43 | Ren | both | 蓮; boys mostly, girls too; less sure | new | -
+japanese/b44 | Aoi | both | 葵 women mostly, 蒼 碧 men | new | -
+japanese/b45 | Shinobu | both | 忍 given to both sexes | new | -
+japanese/b46 | Hidemi | both | men and women by character | new | -
+japanese/b47 | Asahi | both | men mostly; women too, less sure | new | -
+japanese/b48 | Mirai | both | 未来 given to both sexes | new | -
+japanese/b49 | Sora | both | 空 given to both sexes | new | -
+nigerian/b1 | Ofo | unknown | Igbo word; use as name unverified | ambiguous | ambiguous
+nigerian/b2 | Favour | both | women mostly, men too | new | -
+nigerian/b3 | Gift | both | women mostly, men too | new | -
+nigerian/b4 | Chidera | both | Igbo; given to both sexes | new | -
+nigerian/b5 | Uzoma | both | Igbo; given to both sexes | new | -
+nigerian/b6 | Divine | both | given to both sexes | new | -
+nigerian/b7 | Love | women | female in Nigeria; less sure | new | -
+nigerian/b8 | Osas | short form | short for Osasere, Osasumwen and others | new | -
+nigerian/b9 | Precious | both | given to both sexes | new | -
+nigerian/b10 | Uchechukwu | both | Igbo; given to both sexes | new | -
+nigerian/b11 | Promise | both | given to both sexes | new | -
+nigerian/b12 | Happy | both | given to both; less sure | new | -
+nigerian/b13 | Chukwudi | men | Igbo male name | control | male
+nigerian/b14 | Folake | women | Yoruba female name | control | female
+nigerian/b15 | Ifeoma | women | Igbo female name | control | female
+nigerian/b16 | Ugo | both | Igbo, both; also short form; less sure | new | -
+nigerian/b17 | Obiajulu | both | Igbo; given to both sexes | new | -
+nigerian/b18 | Miracle | both | given to both sexes | new | -
+nigerian/b19 | Adebayo | men | Yoruba male name | control | male
+nigerian/b20 | Dauda | men | Hausa male name | control | male
+nigerian/b21 | Endurance | both | given to both sexes | new | -
+nigerian/b22 | Chi | short form | short for names beginning Chi- | new | -
+portuguese/b1 | Cris | short form | short for Cristina, Cristiano | new | -
+portuguese/b2 | Nene | short form | nickname | new | -
+portuguese/b3 | Juraci | both | Brazilian; given to both sexes | new | -
+portuguese/b4 | Darci | both | Brazilian; given to both sexes | new | -
+portuguese/b5 | Fran | short form | short for Francisca, Francisco | new | -
+portuguese/b6 | Alexandre | men | male name | control | male
+portuguese/b7 | Regi | short form | short for Reginaldo, Regina | new | -
+portuguese/b8 | Alcione | both | women mostly; men too, less sure | new | -
+portuguese/b9 | Nadir | both | Brazilian; given to both sexes | new | -
+portuguese/b10 | Ju | short form | short for Juliana, Júlia | new | -
+portuguese/b11 | Bruna | women | female name | control | female
+portuguese/b12 | Dani | short form | short for Daniel, Daniela | new | -
+portuguese/b13 | Adri | short form | short for Adriana, Adriano | new | -
+portuguese/b14 | Valério | men | male name | control | male
+portuguese/b15 | Larissa | women | female name | control | female
+portuguese/b16 | Rosario | not a name | part of Maria do Rosário; Spanish spelling | new | -
+portuguese/b17 | Cléo | women | female; from Cleonice, given too; less sure | new | -
+portuguese/b18 | Duda | short form | nickname of Eduardo, Eduarda | new | -
+spanish/b1 | Francisco José | men | male double name | control | male
+spanish/b2 | Natu | short form | nickname | new | -
+spanish/b3 | Fran | short form | short for Francisco, Francisca | new | -
+spanish/b4 | Lau | short form | short for Laura, Lautaro | new | -
+spanish/b5 | Fátima | women | female name | control | female
+spanish/b6 | Rosario | women | female; male bearers few | new | -
+spanish/b7 | Tata | short form | nickname | new | -
+spanish/b8 | Reny | unknown | do not know this form | new | -
+spanish/b9 | Wilfrido | men | male name | control | male
+spanish/b10 | Maxi | short form | short for Maximiliano | new | -
+spanish/b11 | Pitu | short form | nickname | new | -
+spanish/b12 | Adri | short form | short for Adrián, Adriana | new | -
+spanish/b13 | Dany | short form | short for Daniel, Daniela | new | -
+spanish/b14 | Bryan | men | male name | control | male
+spanish/b15 | Cristi | short form | short for Cristina, Cristian | new | -
+spanish/b16 | Dani | short form | short for Daniel, Daniela | new | -
+spanish/b17 | Vicen | short form | short for Vicente, Vicenta | new | -
+spanish/b18 | Ascensión | women | female name | control | female
+spanish/b19 | Aguus | not a name | stretched spelling of nickname Agus | new | -
+spanish/b20 | Maty | short form | short for Matías, Matilde | new | -
+spanish/b21 | Arly | unknown | do not know its use | new | -
+spanish/b22 | Jona | short form | short for Jonatan | new | -
+spanish/b23 | Ale | short form | short for Alejandro, Alejandra | new | -
+spanish/b24 | Mati | short form | short for Matías, Matilde | new | -
+spanish/b25 | Pedro | men | male name | control | male
+spanish/b26 | Aguss | not a name | stretched spelling of nickname Agus | new | -
+spanish/b27 | Sele | short form | short for Selena, Celeste | new | -
+spanish/b28 | Luis | men | male name | control | male
+spanish/b29 | Nery | both | men mostly, women too; less sure | new | -
+spanish/b30 | Mario | men | male name | control | male
+spanish/b31 | Naza | short form | short for Nazareno, Nazarena | new | -
+spanish/b32 | Agu | short form | short for Agustín, Agustina | new | -
+spanish/b33 | Joa | short form | short for Joaquín, Joana | new | -
+spanish/b34 | Poli | short form | nickname | new | -
+spanish/b35 | Chiqui | short form | nickname | new | -
+spanish/b36 | Amaro | men | male; also a surname | control | male
+spanish/b37 | Cele | short form | short for Celeste, Celestino | new | -
+spanish/b38 | Fer | short form | short for Fernando, Fernanda | new | -
+spanish/b39 | Anto | short form | short for Antonella, Antonio | new | -
+spanish/b40 | Karol | women | female in Latin America | new | -
+spanish/b41 | Aby | short form | short for Abigail | new | -
+spanish/b42 | Oli | short form | short for Olivia, Oliver | new | -
+spanish/b43 | Francisco | men | male name | control | male
+spanish/b44 | Vicente | men | male name | control | male
+spanish/b45 | Cruz de Jesús | unknown | rare compound; sex unverified | new | -
+spanish/b46 | More | short form | short for Morena | new | -
+spanish/b47 | Ary | short form | short form; less sure | new | -
+spanish/b48 | Anel | women | Mexican female name; less sure | new | -
+spanish/b49 | Cruz | both | traditional name for both sexes | new | -
+spanish/b50 | Bernabé | men | male name | control | male
+spanish/b51 | Ari | short form | short for Ariel, Ariana | new | -
+spanish/b52 | Pelu | short form | nickname | new | -
+spanish/b53 | Ady | short form | short for Adriana, Adrián | new | -
+spanish/b54 | Dami | short form | short for Damián | new | -
+spanish/b55 | Nani | short form | nickname | new | -
+spanish/b56 | Coco | short form | nickname | new | -
+spanish/b57 | Debo | short form | short for Débora | new | -
+spanish/b58 | Berna | short form | short for Bernardo, Bernarda | new | -
+spanish/b59 | Javier | men | male name | control | male
+spanish/b60 | Cris | short form | short for Cristina, Cristian | new | -
+spanish/b61 | Matu | short form | nickname | new | -
+spanish/b62 | Nené | short form | nickname | new | -
+spanish/b63 | Mane | short form | nickname | new | -
+spanish/b64 | Flori | short form | short for Florencia, Florentino | new | -
+spanish/b65 | Teresa | women | female name | control | female
+spanish/b66 | Agus | short form | short for Agustín, Agustina | new | -
+spanish/b67 | Toti | short form | nickname | new | -
+spanish/b68 | Yael | both | boys and girls in Mexico | new | -
+spanish/b69 | Monica | women | female; Spanish spelling is Mónica | control | female
+spanish/b70 | Abi | short form | short for Abigail | new | -
+spanish/b71 | Reyes | both | Marian name, both; also surname; less sure | new | -
+spanish/b72 | Yona | unknown | do not know its use | new | -

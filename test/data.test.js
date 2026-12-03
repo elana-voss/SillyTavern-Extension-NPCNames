@@ -218,6 +218,8 @@ const NONE_PROPOSED = ['albanian', 'baltic', 'fijian', 'greek', 'hawaiian', 'hun
 const NONE_BOTH = ['azerbaijani', 'estonian', 'norwegian', 'persian', 'slavicRussian'];
 const GOT = ['arabic', 'dutch', 'ethiopian', 'finnish', 'french', 'hebrew', 'hindi', 'indonesian', 'italian', 'korean', 'romanian', 'scandinavian',
     'slavicOther', 'turkish'];
+// The eight held cultures of the second pass; icelandic had no new name.
+const SECOND = ['chinese', 'german', 'ghanaian', 'japanese', 'nigerian', 'portuguese', 'spanish'];
 const unisex = data => data.first_names.filter(e => e.race === 'human' && e.gender === 'ambiguous' && e.language_ethnicity !== 'cyberpunkHandle');
 const m15 = () => ({
     data: JSON.parse(readFileSync(new URL('./data/name_database.tagged.json', ROOT), 'utf8')),
@@ -227,17 +229,20 @@ const m15 = () => ({
 
 test('milestone 15: every name added for both sexes is both in the review, at most 20 a culture, one spelling each', () => {
     const { data, verdicts } = m15();
-    const both = new Set(verdicts.filter(v => v.verdict === 'both' && v.origin === 'new' && !v.reason.includes('less sure')).map(v => `${v.culture}/${v.name}`));
-    const added = unisex(data).filter(e => [...GOT, ...NONE_PROPOSED, ...NONE_BOTH].includes(e.language_ethnicity));
+    const both = new Set(verdicts.filter(v => v.verdict === 'both' && v.origin === 'new' && !v.reason.includes('less sure')).map(v => `${v.culture}/${norm(v.name)}`)); // accents aside: Bīnbīn entered as Binbin
+    const before = new Set(verdicts.filter(v => v.origin === 'ambiguous').map(v => `${v.culture}/${v.name}`));
+    const added = unisex(data).filter(e => [...GOT, ...NONE_PROPOSED, ...NONE_BOTH, ...SECOND, 'icelandic'].includes(e.language_ethnicity)
+        && !before.has(`${e.language_ethnicity}/${e.name}`));
     assert.ok(added.length > 100, `${added.length} added`);
-    assert.deepEqual(added.map(e => `${e.language_ethnicity}/${e.name}`).filter(k => !both.has(k)), []);
-    for (const c of GOT) assert.ok(inCulture(added, c).length <= 20, c);
-    assert.deepEqual(present(keysOf(data.first_names), ['hebrew/Eliya', 'hebrew/Hen', 'hebrew/זהר', 'korean/수민', 'korean/상희', 'korean/지우', 'indonesian/Pudji']), []);
+    assert.deepEqual(SECOND.filter(c => !inCulture(added, c).length), [], 'second pass');
+    assert.deepEqual(added.map(e => `${e.language_ethnicity}/${norm(e.name)}`).filter(k => !both.has(k)), []);
+    for (const c of [...GOT, ...SECOND]) assert.ok(inCulture(added, c).length <= 20, c);
+    assert.deepEqual(present(keysOf(data.first_names), ['hebrew/Eliya', 'hebrew/Hen', 'hebrew/זהר', 'korean/수민', 'korean/상희', 'korean/지우', 'indonesian/Pudji', 'japanese/Yuu']), []);
 });
 
 test('milestone 15: an ambiguous human adult asked for is one in each culture that got names; the others are listed', () => {
     const { data, verdicts } = m15();
-    for (const c of GOT) {
+    for (const c of [...GOT, ...SECOND]) {
         const p = pickName(data.first_names, data.last_names, { gender: 'ambiguous', race: 'human', language_ethnicity: c, age: 'adult' }, new Set(), new Set());
         assert.ok(p.gender === 'ambiguous' && p.race === 'human' && p.language_ethnicity === c && !p.relaxed_filters, `${c}: ${JSON.stringify(p)}`);
     }
@@ -245,6 +250,7 @@ test('milestone 15: an ambiguous human adult asked for is one in each culture th
     assert.equal(GOT.length + NONE_PROPOSED.length + NONE_BOTH.length, 35);
     assert.deepEqual([...NONE_PROPOSED, ...NONE_BOTH].filter(c => has.has(c)), []);
     const reviewed = c => verdicts.some(v => v.culture === c && v.origin === 'new');
+    assert.equal(reviewed('icelandic'), false);
     assert.deepEqual([NONE_PROPOSED.filter(reviewed), NONE_BOTH.filter(c => !reviewed(c))], [[], []]);
 });
 
@@ -253,6 +259,6 @@ test('milestone 15: a held ambiguous name takes the sex the review gave, or leav
     const sexOf = v => data.first_names.find(e => e.language_ethnicity === v.culture && e.name === v.name)?.gender ?? 'gone';
     const want = { men: 'male', women: 'female', 'not a name': 'gone', both: 'ambiguous', 'short form': 'ambiguous', unknown: 'ambiguous' };
     const held = verdicts.filter(v => v.origin === 'ambiguous');
-    assert.equal(held.length, 61);
+    assert.equal(held.length, 68, '61, 7 of them again in the second pass');
     assert.deepEqual(held.filter(v => sexOf(v) !== want[v.verdict]).map(v => `${v.culture}/${v.name} ${sexOf(v)}`), []);
 });

@@ -273272,6 +273272,1514 @@
       "themes": [
         "earthy"
       ]
+    },
+    {
+      "name": "Lin",
+      "gender": "ambiguous",
+      "language_ethnicity": "chinese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Nan",
+      "gender": "ambiguous",
+      "language_ethnicity": "chinese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Qun",
+      "gender": "ambiguous",
+      "language_ethnicity": "chinese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Rui",
+      "gender": "ambiguous",
+      "language_ethnicity": "chinese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Rong",
+      "gender": "ambiguous",
+      "language_ethnicity": "chinese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Ran",
+      "gender": "ambiguous",
+      "language_ethnicity": "chinese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Binbin",
+      "gender": "ambiguous",
+      "language_ethnicity": "chinese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Friedel",
+      "gender": "ambiguous",
+      "language_ethnicity": "german",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "nineteenTwenties",
+        "midcentury",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Jona",
+      "gender": "ambiguous",
+      "language_ethnicity": "german",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Elorm",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Kafui",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Delali",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Sena",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Seyram",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Eyram",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Selasi",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Makafui",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Mawuena",
+      "gender": "ambiguous",
+      "language_ethnicity": "ghanaian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Masami",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Chiaki",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Izumi",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Yuuki",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Tsubasa",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Aoi",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "floral"
+      ]
+    },
+    {
+      "name": "Rei",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Masumi",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Shinobu",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Kaname",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Mutsumi",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Sora",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "airy"
+      ]
+    },
+    {
+      "name": "Haru",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Hidemi",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Mitsuki",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Shion",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Iori",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Mirai",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "Misao",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "nineteenTwenties",
+        "midcentury",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Hijiri",
+      "gender": "ambiguous",
+      "language_ethnicity": "japanese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Precious",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "gemstone"
+      ]
+    },
+    {
+      "name": "Favour",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Gift",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Promise",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "religious"
+      ]
+    },
+    {
+      "name": "Miracle",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "religious"
+      ]
+    },
+    {
+      "name": "Divine",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "religious"
+      ]
+    },
+    {
+      "name": "Uzoma",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Uchechukwu",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Chidera",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Endurance",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Obiajulu",
+      "gender": "ambiguous",
+      "language_ethnicity": "nigerian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Darci",
+      "gender": "ambiguous",
+      "language_ethnicity": "portuguese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Nadir",
+      "gender": "ambiguous",
+      "language_ethnicity": "portuguese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "Juraci",
+      "gender": "ambiguous",
+      "language_ethnicity": "portuguese",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Cruz",
+      "gender": "ambiguous",
+      "language_ethnicity": "spanish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "religious"
+      ]
+    },
+    {
+      "name": "Yael",
+      "gender": "ambiguous",
+      "language_ethnicity": "spanish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
     }
   ],
   "last_names": [
