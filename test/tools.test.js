@@ -14,6 +14,7 @@ import { client } from '../tools/nanogpt.mjs';
 import { ancientTags, applyTags, commonnessFor, decideNew, decideTags, isBlanket, listRanks, parseTagAnswers, tagsFor } from '../tools/name-tags.mjs';
 import { bothSexes, decide, firstNameTags, heldBy, knownKeys, lastNameTags, mergeSexes, newFirstNames, newSurnames, parseAnswers, readJobs } from '../tools/name-read.mjs';
 import { isShortForm } from '../tools/short-form.mjs';
+import { bothBear, bothShare, countingReaders, isBoth, parseUnisex, sexIn, unisexPrompt } from '../tools/unisex.mjs';
 import { ROOT } from './helpers.js';
 
 test('overused check folds case and accents, and no name of the new batch is on the list', () => {
@@ -473,4 +474,33 @@ test('audit fix C7: heldBy gives the spelling keys of a culture, built once per 
     assert.deepEqual([...heldOf('french')], [norm('Elise')]);
     assert.equal(heldOf('french'), heldOf('french'));
     assert.equal(heldOf('welsh').size, 0);
+});
+
+test('milestone 15: a name is proposed by three bearers of each sex and a fifth, or by name-dataset shares of 0.3 on each', () => {
+    assert.deepEqual([[3, 3], [3, 2], [12, 3], [13, 3]].map(([male, female]) => bothBear({ male, female })), [true, false, true, false]);
+    assert.deepEqual([[1, 'Kim', 0.5, 0.5], [1, 'Pat', 0.3, 0.29]].map(bothShare), [true, false]);
+});
+
+test('milestone 15: the question asks a sex per people and its answers are read with it', () => {
+    const q = unisexPrompt(['Andrea']);
+    assert.match(q, /italian:m,german:f/);
+    assert.match(q, /7 english:b,irishGaelic:m g - - CDE l -/);
+    const a = parseUnisex('1 italian:m,german:f,french:b g - - CD l -\n2. Kim korean:b g 1 - EF p -\n3 english:b s - - - u -\n4 turkish g - - D u -');
+    assert.deepEqual([...a.get(1).peoples], ['italian', 'german', 'french']);
+    assert.equal(a.get(1).periods, 'CD');
+    assert.deepEqual(['italian', 'german', 'french', 'greek'].map(c => sexIn(a.get(1), c)), ['m', 'f', 'b', null]);
+    assert.equal(sexIn(a.get(2), 'korean'), 'b');
+    assert.equal(sexIn(a.get(3), 'english'), null, 'a surname has no sex here');
+    assert.equal(sexIn(a.get(4), 'turkish'), null, 'no sex given');
+    assert.equal(sexIn(parseUnisex('1 hindi:b g - - D u -').get(1), 'nepalese', 'hindi'), 'b');
+});
+
+test('milestone 15: a reader that calls controls both more than now and then counts for nothing; the rest must all say both', () => {
+    const control = (...sexes) => ({ origin: 'control', sexes });
+    const rows = [control('b', 'm', 'b'), control('b', 'm', 'm'), ...Array.from({ length: 8 }, () => control('m', 'f', 'm'))];
+    const { both, counting } = countingReaders(rows);
+    assert.deepEqual([both, counting], [[2, 0, 1], [1, 2]]);
+    assert.equal(isBoth({ sexes: ['m', 'b', 'b'] }, counting), true);
+    assert.equal(isBoth({ sexes: ['b', 'b', null] }, counting), false);
+    assert.equal(isBoth({ sexes: ['b', 'b', 'b'] }, [1]), false, 'one reader alone decides nothing');
 });

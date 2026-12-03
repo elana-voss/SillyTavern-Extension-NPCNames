@@ -20,31 +20,9 @@ import { GENDERED, heldBy, namesFileText, newFirstNames, newSurnames, readJobs }
 import { ancientTags } from './name-tags.mjs';
 import { loadOverused } from './overused.mjs';
 import { labelLines, nameQueries, rankRows, wikidata } from './wikidata.mjs';
+import { SOURCES } from './wikidata-sources.mjs';
 
 const OUT = new URL('../logs/work/m10b2/', import.meta.url);
-
-// Who a culture's names are taken from: people (a Wikidata pattern on ?p: citizenship P27 or ethnic group
-// P172) and names whose language (P407) is the culture's; `lang` is the label language, the script the
-// culture holds today (Thai in Thai, Ukrainian in Cyrillic, Mongolian and Nepalese in Latin letters).
-// Native American and Mongolian take no surnames (PLAN.md, milestone 3 and 10b2). `strict`: a name enters only where
-// its item's label or native label (P1705) in `lang` is that name; the "mul" or English one alone is Ireland's English
-// form (Murphy, Jack; 10b2 is for the Gaelic ones, as Ireland's list holds John, Mary, Paul) or Latin's (Julian).
-const SOURCES = {
-    hawaiian: { people: ['wdt:P172 wd:Q1283606'], names: ['Q33569'], lang: 'haw' },
-    latin: { people: ['wdt:P27 wd:Q1747689', 'wdt:P27 wd:Q17167', 'wdt:P27 wd:Q2277'], lang: 'la', strict: true },
-    maori: { people: ['wdt:P172 wd:Q6122670'], names: ['Q36451'], lang: 'mi' },
-    mayan: { people: ['wdt:P172 wd:Q45914', 'wdt:P172 wd:Q46998231'], names: ['Q13354'], lang: 'en' },
-    mongolian: { people: ['wdt:P27 wd:Q711'], lang: 'en', surnames: false },
-    nativeAmerican: { people: ['wdt:P172/wdt:P279* wd:Q49297'], lang: 'en', surnames: false },
-    nepalese: { people: ['wdt:P27 wd:Q837'], lang: 'en' },
-    romanian: { people: ['wdt:P27 wd:Q218'], names: ['Q7913'], lang: 'ro' },
-    swahili: { people: ['wdt:P27 wd:Q924', 'wdt:P27 wd:Q114'], names: ['Q7838'], lang: 'sw' },
-    thai: { people: ['wdt:P27 wd:Q869'], lang: 'th' },
-    ukrainian: { people: ['wdt:P27 wd:Q212'], lang: 'uk' },
-    vietnamese: { people: ['wdt:P27 wd:Q881'], lang: 'vi' },
-    yoruba: { people: ['wdt:P172 wd:Q190168'], names: ['Q34311'], lang: 'yo' },
-    irishGaelic: { names: ['Q9142'], lang: 'ga', strict: true },
-};
 
 const PROP = { first: 'P735', last: 'P734' };
 const query = (src, kind, sexed) => nameQueries(src, PROP[kind], sexed);
