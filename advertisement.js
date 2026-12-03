@@ -9,7 +9,7 @@ export const TOOL_DESCRIPTION =
 
 // Sent with every name: the last thing the AI reads before it writes on.
 export const REVEAL_NOTE =
-    "The narrator's knowledge: write this name only once the user's character hears or reads it (someone says it, it is written somewhere visible), unless the card or the user's instructions say how names are revealed; until then, describe this person.";
+    "The narrator's knowledge: write this name only once the user's character hears or reads it (someone says it, it is written somewhere visible), unless the card or the user's instructions say how names are revealed; until then, describe this person. In the reply where the name first comes out, the narration keeps describing the person until the line that says or shows it.";
 
 // The tool's answer: the pick and the note.
 export function toolAnswer(pick) {

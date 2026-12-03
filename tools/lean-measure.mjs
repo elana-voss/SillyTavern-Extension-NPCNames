@@ -7,7 +7,7 @@
 // draws (exact up to rounding): the genre's chance, drawn first, takes GENRE_STEPS even values, and
 // each meets an even sweep of the pick's draw; the chat shares are the mean of CHATS random chats, each keeping its used list.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { pickName } from '../picker.js';
+import { COMMON_TARGET, pickName } from '../picker.js';
 import { loadDb } from './db.mjs';
 
 const ADULT_TODAY = { race: 'human', age: 'adult', era: ['modern', 'contemporary'], genre: 'sliceOfLife' };
@@ -63,8 +63,8 @@ mkdirSync(WORK, { recursive: true });
 writeFileSync(new URL('lean-measure.txt', WORK), ['culture sex share of common names at the first pick ("adult today")', ...lines, '', ...chats, ''].join('\n'));
 
 const sorted = held.map(r => r.share).sort((a, b) => a - b);
-const near = held.filter(r => Math.abs(r.share - 0.7) <= 0.015);
+const near = held.filter(r => Math.abs(r.share - COMMON_TARGET) <= 0.015);
 console.log(`lists ${held.length} (no "adult today" names: ${rows.length - held.length}); median share ${pct(sorted[Math.floor(sorted.length / 2)])}`);
-console.log(`at 70%: ${near.length}; above: ${held.filter(r => r.share > 0.715).length}; below: ${held.filter(r => r.share < 0.685).map(r => `${r.culture} ${r.gender} ${pct(r.share)}`).join(', ')}`);
+console.log(`at ${pct(COMMON_TARGET)}: ${near.length}; above: ${held.filter(r => r.share > COMMON_TARGET + 0.015).length}; below: ${held.filter(r => r.share < COMMON_TARGET - 0.015).map(r => `${r.culture} ${r.gender} ${pct(r.share)}`).join(', ')}`);
 for (const line of chats) console.log(line);
 console.log('table: logs/work/lean-measure.txt');

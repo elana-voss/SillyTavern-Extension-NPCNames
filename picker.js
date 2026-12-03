@@ -76,8 +76,8 @@ export function pickAndMarkUsed(candidates, usedSet, rng = secureRandom, lean = 
 // a common name weighs x*x, an uncommon one x, a rare one 1, with x set at each pick from the
 // unused matches. x is never under 1 (a less usual name is never likelier; a list already
 // mostly common stays an even pick) nor over MAX_LEAN. No name is left out, so this is no filter.
-const COMMON_TARGET = 0.7;
-const MAX_LEAN = 4;
+export const COMMON_TARGET = 0.85;
+const MAX_LEAN = 6;
 const CLASSES = ['common', 'uncommon', 'rare'];
 // A name with no class weighs as a rare one.
 function classOf(e) {

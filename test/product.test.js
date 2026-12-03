@@ -275,6 +275,13 @@ test('R13: a name may be settled early and kept back until it is revealed', () =
     assert.ok(!ad.includes('into your narration naturally'), 'the old weave line is gone');
 });
 
+test('R15: the narration describes the person until the line that says the name; a short form is allowed', () => {
+    const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
+    for (const text of [ad, REVEAL_NOTE]) assert.ok(text.includes('the narration keeps describing the person until the line that says or shows it'), text);
+    assert.ok(/short form or nickname of it, in every culture/.test(ad), 'short form');
+    assert.ok(!ad.includes('use this one'), 'nothing forbids a short form');
+});
+
 test('advertisement goes right before the latest message, so long chats keep it', () => {
     const chat = [{ mes: 'old' }, { mes: 'latest' }];
     injectBeforeLatest(chat, 'ad');
@@ -314,18 +321,18 @@ function classShares(firsts, filters = {}, used = () => new Set(), draws = 2000)
     return Object.fromEntries(Object.entries(count).map(([c, n]) => [c, Math.round(100 * n / draws)]));
 }
 
-test('10d: common names come 7 picks in 10 in any list, a less usual name never likelier, a common one at most 4x an uncommon, 16x a rare one', () => {
-    assert.equal(classShares(classList({ common: 10, uncommon: 10, rare: 10 })).common, 70);
-    assert.equal(classShares(classList({ common: 10, uncommon: 5, rare: 20 })).common, 70);
-    assert.equal(classShares(classList({ common: 8, uncommon: 1, rare: 1 })).common, 80);
-    assert.equal(classShares(classList({ common: 1, rare: 20 })).common, Math.round(100 * 16 / 36));
-    assert.equal(classShares(classList({ common: 1, uncommon: 20 })).common, Math.round(100 * 4 / 24));
+test('R15: common names come 85 picks in 100 in any list, a less usual name never likelier, a common one at most 6x an uncommon, 36x a rare one', () => {
+    assert.equal(classShares(classList({ common: 20, uncommon: 10, rare: 10 })).common, 85);
+    assert.equal(classShares(classList({ common: 10, uncommon: 5, rare: 20 })).common, 85);
+    assert.equal(classShares(classList({ common: 18, uncommon: 1, rare: 1 })).common, 90);
+    assert.equal(classShares(classList({ common: 1, rare: 20 })).common, Math.round(100 * 36 / 56));
+    assert.equal(classShares(classList({ common: 1, uncommon: 20 })).common, Math.round(100 * 6 / 26));
 });
 
-test('10d: the lean is set from the unused names, an uncommon one 4x a rare one once the common names are used', () => {
+test('10d: the lean is set from the unused names, an uncommon one 6x a rare one once the common names are used', () => {
     const firsts = classList({ common: 10, uncommon: 10, rare: 10 });
     const commonUsed = () => new Set(firsts.filter(e => e.commonness === 'common').map(e => `english/${e.name}`));
-    assert.deepEqual(classShares(firsts, {}, commonUsed), { common: 0, uncommon: 80, rare: 20 });
+    assert.deepEqual(classShares(firsts, {}, commonUsed), { common: 0, uncommon: 86, rare: 14 });
 });
 
 test('10d: a commonness the AI passes keeps an even pick among the names it allows', () => {
