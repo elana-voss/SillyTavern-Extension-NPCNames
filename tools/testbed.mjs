@@ -73,8 +73,8 @@ async function startSillyTavern() {
     throw new Error(`SillyTavern did not start: ${log.join('').slice(-800)}`);
 }
 
-async function openPage(browser) {
-    const page = await browser.newPage();
+async function openPage(browser, options = {}) {
+    const page = await browser.newPage(options);
     const errors = [];
     page.on('pageerror', e => errors.push(`pageerror: ${e.message}`));
     page.on('console', m => {
@@ -253,6 +253,92 @@ function checkToolTurn(requests, chat, label) {
     check(`${label}: the closing text reached the chat`, chat.at(-1)?.mes.includes(FINAL_TEXT), chat.at(-1)?.mes);
     check(`${label}: the instructions are not stored in the chat`,
         !chat.some(m => m.mes.includes(AD_START) || m.name === 'NPC Name Suggester'));
+}
+
+// Opens a new group chat with the first character and gives the group's id.
+function openGroup(page) {
+    return page.evaluate(async () => {
+        const script = await import('/script.js');
+        const { openGroupById } = await import('/scripts/group-chats.js');
+        const chatName = `testbed-${Date.now()}`;
+        const response = await fetch('/api/groups/create', {
+            method: 'POST',
+            headers: script.getRequestHeaders(),
+            body: JSON.stringify({
+                name: 'Testbed group', members: [script.characters.find(c => c).avatar], avatar_url: '',
+                allow_self_responses: false, hideMutedSprites: false, activation_strategy: 0, generation_mode: 0,
+                disabled_members: [], fav: false, chat_id: chatName, chats: [chatName], auto_mode_delay: 5,
+            }),
+        });
+        const group = await response.json();
+        await script.getCharacters();
+        await openGroupById(group.id);
+        return group.id;
+    });
+}
+
+function deleteGroup(page, id) {
+    return page.evaluate(async id => {
+        const { getRequestHeaders } = await import('/script.js');
+        await fetch('/api/groups/delete', { method: 'POST', headers: getRequestHeaders(), body: JSON.stringify({ id }) });
+    }, id);
+}
+
+// Every first name and surname the tool gives in many calls within the elves' 50 of each.
+function elfNames(page, calls = 150) {
+    return page.evaluate(async ({ calls, TOOL }) => {
+        const { ToolManager } = await import('/scripts/tool-calling.js');
+        const first = new Set();
+        const last = new Set();
+        for (let i = 0; i < calls; i++) {
+            const name = JSON.parse(await ToolManager.invokeFunctionTool(TOOL, { race: 'elf', language_ethnicity: 'fantasyElvish' }));
+            first.add(name.first_name);
+            last.add(name.last_name);
+        }
+        return { first: [...first], last: [...last] };
+    }, { calls, TOOL });
+}
+
+// Writes the excluded-names box as a user does, and waits until SillyTavern has stored its settings.
+async function writeExcluded(page, text) {
+    const saved = page.waitForResponse(r => r.url().includes('/api/settings/save'), { timeout: 10000 });
+    await page.evaluate(text => $('#npc_names_excluded').val(text).trigger('input'), text);
+    await saved;
+}
+
+// The extension's settings in a newly loaded page: the stored text, the hint, and the box's fit at each width.
+async function checkPanel(page, fake, text) {
+    const { page: second } = await openPage(page.context().browser(), { deviceScaleFactor: 2 });
+    try {
+        await configure(second, fake.port, {});
+        const stored = await second.inputValue('#npc_names_excluded');
+        check('excluded: the text survives a reload', stored === text, stored);
+        for (const width of [1280, 800, 390]) {
+            await second.setViewportSize({ width, height: 900 });
+            if (width === 1280) {
+                await second.click('#extensions-settings-button .drawer-toggle');
+                await second.click('.npc-names-settings .inline-drawer-toggle');
+            }
+            await second.waitForTimeout(1000);
+            await second.locator('#npc_names_excluded').scrollIntoViewIfNeeded();
+            const fit = await second.evaluate(() => {
+                const box = document.getElementById('npc_names_excluded').getBoundingClientRect();
+                const panel = document.querySelector('.npc-names-settings').getBoundingClientRect();
+                const block = document.getElementById('rm_extensions_block');
+                return {
+                    box: [box.left, box.right], panel: [panel.left, panel.right], page: innerWidth,
+                    scroll: block.scrollWidth - block.clientWidth, height: box.height,
+                };
+            });
+            check(`excluded: the box fits the panel at ${width} px`, fit.height > 30 && fit.box[0] >= fit.panel[0]
+                && fit.box[1] <= fit.panel[1] && fit.panel[1] <= fit.page && fit.panel[0] >= 0 && fit.scroll <= 0, JSON.stringify(fit));
+            check(`excluded: the hint shows at ${width} px`, await second.isVisible('#npc_names_excluded_hint')
+                && (await second.textContent('#npc_names_excluded_hint')).includes('never gives'));
+            await second.locator('.npc-names-settings').screenshot({ path: join(ROOT, `shot-settings-${width}.png`) });
+        }
+    } finally {
+        await second.close();
+    }
 }
 
 const LIVE_MODEL = 'z-ai/glm-5.3-flash';
@@ -475,6 +561,54 @@ const SCENARIOS = {
         s = await state();
         check('switch: the tickbox turns the menu entry on', s.menu === 'NPC names: on', JSON.stringify(s));
     },
+    // R15-1 and R4: the box is stored, and what it lists and the chat's own people are called is never given.
+    async excludedNames({ page, fake }) {
+        await configure(page, fake.port, {});
+        await newChat(page);
+        const own = await page.evaluate(async () => {
+            const { characters, name1, name2, this_chid } = await import('/script.js');
+            return { name1, name2, card: characters[this_chid]?.name };
+        });
+        const setPeople = (user, card) => page.evaluate(async ({ user, card }) => {
+            const script = await import('/script.js');
+            script.setUserName(user, { toastPersonaNameChange: false });
+            script.setCharacterName(card);
+        }, { user, card });
+        const checkGone = async (names, what) => {
+            const got = await elfNames(page);
+            const back = names.filter(n => got.first.includes(n) || got.last.includes(n));
+            check(`excluded: ${what} never given`, back.length === 0 && got.first.length > 30 && got.last.length > 30,
+                `back: ${back.join()}; ${got.first.length} first, ${got.last.length} last`);
+        };
+        const { first, last } = await elfNames(page);
+        check('excluded: without a list the elves\' names come', first.length > 40 && last.length > 40, `${first.length} ${last.length}`);
+        // In capitals and with every separator the hint names.
+        const listed = [first[0], first[1], last[0], last[1]];
+        const text = `${first[0].toUpperCase()}, ${first[1]}; ${last[0]}\n${last[1]}`;
+        let groupId = null;
+        try {
+            await writeExcluded(page, text);
+            await checkGone(listed, 'a listed name is');
+            const person = [first[2], last[2]];
+            const card = [first[3], last[3]];
+            await setPeople(person.join(' of '), card.join(' of '));
+            await checkGone([...listed, ...person, ...card], 'the first and last word of persona and card are');
+            await checkPanel(page, fake, text);
+            groupId = await openGroup(page);
+            const member = [first[4], last[4]];
+            await page.evaluate(async name => {
+                (await import('/script.js')).characters.find(c => c).name = name;
+            }, member.join(' of '));
+            await checkGone([...listed, ...person, ...member], 'the first and last word of persona and group member are');
+        } finally {
+            await page.evaluate(async name => {
+                (await import('/script.js')).characters.find(c => c).name = name;
+            }, own.card);
+            await setPeople(own.name1, own.name2);
+            await writeExcluded(page, '');
+            if (groupId) await deleteGroup(page, groupId);
+        }
+    },
     async oldUsedList({ page, fake }) {
         await configure(page, fake.port, {});
         await newChat(page);
@@ -491,24 +625,7 @@ const SCENARIOS = {
     },
     async group({ page, fake }) {
         await configure(page, fake.port, {});
-        const id = await page.evaluate(async () => {
-            const script = await import('/script.js');
-            const { openGroupById } = await import('/scripts/group-chats.js');
-            const chatName = `testbed-${Date.now()}`;
-            const response = await fetch('/api/groups/create', {
-                method: 'POST',
-                headers: script.getRequestHeaders(),
-                body: JSON.stringify({
-                    name: 'Testbed group', members: [script.characters.find(c => c).avatar], avatar_url: '',
-                    allow_self_responses: false, hideMutedSprites: false, activation_strategy: 0, generation_mode: 0,
-                    disabled_members: [], fav: false, chat_id: chatName, chats: [chatName], auto_mode_delay: 5,
-                }),
-            });
-            const group = await response.json();
-            await script.getCharacters();
-            await openGroupById(group.id);
-            return group.id;
-        });
+        const id = await openGroup(page);
         try {
             const requests = await send(page, fake);
             recorded.group = requests;
@@ -521,10 +638,7 @@ const SCENARIOS = {
             check('group: the instructions are not stored in the chat', !chat.some(m => m.mes.includes(AD_START)));
             checkToolLines(await toolLineDisplays(page), true, 'group: the tool line is hidden');
         } finally {
-            await page.evaluate(async id => {
-                const { getRequestHeaders } = await import('/script.js');
-                await fetch('/api/groups/delete', { method: 'POST', headers: getRequestHeaders(), body: JSON.stringify({ id }) });
-            }, id);
+            await deleteGroup(page, id);
         }
     },
     async toolLine({ page, fake }) {
