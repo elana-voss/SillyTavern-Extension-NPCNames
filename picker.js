@@ -1,4 +1,5 @@
-// The name pick: filters (dropped in DROP_ORDER when nothing matches; an age ignored in past eras), the used list per chat, a
+// The name pick: filters (dropped in DROP_ORDER when nothing matches, the SOUND_FILTERS also under ENOUGH names; an age
+// ignored in past eras), the used list per chat, a
 // first name leaning to names of the story's genre (never a filter) and to common names (leanPick),
 // and a surname of the first name's culture. Before it, the names the user excludes and the chat's own
 // people's names are left out (withoutNames, by `plainKey`); `norm` is the spelling key, the data tools' too.
@@ -15,6 +16,10 @@ export const DROP_ORDER = [
     'language_ethnicity',
     'gender',
 ];
+
+// Dropped in this order until ENOUGH names match, so that a small group does not give the same names in every chat.
+const SOUND_FILTERS = ['themes', 'allure', 'intelligence', 'role'];
+const ENOUGH = 20;
 
 // The value is a list after normalizeFilters; an entry's field is one value or a list.
 function matches(entryValue, wanted) {
@@ -180,7 +185,8 @@ function normalizeFilters(filters) {
 }
 
 // Drops filters in DROP_ORDER until a name matches, then puts back every
-// dropped filter that was not part of the conflict, most important first.
+// dropped filter that was not part of the conflict, most important first; then
+// drops the SOUND_FILTERS until ENOUGH names match.
 function relaxFilters(firstNames, filters) {
     const current = { ...filters };
     const dropped = [];
@@ -196,7 +202,11 @@ function relaxFilters(firstNames, filters) {
         current[field] = filters[field];
         dropped.splice(dropped.indexOf(field), 1);
     }
-    return { current, relaxed: dropped };
+    for (const field of SOUND_FILTERS) {
+        if (filterFirstNames(firstNames, current).length >= ENOUGH) break;
+        delete current[field];
+    }
+    return { current, relaxed: DROP_ORDER.filter(field => field in filters && !(field in current)) };
 }
 
 function buildResponse(first, last, relaxed) {

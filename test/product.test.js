@@ -154,19 +154,42 @@ test('relaxing keeps every filter that was not part of the conflict', () => {
 });
 
 test('tolerates themes sent as a single string and null filters', () => {
-    const firsts = [makeEntry({ name: 'Rex', themes: ['regal'] }), makeEntry({ name: 'Bob' })];
+    const firsts = [makeEntry({ name: 'Bob' }), ...Array.from({ length: 20 }, (_, i) => makeEntry({ name: `Rex${i}`, themes: ['regal'] }))];
     const pick = pickFresh(firsts, [makeSurname()], { themes: 'regal', gender: null, language_ethnicity: 'nope' });
-    assert.equal(pick.first_name, 'Rex');
+    assert.equal(pick.first_name, 'Rex0');
     assert.deepEqual(pick.relaxed_filters, ['language_ethnicity']);
+});
+
+// 40 names, the first n of them rustic and striking.
+const mixed = n => Array.from({ length: 40 }, (_, i) => makeEntry(i < n ? { name: `T${i}`, themes: ['rustic'], allure: 'striking' } : { name: `P${i}` }));
+
+test('R15-2: under 20 matching names, themes, allure, intelligence and role are dropped until 20 match', () => {
+    const picked = (n, filters) => pickName(mixed(n), [makeSurname()], filters, new Set(), new Set(), max => max - 1);
+    assert.deepEqual(picked(19, { themes: ['rustic'], gender: 'female' }).relaxed_filters, ['themes']);
+    assert.equal(picked(19, { themes: ['rustic'] }).first_name, 'P39');
+    const kept = picked(20, { themes: ['rustic'] });
+    assert.equal(kept.first_name, 'T19');
+    assert.equal(kept.relaxed_filters, undefined);
+    const allureTo20 = mixed(20).map((e, i) => (i < 3 ? { ...e, themes: ['regal'] } : { ...e, themes: [] }));
+    const pick = pickName(allureTo20, [makeSurname()], { themes: ['regal'], allure: 'striking', role: 'neutral' }, new Set(), new Set(), max => max - 1);
+    assert.equal(pick.allure, 'striking');
+    assert.deepEqual(pick.relaxed_filters, ['themes']);
+});
+
+test('R15-2: no other filter is dropped for a small group of names', () => {
+    const firsts = [...Array.from({ length: 30 }, (_, i) => makeEntry({ name: `E${i}` })), makeEntry({ name: 'Nia', gender: 'male', age: ['child'], commonness: 'rare', role: ['villain'] })];
+    const pick = pickFresh(firsts, [makeSurname()], { gender: 'male', age: 'child', commonness: 'rare', role: 'villain' });
+    assert.equal(pick.first_name, 'Nia');
+    assert.deepEqual(pick.relaxed_filters, ['role']);
 });
 
 test('a filter sent as a list matches any of its values, in every kind of field', () => {
     const firsts = [
-        makeEntry({ name: 'Ann', gender: 'female', age: ['child'], intelligence: 'plain', genre: ['horror'] }),
-        makeEntry({ name: 'Bob', gender: 'male', age: ['elder'], intelligence: 'bookish', genre: ['western'] }),
+        makeEntry({ name: 'Ann', gender: 'female', age: ['child'], commonness: 'common', genre: ['horror'] }),
+        makeEntry({ name: 'Bob', gender: 'male', age: ['elder'], commonness: 'rare', genre: ['western'] }),
     ];
     for (const [filters, name] of [
-        [{ gender: ['male'] }, 'Bob'], [{ age: ['elder', 'nope'] }, 'Bob'], [{ intelligence: ['bookish'] }, 'Bob'],
+        [{ gender: ['male'] }, 'Bob'], [{ age: ['elder', 'nope'] }, 'Bob'], [{ commonness: ['rare'] }, 'Bob'],
         [{ genre: ['western', 'nope'] }, 'Bob'], [{ themes: [], age: [] }, 'Ann'],
     ]) {
         const pick = pickFresh(firsts, [makeSurname()], filters);
