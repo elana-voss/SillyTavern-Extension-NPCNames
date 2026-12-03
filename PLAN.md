@@ -79,6 +79,7 @@ Each milestone ends with `npm test` passing and the extension working on the tes
 - Fable review (R16), before anything is written to the database: lists by culture in batches small enough to read each name (logs/work/m15/review-*.txt): name, script and Latin spelling, Wikidata bearers by sex, readers' answers per people, new or held, the controls unlabelled and mixed in. Per name: women, men, both, short form, not a name, unknown, with a reason line. Only "both" enters. A culture whose controls Fable calls both gets none. The held wrong ones are judged in the same lists.
 - Tags: 10a's and 10c's. Data tests: every name added is "both" in Fable's stored verdict; per culture of the 35 that got names, an ambiguous human adult asked for (pickName) is human, of that culture and ambiguous; cultures that stay without are listed in the test by name with the reason in the section's last line.
 - Check in the product: the station chat, Mistral, once (about 15,000 nano-gpt tokens).
+- The read's tests: red `ERR_MODULE_NOT_FOUND unisex.mjs`, pass 0; green pass 3, fail 0 (`milestone 15` in test/tools.test.js). A reader calling over one control in ten both, and more than one, counts for nothing; the other two must both say both. 10 controls or more a culture, 30 names at most sent to review.
 - Not touched: `DROP_ORDER`, the instructions, the gender of held names but wrong ambiguous ones. nano-gpt: about 0.25M reckoned from 10a's rate (0.33M for about 7,500 strings), 0.5M the bound; stop and report at 0.5M.
 
 ## Questions for the owner
