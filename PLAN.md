@@ -73,7 +73,7 @@ Each milestone ends with `npm test` passing and the extension working on the tes
 
 ## Questions for the owner
 
-- Milestone 15, open: 36 held one-sex names the review calls both (lists in tools/m15-verdicts.txt: origin held or control, verdict both; french, hebrew, indonesian, korean, slavicOther, turkish, chinese, nigerian, ghanaian, japanese; e.g. Camille, Deniz, Akira, Hikaru, Gal) keep their one sex, so a request for ambiguous never gives them. Giving each for women, men and ambiguous needs a list of genders per entry (picker.js:157, :205); Fable recommends that variant. Cultures without an unisex name, no source gave one: albanian, baltic, fijian, greek, hawaiian, hungarian, latin, maori, mayan, nativeAmerican, nepalese, serbian, slavicPolish, swedish, thai, ukrainian; azerbaijani, estonian, norwegian, persian, slavicRussian (candidates, none confirmed). Icelandic's four are held names the review could not confirm.
+- Milestone 15, open: cultures without an unisex name, no source gave one: albanian, baltic, fijian, greek, hawaiian, hungarian, latin, maori, mayan, nativeAmerican, nepalese, serbian, slavicPolish, swedish, thai, ukrainian; azerbaijani, estonian, norwegian, persian, slavicRussian (candidates, none confirmed). Icelandic's four are held names the review could not confirm.
 - Milestone 14, open: thin groups in data from before this milestone. Era timeless: 233 first names of 9807 (32 English, 0 German; 170 of the 233 rare). Ambiguous in Scandinavian: 11, no human; all are Norse beings tagged `race: mythical`, Hrist and Audhumbla too, so their tag is right. Mistral asked for a human adult of ambiguous gender (station, both calls); no such name exists, so `DROP_ORDER` (picker.js:5) drops race before culture and gender, which leaves the 8 adult gods and monsters, without a surname. The ambiguous part is done in milestone 15 (R16). The push and release wait for the owner's word.
 - Milestones 9 and 10a to 10d: Claude 53.5M tokens (the owner, 2026-11-19: "yes, and work through it without stops"), then until done (the owner, 2026-11-19: "go on until you are done, stop bugging me because of tokens. do not stop all the time."); nano-gpt up to 15M (the owner, 2026-11-19: "you can use more nano-gpt tokens if you like, it is near unlimited for this work, 15 million easily"). Next: milestone 13's investigation, waiting for the owner's yes (nano-gpt: none).
 - Thin after 10b2, no honest source for more: Mayan first names (0) and surnames (1), tried Wikidata given and family names of people of Maya ethnic groups and names in Mayan languages.
@@ -87,6 +87,12 @@ Each milestone ends with `npm test` passing and the extension working on the tes
 
 ## Decisions
 
+- Milestone 15, the 36 held one-sex names the review calls both (tools/m15-verdicts.txt), given for women, men and ambiguous: the owner, 2026-12-03, "yes, give them for all three". An entry's gender may be a list (tools/m15c-apply.mjs).
+- Milestone 15, Claude's choice: the answer's gender for such a name is one the request asked for; when none is asked, female or male at random; the surname follows it.
+- Milestone 15, the 36, tests (test/product.test.js, test/data.test.js), red then green:
+  - "a name of several genders answers with one the request asked for": red with the whole list as the answer's gender; green after `genderOf`.
+  - "settling the gender draws only for a name with several left": red without the one further draw of two; green after `genderOf`.
+  - "the 36 held one-sex names the review calls both are found for all three genders": red with no list in the data against 36; green after tools/m15c-apply.mjs.
 - Genre tags, 11a and 11b (the owner, 2026-11-20: "I agree."): steampunk and western take the Victorian names; horror the Victorian and 1920s names; cyberpunk and postApocalyptic today's names (no change); fantasy the names borne in the middle ages, from a new read by the readers (11b). Estimates are Claude's, from C1-fix (11a) and 10c (11b).
 - The names from name-dataset, built from the Facebook leak, stay; the licence file says where it comes from. The owner: "keep, it is just general names, there is no conflict in using them".
 - Nothing is pushed before milestone 8's word from the owner: extension users update from the repo's main branch.

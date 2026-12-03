@@ -1,7 +1,7 @@
 // The name pick: filters (dropped in DROP_ORDER when nothing matches, the SOUND_FILTERS also under ENOUGH names; an age
-// ignored in past eras), the used list per chat, a
-// first name leaning to names of the story's genre (never a filter) and to common names (leanPick),
-// and a surname of the first name's culture. Before it, the names the user excludes and the chat's own
+// ignored in past eras), the used list per chat, a first name leaning to names of the story's genre (never a filter) and
+// to common names (leanPick), one gender of a name that has several (genderOf), and a surname of that gender and of the
+// first name's culture. Before it, the names the user excludes and the chat's own
 // people's names are left out (withoutNames, by `plainKey`); `norm` is the spelling key, the data tools' too.
 export const DROP_ORDER = [
     'themes',
@@ -154,18 +154,28 @@ export function pickName(firstNames, lastNames, filters, usedFirst, usedLast, rn
     // A commonness the AI asked for decides alone: among the names it allows the pick stays even.
     const firstPick = pickAndMarkUsed(firstCandidates, usedFirst, rng, !current.commonness, current.genre);
 
+    const gender = genderOf(firstPick, current.gender, rng);
+
     // A god gets no surname. Nor does a culture without surnames (dragons, handles,
     // Native American figures, Mongolian) rather than one from an unrelated culture.
     // A surname with a gender goes to that gender and to an ambiguous character only.
     const lastCandidates = firstPick.race === 'mythical' ? [] : lastNames.filter(
         s => s.language_ethnicity === firstPick.language_ethnicity && s.name !== firstPick.name
-            && (!s.gender || firstPick.gender === 'ambiguous' || s.gender === firstPick.gender),
+            && (!s.gender || gender === 'ambiguous' || s.gender === gender),
     );
     const lastPick = lastCandidates.length > 0
         ? pickAndMarkUsed(lastCandidates, usedLast, rng)
         : null;
 
-    return buildResponse(firstPick, lastPick, relaxed);
+    return buildResponse(firstPick, gender, lastPick, relaxed);
+}
+
+// The character's one gender: of an entry's several, one the request asked for, else female or male.
+// Draws only where more than one is left.
+function genderOf(entry, wanted, rng) {
+    if (!Array.isArray(entry.gender)) return entry.gender;
+    const open = entry.gender.filter(g => (wanted ? wanted.includes(g) : g !== 'ambiguous'));
+    return open.length > 1 ? open[rng(open.length)] : open[0];
 }
 
 // The eras a name's age tags say nothing about: those count from today (tools/name-read.mjs, periodTags).
@@ -209,10 +219,10 @@ function relaxFilters(firstNames, filters) {
     return { current, relaxed: DROP_ORDER.filter(field => field in filters && !(field in current)) };
 }
 
-function buildResponse(first, last, relaxed) {
+function buildResponse(first, gender, last, relaxed) {
     const out = {
         first_name: first.name,
-        gender: first.gender,
+        gender,
         language_ethnicity: first.language_ethnicity,
         race: first.race,
         age: first.age,

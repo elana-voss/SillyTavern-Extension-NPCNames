@@ -35910,7 +35910,11 @@
     },
     {
       "name": "Hikaru",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "japanese",
       "mythology": null,
       "race": "human",
@@ -36015,7 +36019,11 @@
     },
     {
       "name": "Hinata",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "japanese",
       "mythology": null,
       "race": "human",
@@ -42320,7 +42328,11 @@
     },
     {
       "name": "Jing",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "chinese",
       "mythology": null,
       "race": "human",
@@ -52054,7 +52066,11 @@
     },
     {
       "name": "Liron",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -55360,7 +55376,11 @@
     },
     {
       "name": "Marie-Noël",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "french",
       "mythology": null,
       "race": "human",
@@ -59431,7 +59451,11 @@
     },
     {
       "name": "Mor",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -65430,7 +65454,11 @@
     },
     {
       "name": "Oluwatoyosi",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "nigerian",
       "mythology": null,
       "race": "human",
@@ -65984,7 +66012,11 @@
     },
     {
       "name": "Or",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -71234,7 +71266,11 @@
     },
     {
       "name": "Restu",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "indonesian",
       "mythology": null,
       "race": "human",
@@ -71692,7 +71728,11 @@
     },
     {
       "name": "Rin",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "japanese",
       "mythology": null,
       "race": "human",
@@ -72437,7 +72477,11 @@
     },
     {
       "name": "Rotem",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -74422,7 +74466,11 @@
     },
     {
       "name": "Saša",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "slavicOther",
       "mythology": null,
       "race": "human",
@@ -75246,7 +75294,11 @@
     },
     {
       "name": "Shahar",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -101995,7 +102047,11 @@
     },
     {
       "name": "יובל",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -102181,7 +102237,11 @@
     },
     {
       "name": "ליאור",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -102376,7 +102436,11 @@
     },
     {
       "name": "עדי",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -102436,7 +102500,11 @@
     },
     {
       "name": "שי",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -108189,7 +108257,11 @@
     },
     {
       "name": "정현",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "korean",
       "mythology": null,
       "race": "human",
@@ -202660,7 +202732,11 @@
     },
     {
       "name": "Dominique",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "french",
       "mythology": null,
       "race": "human",
@@ -202864,7 +202940,11 @@
     },
     {
       "name": "Camille",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "french",
       "mythology": null,
       "race": "human",
@@ -206641,7 +206721,11 @@
     },
     {
       "name": "Nana",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "ghanaian",
       "mythology": null,
       "race": "human",
@@ -209841,7 +209925,11 @@
     },
     {
       "name": "Tal",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -209928,7 +210016,11 @@
     },
     {
       "name": "Gal",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -210163,7 +210255,11 @@
     },
     {
       "name": "Roni",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -210368,7 +210464,11 @@
     },
     {
       "name": "Eden",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -210512,7 +210612,11 @@
     },
     {
       "name": "Chen",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -211305,7 +211409,11 @@
     },
     {
       "name": "Yarden",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "hebrew",
       "mythology": null,
       "race": "human",
@@ -218008,7 +218116,11 @@
     },
     {
       "name": "Dwi",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "indonesian",
       "mythology": null,
       "race": "human",
@@ -218068,7 +218180,11 @@
     },
     {
       "name": "Tri",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "indonesian",
       "mythology": null,
       "race": "human",
@@ -222274,7 +222390,11 @@
     },
     {
       "name": "Akira",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "japanese",
       "mythology": null,
       "race": "human",
@@ -222796,7 +222916,11 @@
     },
     {
       "name": "Kei",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "japanese",
       "mythology": null,
       "race": "human",
@@ -223234,7 +223358,11 @@
     },
     {
       "name": "Yuki",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "japanese",
       "mythology": null,
       "race": "human",
@@ -223601,7 +223729,11 @@
     },
     {
       "name": "Yu",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "japanese",
       "mythology": null,
       "race": "human",
@@ -223971,7 +224103,11 @@
     },
     {
       "name": "Nao",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "japanese",
       "mythology": null,
       "race": "human",
@@ -225974,7 +226110,11 @@
     },
     {
       "name": "주영",
-      "gender": "female",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "korean",
       "mythology": null,
       "race": "human",
@@ -252592,7 +252732,11 @@
     },
     {
       "name": "Deniz",
-      "gender": "male",
+      "gender": [
+        "female",
+        "male",
+        "ambiguous"
+      ],
       "language_ethnicity": "turkish",
       "mythology": null,
       "race": "human",

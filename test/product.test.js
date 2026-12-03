@@ -359,6 +359,40 @@ test('an ambiguous character takes a surname of any gender', () => {
     assert.equal(pickFresh(firsts, lasts).last_name, 'Kowalska');
 });
 
+test('a name of several genders answers with one the request asked for, else female or male, and its surname follows', () => {
+    const firsts = [makeEntry({ name: 'Sasha', gender: ['female', 'male', 'ambiguous'] })];
+    const lasts = [makeSurname({ name: 'Kovar', gender: 'male' }), makeSurname({ name: 'Kovarova', gender: 'female' })];
+    const answers = filters => [0, 0.5, 0.99].flatMap(a => [0, 0.99].map(b => {
+        let draw = 0;
+        const p = pickName(firsts, lasts, filters, new Set(), new Set(), max => Math.floor([0, a, b][Math.min(draw++, 2)] * max));
+        return `${p.first_name} ${p.gender} ${p.last_name}${p.relaxed_filters ? ' relaxed' : ''}`;
+    }));
+    const all = filters => [...new Set(answers(filters))].sort();
+    const [man, woman] = ['Sasha male Kovar', 'Sasha female Kovarova'];
+    const either = ['Sasha ambiguous Kovar', 'Sasha ambiguous Kovarova'];
+    assert.deepEqual(all({ gender: 'male' }), [man]);
+    assert.deepEqual(all({ gender: 'female' }), [woman]);
+    assert.deepEqual(all({ gender: 'ambiguous' }), either);
+    assert.deepEqual(all({}), [woman, man]);
+    assert.deepEqual(all({ gender: 'nonbinary' }), [`${woman} relaxed`, `${man} relaxed`]);
+    assert.deepEqual(all({ gender: ['male', 'ambiguous'] }), [...either, man]);
+});
+
+test('settling the gender draws only for a name with several left', () => {
+    const draws = (gender, filters) => {
+        const asked = [];
+        pickName([makeEntry({ gender })], [makeSurname()], filters, new Set(), new Set(), max => { asked.push(max); return 0; });
+        return asked;
+    };
+    for (const gender of ['female', 'male', 'ambiguous']) {
+        assert.deepEqual(draws(gender, {}), [2 ** 32, 1]);
+        assert.deepEqual(draws(gender, { gender }), [2 ** 32, 1]);
+    }
+    const several = ['female', 'male', 'ambiguous'];
+    assert.deepEqual(draws(several, { gender: 'male' }), [2 ** 32, 1]);
+    assert.deepEqual(draws(several, {}), [2 ** 32, 2, 1]);
+});
+
 
 // 10d: first names of `common`, `uncommon` and `rare` sizes; the share of each class over evenly spread draws, each on a fresh used set unless one is given.
 const classList = sizes => Object.entries(sizes).flatMap(([commonness, n]) =>
