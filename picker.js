@@ -123,12 +123,12 @@ const PLAIN = { ø: 'o', ł: 'l', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', ð: 'd'
 const plainKey = s => norm(s).replace(/[øłßæœıðþəʻʼ]/g, c => PLAIN[c]);
 
 // The plain spelling keys of the names no pick may give: the entries of the user's list (one per line, or between
-// commas or semicolons of any script; a space separates nothing) and the first and last word of
-// each name the chat's people carry.
+// commas or semicolons of any script; a space separates nothing) and, of each name the chat's people carry,
+// the words it begins with and those it ends with (a first or last name may be several: Da Cruz).
 export function excludedKeys(listText, takenNames) {
     const words = takenNames.flatMap(name => {
         const parts = String(name ?? '').split(/\s+/).filter(plainKey);
-        return parts.length > 0 ? [parts[0], parts.at(-1)] : [];
+        return parts.flatMap((_, i) => [parts.slice(0, i + 1).join(' '), parts.slice(i).join(' ')]);
     });
     const entries = String(listText ?? '').split(/[\n,،，、､;\u037e；؛፤⁏﹔︔]/);
     return new Set([...entries, ...words].map(plainKey).filter(Boolean));
@@ -196,7 +196,8 @@ function normalizeFilters(filters) {
 
 // Drops filters in DROP_ORDER until a name matches, then puts back every
 // dropped filter that was not part of the conflict, most important first; then
-// drops the SOUND_FILTERS until ENOUGH names match.
+// drops the SOUND_FILTERS until ENOUGH names match, and puts back once more what
+// conflicted only with one of those.
 function relaxFilters(firstNames, filters) {
     const current = { ...filters };
     const dropped = [];
@@ -206,16 +207,18 @@ function relaxFilters(firstNames, filters) {
         delete current[field];
         dropped.push(field);
     }
-    for (const field of [...dropped].reverse()) {
-        const trial = { ...current, [field]: filters[field] };
-        if (filterFirstNames(firstNames, trial).length === 0) continue;
-        current[field] = filters[field];
-        dropped.splice(dropped.indexOf(field), 1);
-    }
+    const putBack = fields => {
+        for (const field of [...fields].reverse()) {
+            const trial = { ...current, [field]: filters[field] };
+            if (filterFirstNames(firstNames, trial).length > 0) current[field] = filters[field];
+        }
+    };
+    putBack(dropped);
     for (const field of SOUND_FILTERS) {
         if (filterFirstNames(firstNames, current).length >= ENOUGH) break;
         delete current[field];
     }
+    putBack(dropped.filter(field => !(field in current) && !SOUND_FILTERS.includes(field)));
     return { current, relaxed: DROP_ORDER.filter(field => field in filters && !(field in current)) };
 }
 

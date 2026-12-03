@@ -183,6 +183,16 @@ test('R15-2: no other filter is dropped for a small group of names', () => {
     assert.deepEqual(pick.relaxed_filters, ['role']);
 });
 
+test('R15-2: a filter that conflicted only with one dropped for too few names comes back', () => {
+    const firsts = [
+        ...Array.from({ length: 5 }, (_, i) => makeEntry({ name: `H${i}`, role: ['hero'], commonness: 'common' })),
+        ...Array.from({ length: 30 }, (_, i) => makeEntry({ name: `R${i}`, role: ['neutral'], commonness: 'rare' })),
+    ];
+    const pick = pickFresh(firsts, [makeSurname()], { commonness: 'rare', role: 'hero' });
+    assert.equal(pick.commonness, 'rare');
+    assert.deepEqual(pick.relaxed_filters, ['role']);
+});
+
 test('a filter sent as a list matches any of its values, in every kind of field', () => {
     const firsts = [
         makeEntry({ name: 'Ann', gender: 'female', age: ['child'], commonness: 'common', genre: ['horror'] }),
@@ -443,14 +453,19 @@ test('R15-1: a name typed in plain letters excludes the name with letters of its
 
 test('R4: of a taken name only the first and the last word count, not a particle between them', () => {
     const keys = excludedKeys('', ['Ludwig van Beethoven', 'Pell', '- Ana de la Cruz -']);
-    assert.deepEqual([...keys], ['ludwig', 'beethoven', 'pell', 'ana', 'cruz']);
-    const names = ['Văn', 'Ludwig', 'Beethoven'].map(name => makeEntry({ name }));
-    assert.deepEqual(withoutNames(names, keys).map(e => e.name), ['Văn']);
+    const names = ['Văn', 'Dela', 'Ludwig', 'Beethoven', 'Pell', 'Ana', 'Cruz'].map(name => makeEntry({ name }));
+    assert.deepEqual(withoutNames(names, keys).map(e => e.name), ['Văn', 'Dela']);
+});
+
+test('R4: a first or last name of several words is taken as one', () => {
+    const keys = excludedKeys('', ['Ahura Mazda', 'Aida Marcela Pell', 'Ana Da Cruz']);
+    const names = ['Ahura Mazda', 'Aida Marcela', 'Da Cruz', 'Marcela', 'Da'].map(name => makeEntry({ name }));
+    assert.deepEqual(withoutNames(names, keys).map(e => e.name), ['Marcela', 'Da']);
 });
 
 test('R4: the first and last word of the persona, character and group names is taken; a missing name is none', () => {
     const keys = excludedKeys('', ['Anna-Lena Voß', 'Mr. Crane', undefined, '']);
-    assert.deepEqual([...keys], ['annalena', 'voss', 'mr', 'crane']);
+    assert.deepEqual([...keys].sort(), ['annalena', 'annalenavoss', 'crane', 'mr', 'mrcrane', 'voss']);
 });
 
 test('R15-1: a class the list empties relaxes; a culture whose surnames it empties gives none', () => {
