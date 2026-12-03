@@ -126,6 +126,17 @@ function checkDocuments(data) {
     assert.deepEqual(cultures.split(', ').sort(), enums.language_ethnicity, 'advertisement');
 }
 
+// A name of 1995 on alone is no adult's (R15-2b): the English ones the US births correct, and every culture's own.
+function checkRecentNames(data) {
+    const ageOf = (culture, name) => data.first_names.find(e => e.language_ethnicity === culture && e.name === name).age;
+    for (const name of ['Genesis', 'Nevaeh', 'Zoey', 'Jaxon']) assert.ok(!ageOf('english', name).includes('adult'), name);
+    assert.ok(!ageOf('finnish', 'Aada-Emilia').includes('adult'));
+    const ezekiel = data.first_names.find(e => e.language_ethnicity === 'english' && e.name === 'Ezekiel');
+    assert.ok(ezekiel.age.includes('adult') && ezekiel.era.includes('victorian'));
+    assert.deepEqual(data.first_names.filter(e => e.age.length === 0).map(e => e.name), []);
+    assert.deepEqual(data.first_names.filter(e => e.name === 'ماي').map(e => e.language_ethnicity), ['arabic']);
+}
+
 function checkPinnedNames(data) {
     const firsts = keysOf(data.first_names);
     const lasts = keysOf(data.last_names);
@@ -197,5 +208,5 @@ function checkCommonNames(data) {
 
 test('database invariants', () => {
     const data = JSON.parse(readFileSync(new URL('./data/name_database.tagged.json', ROOT), 'utf8'));
-    for (const check of [checkNamesAndHandles, checkSurnameGenders, checkCultures, checkPinnedNames, checkSurnamesReachable, checkDocuments, checkNoNameLost, checkCommonNames]) check(data);
+    for (const check of [checkNamesAndHandles, checkSurnameGenders, checkCultures, checkRecentNames, checkPinnedNames, checkSurnamesReachable, checkDocuments, checkNoNameLost, checkCommonNames]) check(data);
 });

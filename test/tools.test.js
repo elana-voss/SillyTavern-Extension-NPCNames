@@ -12,7 +12,7 @@ import { addNames, keepEntered, parseLines } from '../tools/db.mjs';
 import { labelLines, nameOfLabel, nameQueries, parseCsv, rankRows, wikidata } from '../tools/wikidata.mjs';
 import { client } from '../tools/nanogpt.mjs';
 import { ancientTags, applyTags, commonnessFor, decideNew, decideTags, isBlanket, listRanks, parseTagAnswers, tagsFor } from '../tools/name-tags.mjs';
-import { bothSexes, decide, firstNameTags, heldBy, knownKeys, lastNameTags, mergeSexes, newFirstNames, newSurnames, parseAnswers, readJobs } from '../tools/name-read.mjs';
+import { bothSexes, decide, firstNameTags, heldBy, knownKeys, lastNameTags, mergeSexes, newFirstNames, newSurnames, parseAnswers, periodTags, readJobs } from '../tools/name-read.mjs';
 import { ROOT } from './helpers.js';
 
 test('overused check folds case and accents, and no name of the new batch is on the list', () => {
@@ -416,6 +416,11 @@ test('10-fix: a surname milestone 10 added takes the periods 10c\'s readers agre
     const held = lastNameTags({ allure: 'pleasant', theme: null });
     const t = tagsFor(held, read);
     assert.deepEqual([[...t.era].sort(), t.genre], [lastNameTags({ periods: 'AC', allure: 'pleasant', theme: null }).era.sort(), ['sliceOfLife', 'noirDetective']]);
+});
+
+test("R15-2: a name of 1995 on alone is no adult's, one read from today's lists keeps adult", () => {
+    assert.deepEqual([periodTags('EF').age, periodTags('F').age, periodTags('DE').age, periodTags('A').age], [['child', 'youngAdult'], ['child'], ['youngAdult', 'adult'], ['adult']]);
+    assert.ok(firstNameTags({ periods: 'EF', allure: 'pleasant', theme: null }).age.includes('adult'));
 });
 
 test('10-fix: a Latin name from today\'s lists is tagged as 10c tags Latin names, borne only in antiquity: adult, ancient, rare', () => {
