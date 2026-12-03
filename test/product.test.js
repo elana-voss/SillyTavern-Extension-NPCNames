@@ -242,6 +242,19 @@ test('10e: the AI passes a commonness only when the story calls for it', () => {
     assert.ok(buildToolParameters({}).properties.commonness.description.includes(only), 'commonness field');
 });
 
+test('R15-2: the AI passes role, intelligence, allure and themes only when the story calls for a name that sounds so', () => {
+    const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
+    const only = 'only when the story calls for a name that sounds so';
+    assert.ok(ad.includes(`Pass \`role\`, \`intelligence\`, \`allure\` and \`themes\` ${only}; otherwise leave them out`), 'instructions');
+    assert.ok(TOOL_DESCRIPTION.includes(`Pass role, intelligence, allure and themes ${only}; otherwise leave them out`), 'tool description');
+    const fields = buildToolParameters({}).properties;
+    for (const field of ['role', 'intelligence', 'allure', 'themes']) {
+        assert.ok(fields[field].description.includes(`Pass ${only}`), field);
+        assert.match(ad, new RegExp(`^- \`${field}\`: .* Pass it ${only}; otherwise leave it out\.`, 'm'), field);
+    }
+    assert.ok(!/richer the filter|some, or all/.test(ad), 'nothing pushes more filters');
+});
+
 test('C1: the AI is told a genre makes names likelier and leaves none out', () => {
     assert.equal(buildToolParameters({}).properties.genre.description, "The story's flavour; names fitting it become likelier, none is left out.");
 });

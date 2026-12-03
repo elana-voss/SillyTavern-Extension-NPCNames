@@ -5,7 +5,7 @@
 export const TOOL_NAME = 'suggest_npc_name';
 
 export const TOOL_DESCRIPTION =
-    `Settle a new character's name: call ${TOOL_NAME}, with filters that fit the character as already established, at the latest before the reply in which their name first appears. An earlier call is fine if you keep the name back: it is the narrator's until the user's character hears or reads it (someone says it, it is written somewhere visible); until then, describe them. Returns a curated first name, with a last name where the culture has surnames, and classification tags (era, role, intelligence, allure, etc). Do NOT invent names yourself. Pass race: human for every person; race: mythical only for a god, spirit or monster; race: elf, race: dwarf or race: dragon for those; a mythology filter goes with race: mythical, never human. Pass commonness only when the story calls for it; otherwise leave it out.`;
+    `Settle a new character's name: call ${TOOL_NAME}, with filters that fit the character as already established, at the latest before the reply in which their name first appears. An earlier call is fine if you keep the name back: it is the narrator's until the user's character hears or reads it (someone says it, it is written somewhere visible); until then, describe them. Returns a curated first name, with a last name where the culture has surnames, and classification tags (era, role, intelligence, allure, etc). Do NOT invent names yourself. Pass race: human for every person; race: mythical only for a god, spirit or monster; race: elf, race: dwarf or race: dragon for those; a mythology filter goes with race: mythical, never human. Pass commonness only when the story calls for it; otherwise leave it out. Pass role, intelligence, allure and themes only when the story calls for a name that sounds so; otherwise leave them out.`;
 
 // Sent with every name: the last thing the AI reads before it writes on.
 export const REVEAL_NOTE =
@@ -42,14 +42,17 @@ export function buildToolParameters(enumValues) {
             race: enumField(enumValues.race, 'human for every person; mythical only for a god, spirit or monster; elf, dwarf or dragon for those.'),
             age: enumField(enumValues.age, 'Lifestage the name fits.'),
             era: enumField(enumValues.era, 'Period the name evokes.'),
-            role: enumField(enumValues.role, 'Narrative function (hero, villain, mentor, ...).'),
+            role: enumField(
+                enumValues.role,
+                'Narrative function (hero, villain, mentor, ...). Pass only when the story calls for a name that sounds so; otherwise leave it out.',
+            ),
             intelligence: enumField(
                 enumValues.intelligence,
-                'How cerebral the name sounds: blunt / plain / average / thoughtful / bookish.',
+                'How cerebral the name sounds: blunt / plain / average / thoughtful / bookish. Pass only when the story calls for a name that sounds so; otherwise leave it out.',
             ),
             allure: enumField(
                 enumValues.allure,
-                'How attractive the name sounds: harsh / unremarkable / pleasant / pretty / striking.',
+                'How attractive the name sounds: harsh / unremarkable / pleasant / pretty / striking. Pass only when the story calls for a name that sounds so; otherwise leave it out.',
             ),
             commonness: enumField(
                 enumValues.commonness,
@@ -59,7 +62,7 @@ export function buildToolParameters(enumValues) {
             themes: {
                 type: 'array',
                 items: { type: 'string', enum: enumValues.themes },
-                description: 'Zero or more decorative tags (overlap match).',
+                description: 'Zero or more decorative tags (overlap match). Pass only when the story calls for a name that sounds so; otherwise leave it out.',
             },
         },
     };
