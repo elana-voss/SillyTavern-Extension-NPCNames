@@ -68,7 +68,7 @@ The extension also adds a chunk of text just before the latest chat message, exp
 
 ## How it works
 
-The AI calls the tool at the latest before the reply in which a new character's name first appears; it may call earlier and keep the name to itself, as the narrator's knowledge, until your character hears or reads it. Until then it describes them. Each answer carries a `reveal` note that says so. A card or your own instructions can say how names are revealed. It can pass filters like gender, culture, era, genre. It gets back a first and last name plus a few tags to colour the narration; gods, dragons, cyberpunk handles, Native American and Mongolian figures get a single name: gods take no surname and the database has none for the others. A name already used in the chat will not come back from the same culture until every name fitting the request has been used. A first name or surname equal to a word of your persona's name, the character's or a group member's is not given either.
+The AI calls the tool at the latest before the reply in which a new character's name first appears; it may call earlier and keep the name to itself, as the narrator's knowledge, until your character hears or reads it. Until then it describes them. Each answer carries a `reveal` note that says so. A card or your own instructions can say how names are revealed. It can pass filters like gender, culture, era, genre. It gets back a first and last name plus a few tags to colour the narration; gods, dragons, cyberpunk handles, Native American and Mongolian figures get a single name: gods take no surname and the database has none for the others. A name already used in the chat will not come back from the same culture until every name fitting the request has been used. A first name or surname equal to the first or last word of your persona's name, the character's or a group member's is not given either.
 
 Pseudo-signature of `suggest_npc_name` (every argument is optional, pass any subset):
 ```
@@ -96,7 +96,7 @@ The values currently in the database:
 
 `race: human` is for every person; `mythical` only for a god, spirit or monster. A `mythology` filter goes with `race: mythical`, never `human`: when nothing matches, `mythology` is dropped before `race` and the pantheon is lost. `cyberpunkHandle` holds online handles (GhostRunner, Nova404), not names.
 
-A filter sent as a list matches any of its values. Unknown values are tolerated: the picker drops only the filters that stop a name from matching and reports them. A `genre` never leaves a name out and is never reported as relaxed: with T unused matching names tagged with it, a pick comes from those T with chance T/20 (always from 20 on), else from all matching names. Some genres hold very few tagged names, so their picks are mostly ordinary names.
+A filter sent as a list matches any of its values. Unknown values are tolerated: the picker drops only the filters that stop a name from matching and reports them. An `age` is ignored, and not reported as relaxed, when every `era` asked for is past (`ancient`, `victorian`, `nineteenTwenties`, `midcentury`), as the age tags count from today. A `genre` never leaves a name out and is never reported as relaxed: with T unused matching names tagged with it, a pick comes from those T with chance T/20 (always from 20 on), else from all matching names. Some genres hold very few tagged names, so their picks are mostly ordinary names.
 
 ## Data Source
 

@@ -200,3 +200,12 @@ test('database invariants', () => {
     const data = JSON.parse(readFileSync(new URL('./data/name_database.tagged.json', ROOT), 'utf8'));
     for (const check of [checkNamesAndHandles, checkSurnameGenders, checkCultures, checkPinnedNames, checkSurnamesReachable, checkDocuments, checkNoNameLost, checkCommonNames]) check(data);
 });
+
+test('R12: victorian and child relaxes nothing in any culture that has victorian names', () => {
+    const db = JSON.parse(readFileSync(new URL('./data/name_database.tagged.json', ROOT), 'utf8'));
+    const cultures = [...new Set(db.first_names.filter(e => e.race === 'human' && e.era.includes('victorian')).map(e => e.language_ethnicity))];
+    const relaxed = cultures.filter(c => pickName(db.first_names, db.last_names,
+        { race: 'human', language_ethnicity: c, era: 'victorian', age: 'child' }, new Set(), new Set()).relaxed_filters);
+    assert.ok(cultures.length > 20, `${cultures.length} cultures`);
+    assert.deepEqual(relaxed, []);
+});

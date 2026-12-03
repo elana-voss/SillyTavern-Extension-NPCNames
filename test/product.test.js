@@ -24,7 +24,7 @@ test('drops filters in priority order when intersection is empty', () => {
     })];
     const lasts = [makeSurname({ name: 'Volkov', language_ethnicity: 'slavicRussian' })];
     const pick = pickFresh(firsts, lasts, { gender: 'female', language_ethnicity: 'slavicRussian', age: 'child',
-        era: 'nineteenTwenties', role: 'villain', intelligence: 'bookish', themes: ['celestial'] });
+        era: 'nearFuture', role: 'villain', intelligence: 'bookish', themes: ['celestial'] });
     assert.equal(pick.first_name, 'Mira');
     assert.ok(pick.relaxed_filters.includes('themes'));
     assert.ok(pick.relaxed_filters.includes('age'));
@@ -97,6 +97,21 @@ test('a genre prefers names carrying it, and an untagged one after them is no re
     const two = pickName(firsts, lasts, { genre: 'steampunk' }, usedFirst, new Set(), fixedRng);
     assert.equal(two.first_name, 'Plain');
     assert.equal(two.relaxed_filters, undefined);
+});
+
+test('R12: an age is ignored, not relaxed, when every era asked is past', () => {
+    const firsts = [makeEntry({ name: 'Bess', age: ['adult', 'elder'], era: ['victorian'] }), makeEntry({ name: 'Zoe', age: ['child'], era: ['contemporary'] })];
+    const ask = era => pickFresh(firsts, [], { age: 'child', era });
+    for (const era of ['victorian', ['victorian', 'ancient', 'nineteenTwenties', 'midcentury']]) {
+        assert.equal(ask(era).first_name, 'Bess');
+        assert.equal(ask(era).relaxed_filters, undefined);
+    }
+    assert.equal(ask('contemporary').first_name, 'Zoe');
+    assert.equal(ask(['victorian', 'modern']).first_name, 'Bess');
+    assert.deepEqual(ask(['victorian', 'modern']).relaxed_filters, ['age'], 'a present era among them keeps the age');
+    assert.equal(ask(undefined).first_name, 'Zoe', 'no era keeps the age');
+    const other = ask('midcentury');
+    assert.deepEqual(other.relaxed_filters, ['era'], 'the ignored age does not come back with the era relaxed');
 });
 
 test('C1: a genre never leaves a name out, nor makes another filter drop', () => {
@@ -369,7 +384,14 @@ test('R15-1: a name typed in plain letters excludes the name with letters of its
     assert.deepEqual(withoutNames(names, keys).map(e => e.name), []);
 });
 
-test('R4: each word of the persona, character and group names is taken; a missing name is none', () => {
+test('R4: of a taken name only the first and the last word count, not a particle between them', () => {
+    const keys = excludedKeys('', ['Ludwig van Beethoven', 'Pell', '- Ana de la Cruz -']);
+    assert.deepEqual([...keys], ['ludwig', 'beethoven', 'pell', 'ana', 'cruz']);
+    const names = ['Văn', 'Ludwig', 'Beethoven'].map(name => makeEntry({ name }));
+    assert.deepEqual(withoutNames(names, keys).map(e => e.name), ['Văn']);
+});
+
+test('R4: the first and last word of the persona, character and group names is taken; a missing name is none', () => {
     const keys = excludedKeys('', ['Anna-Lena Voß', 'Mr. Crane', undefined, '']);
     assert.deepEqual([...keys], ['annalena', 'voss', 'mr', 'crane']);
 });

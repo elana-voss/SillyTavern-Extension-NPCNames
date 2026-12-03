@@ -1,4 +1,4 @@
-// The name pick: filters (dropped in DROP_ORDER when nothing matches), the used list per chat, a
+// The name pick: filters (dropped in DROP_ORDER when nothing matches; an age ignored in past eras), the used list per chat, a
 // first name leaning to names of the story's genre (never a filter) and to common names (leanPick),
 // and a surname of the first name's culture. Before it, the names the user excludes and the chat's own
 // people's names are left out (withoutNames, by `plainKey`); `norm` is the spelling key, the data tools' too.
@@ -118,9 +118,13 @@ const PLAIN = { ø: 'o', ł: 'l', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', ð: 'd'
 const plainKey = s => norm(s).replace(/[øłßæœıðþəʻʼ]/g, c => PLAIN[c]);
 
 // The plain spelling keys of the names no pick may give: the entries of the user's list (one per line, or between
-// commas or semicolons of any script; a space separates nothing) and each word of the names the chat's people carry.
+// commas or semicolons of any script; a space separates nothing) and the first and last word of
+// each name the chat's people carry.
 export function excludedKeys(listText, takenNames) {
-    const words = takenNames.flatMap(name => String(name ?? '').split(/\s+/));
+    const words = takenNames.flatMap(name => {
+        const parts = String(name ?? '').split(/\s+/).filter(plainKey);
+        return parts.length > 0 ? [parts[0], parts.at(-1)] : [];
+    });
     const entries = String(listText ?? '').split(/[\n,،，、､;\u037e；؛፤⁏﹔︔]/);
     return new Set([...entries, ...words].map(plainKey).filter(Boolean));
 }
@@ -159,7 +163,11 @@ export function pickName(firstNames, lastNames, filters, usedFirst, usedLast, rn
     return buildResponse(firstPick, lastPick, relaxed);
 }
 
-// Every filter becomes a list of its wanted values; an empty value or list is no filter.
+// The eras a name's age tags say nothing about: those count from today (tools/name-read.mjs, periodTags).
+const PAST_ERAS = ['ancient', 'victorian', 'nineteenTwenties', 'midcentury'];
+
+// Every filter becomes a list of its wanted values; an empty value or list is no filter, nor is an age when
+// every era asked for is past.
 function normalizeFilters(filters) {
     const isValue = v => v !== null && v !== undefined && v !== '';
     const out = {};
@@ -167,6 +175,7 @@ function normalizeFilters(filters) {
         const wanted = [].concat(value).filter(isValue);
         if (wanted.length > 0) out[field] = wanted;
     }
+    if (out.era?.every(era => PAST_ERAS.includes(era))) delete out.age;
     return out;
 }
 
