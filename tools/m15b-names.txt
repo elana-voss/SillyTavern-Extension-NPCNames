@@ -1,0 +1,149 @@
+# Milestone 15: given names for both sexes that the cultures without an ambiguous human name lacked, proposed by Wikidata and
+# name-dataset, called both by two counting readers of three vendors, or by one and by Wikidata; made by tools/m15-read.mjs, commonest first per culture.
+# Not all enter: only those the review calls both, at most 20 a culture. Fields: first | culture | name | gender | source |
+# ages | eras | roles | intelligence | allure | commonness | genres | themes
+first | chinese | Lin | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | chinese | Nan | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | chinese | Qun | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | common | sliceOfLife,noirDetective | -
+first | chinese | Rui | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | chinese | Rong | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | chinese | Ran | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | uncommon | sliceOfLife,noirDetective | -
+first | chinese | Bīnbīn | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | chinese | Chunyu | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | uncommon | sliceOfLife,noirDetective | -
+first | german | Michi | ambiguous | name-dataset AT | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Flo | ambiguous | name-dataset AT | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | german | Ulli | ambiguous | Wikidata | adult,elder | midcentury,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Maxi | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Sigi | ambiguous | name-dataset AT | adult,elder | victorian,nineteenTwenties,midcentury,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Kim | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Hansi | ambiguous | Wikidata | adult,elder | midcentury,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Kay | ambiguous | name-dataset DE | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Domi | ambiguous | name-dataset AT | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Berni | ambiguous | name-dataset AT | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Dani | ambiguous | name-dataset DE | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | german | Chrisi | ambiguous | name-dataset AT | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | common | sliceOfLife,noirDetective | -
+first | german | Manu | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Jo | ambiguous | name-dataset DE | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Geri | ambiguous | name-dataset AT | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Nicola | ambiguous | Wikidata | child,youngAdult,adult,elder | victorian,nineteenTwenties,midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Pauli | ambiguous | name-dataset AT | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | german | Oli | ambiguous | name-dataset DE | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Friedel | ambiguous | Wikidata | adult,elder | victorian,nineteenTwenties,midcentury,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Friedl | ambiguous | Wikidata | adult,elder | victorian,nineteenTwenties,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Nikola | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Steff | ambiguous | name-dataset AT | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Kris | ambiguous | name-dataset DE | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Niki | ambiguous | name-dataset DE | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Petzi | ambiguous | name-dataset AT | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Didi | ambiguous | name-dataset DE | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Otti | ambiguous | name-dataset AT | adult,elder | victorian,nineteenTwenties,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Jona | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Lou | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | german | Ronni | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | ghanaian | Elorm | ambiguous | name-dataset GH | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | ghanaian | Dela | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | ghanaian | Kafui | ambiguous | name-dataset GH | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | ghanaian | Delali | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | ghanaian | Nhana | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | common | sliceOfLife,noirDetective | -
+first | ghanaian | Nhanha | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | common | sliceOfLife,noirDetective | -
+first | ghanaian | Promise | ambiguous | name-dataset GH | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | ghanaian | Sena | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | ghanaian | Seyram | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | ghanaian | Forgive | ambiguous | name-dataset GH | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | ghanaian | Eyram | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | ghanaian | Nharna | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | common | sliceOfLife,noirDetective | -
+first | ghanaian | Selasi | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | ghanaian | Makafui | ambiguous | name-dataset GH | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | ghanaian | Mawuena | ambiguous | name-dataset GH | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | ghanaian | Piesie | ambiguous | name-dataset GH | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | ghanaian | Fortune | ambiguous | name-dataset GH | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | japanese | Masami | ambiguous | Wikidata | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Chiaki | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Izumi | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Yuuki | ambiguous | name-dataset JP | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Tsubasa | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | japanese | Aoi | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | floral
+first | japanese | Rei | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Masumi | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Tomo | ambiguous | Wikidata | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Rio | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | japanese | Shinobu | ambiguous | Wikidata | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Kaname | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | japanese | Mutsumi | ambiguous | Wikidata | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Yuu | ambiguous | name-dataset JP | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Juri | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Sora | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | airy
+first | japanese | Ren | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | japanese | Haru | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | japanese | Hidemi | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | japanese | Mitsuki | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | japanese | Asahi | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | japanese | Shion | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | japanese | Iori | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | japanese | Mirai | ambiguous | name-dataset JP | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | celestial
+first | japanese | Misao | ambiguous | Wikidata | adult,elder | nineteenTwenties,midcentury,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | japanese | Hijiri | ambiguous | Wikidata | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | japanese | Toshimi | ambiguous | Wikidata | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | japanese | Teru | ambiguous | name-dataset JP | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | japanese | Mahiro | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | japanese | Rui | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | nigerian | Precious | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | gemstone
+first | nigerian | Favour | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | nigerian | Gift | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | nigerian | Promise | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | religious
+first | nigerian | Ugo | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | nigerian | Miracle | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | religious
+first | nigerian | Love | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | nigerian | Happy | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | nigerian | Divine | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | religious
+first | nigerian | Uzoma | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | nigerian | Uchechukwu | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | nigerian | Chidera | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | nigerian | Osas | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | nigerian | Chi | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | nigerian | Endurance | ambiguous | name-dataset NG | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | nigerian | Obiajulu | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | portuguese | Cris | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | portuguese | Rosario | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | religious
+first | portuguese | Fran | ambiguous | name-dataset BR | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | portuguese | Ju | ambiguous | name-dataset PT | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | portuguese | Dani | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | portuguese | Duda | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | portuguese | Darci | ambiguous | name-dataset BR | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | uncommon | sliceOfLife,noirDetective | -
+first | portuguese | Nadir | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | celestial
+first | portuguese | Alcione | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | portuguese | Juraci | ambiguous | name-dataset BR | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | portuguese | Cléo | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | portuguese | Adri | ambiguous | name-dataset BR | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | portuguese | Nene | ambiguous | name-dataset BR | adult,elder | midcentury,contemporary | neutral | average | unremarkable | uncommon | sliceOfLife,noirDetective | -
+first | portuguese | Regi | ambiguous | name-dataset BR | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | unremarkable | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Ale | ambiguous | name-dataset AR | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Maxi | ambiguous | Wikidata | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Fran | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | spanish | Dani | ambiguous | name-dataset ES | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | spanish | Rosario | ambiguous | Wikidata | child,youngAdult,adult,elder | nineteenTwenties,midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | religious
+first | spanish | Agus | ambiguous | name-dataset AR | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Fer | ambiguous | name-dataset MX | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Anto | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Karol | ambiguous | Wikidata | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | spanish | Mati | ambiguous | name-dataset AR | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Cris | ambiguous | Wikidata | youngAdult,adult | modern,contemporary | neutral | average | unremarkable | common | sliceOfLife | -
+first | spanish | Dany | ambiguous | name-dataset MX | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Lau | ambiguous | name-dataset AR | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Cele | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Cruz | ambiguous | Wikidata | child,youngAdult,adult,elder | nineteenTwenties,midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | religious
+first | spanish | Reyes | ambiguous | Wikidata | child,youngAdult,adult,elder | nineteenTwenties,midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | regal
+first | spanish | Adri | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Maty | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | More | ambiguous | name-dataset AR | adult | contemporary | neutral | average | unremarkable | common | sliceOfLife | -
+first | spanish | Aguss | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Jona | ambiguous | name-dataset AR | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Aguus | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | unremarkable | uncommon | sliceOfLife | -
+first | spanish | Yael | ambiguous | Wikidata | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Ari | ambiguous | name-dataset MX | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | common | sliceOfLife,noirDetective | -
+first | spanish | Naza | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Dami | ambiguous | name-dataset AR | youngAdult,adult | modern,contemporary | neutral | average | pleasant | common | sliceOfLife | -
+first | spanish | Abi | ambiguous | name-dataset MX | child,youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -
+first | spanish | Nani | ambiguous | name-dataset ES | youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Cristi | ambiguous | name-dataset ES | child,youngAdult,adult,elder | midcentury,modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife,noirDetective | -
+first | spanish | Coco | ambiguous | name-dataset MX | youngAdult,adult | modern,contemporary | neutral | average | pleasant | uncommon | sliceOfLife | -

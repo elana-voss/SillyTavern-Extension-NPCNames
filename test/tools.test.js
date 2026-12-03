@@ -14,7 +14,7 @@ import { client } from '../tools/nanogpt.mjs';
 import { ancientTags, applyTags, commonnessFor, decideNew, decideTags, isBlanket, listRanks, parseTagAnswers, tagsFor } from '../tools/name-tags.mjs';
 import { bothSexes, decide, firstNameTags, heldBy, knownKeys, lastNameTags, mergeSexes, newFirstNames, newSurnames, parseAnswers, readJobs } from '../tools/name-read.mjs';
 import { isShortForm } from '../tools/short-form.mjs';
-import { bothBear, bothShare, countingReaders, goesForward, isBoth, parseUnisex, sexIn, unisexPrompt } from '../tools/unisex.mjs';
+import { bothBear, bothShare, countingReaders, goesForward, isBoth, parseUnisex, readsCandidates, sexIn, unisexPrompt } from '../tools/unisex.mjs';
 import { ROOT } from './helpers.js';
 
 test('overused check folds case and accents, and no name of the new batch is on the list', () => {
@@ -503,6 +503,18 @@ test('milestone 15: a new name goes to the review on two counting readers, or on
     assert.equal(goesForward(row(['b', 'm', 'f'], 9, 4), all), true);
     assert.equal(goesForward(row(['b', 'b', 'm'], 0, 0), [1, 2]), false, 'a reader that counts for nothing is no vote');
     assert.equal(goesForward(row([null, null, 'm'], 9, 4), all), false);
+});
+
+test('milestone 15: the first pass reads new names outside the held cultures, the second only in the eight left without one', () => {
+    const reads = second => ['french', 'japanese', 'german', 'chinese', 'english', 'swahili', 'mongolian', 'irishGaelic'].filter(c => readsCandidates(c, second));
+    assert.deepEqual(reads(false), ['french']);
+    assert.deepEqual(reads(true), ['japanese', 'german', 'chinese']);
+});
+
+test('milestone 15: bearers counted only for a romanisation are no evidence; those of one written form are', () => {
+    const row = forms => ({ sexes: ['b', 'm', 'f'], male: 9, female: 9, forms });
+    assert.equal(goesForward(row([{ male: 9, female: 0 }, { male: 0, female: 9 }]), [0, 1, 2]), false);
+    assert.equal(goesForward(row([{ male: 4, female: 3 }]), [0, 1, 2]), true);
 });
 
 test('milestone 15: a reader that calls controls both more than now and then counts for nothing; the rest must all say both', () => {

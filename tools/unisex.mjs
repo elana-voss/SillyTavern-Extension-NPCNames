@@ -12,6 +12,13 @@ export const bothBear = ({ male = 0, female = 0 }) => Math.min(male, female) >= 
 /** name-dataset's row [rank, name, M, F] proposes one: 0.3 or more on each sex (a worldwide share, so it proves nothing). */
 export const bothShare = ([, , m, f]) => m >= 0.3 && f >= 0.3;
 
+/** The cultures whose held ambiguous names are read first; a new name enters one only where none of them holds. */
+export const HELD = ['chinese', 'english', 'german', 'ghanaian', 'japanese', 'nigerian', 'portuguese', 'swahili', 'irishGaelic', 'mongolian', 'spanish', 'icelandic'];
+/** Those of them the review left without a confirmed one: the second pass reads new names there. */
+export const SECOND = ['chinese', 'german', 'ghanaian', 'icelandic', 'japanese', 'nigerian', 'portuguese', 'spanish'];
+/** Whether a pass reads new names for a culture. */
+export const readsCandidates = (culture, second) => (second ? SECOND.includes(culture) : !HELD.includes(culture));
+
 const PEOPLES = /^peoples: .*$/m;
 const EXAMPLES = [['7 english,irishGaelic g', '7 english:b,irishGaelic:m g'], ['9 arabic g', '9 arabic:m g']];
 const SEX_OF = 'peoples: the peoples among whom it is an ordinary given name, as it is written here, each with a colon and the sex it is given to among them, m men, f women, b both, comma-separated with no spaces (a name may be italian:m,german:f); '
@@ -52,8 +59,11 @@ export function countingReaders(rows) {
 /** Whether every reader that counts, two at least, calls a name both sexes'. */
 export const isBoth = (row, counting) => counting.length >= 2 && counting.every(k => row.sexes[k] === 'b');
 
-/** Whether a new name goes to the review: two counting readers call it both sexes', or one where Wikidata's bearers do too. */
-export const goesForward = (row, counting) => counting.filter(k => row.sexes[k] === 'b').length >= (bothBear(row) ? 1 : 2);
+/**
+ * Whether a new name goes to the review: two counting readers call it both sexes', or one where Wikidata's bearers do
+ * too. With `forms` (the characters of a romanised name, each with its bearers) one form's bearers must.
+ */
+export const goesForward = (row, counting) => counting.filter(k => row.sexes[k] === 'b').length >= ((row.forms ? row.forms.some(bothBear) : bothBear(row)) ? 1 : 2);
 
 /** A fixed shuffle, so a rerun asks the same question: by the hash of culture and name. */
 export const shuffled = (items, salt, keyOf = e => e.name) => items

@@ -1,5 +1,5 @@
 // Where a culture's names are taken from on Wikidata: SOURCES, milestone 10b2's 14 cultures without a list, and
-// UNISEX_SOURCES, milestone 15's 35 cultures without an ambiguous human name.
+// UNISEX_SOURCES, milestone 15's 35 cultures without an ambiguous human name and, after them, the 8 of its second pass.
 // Who a culture's names are taken from: people (a Wikidata pattern on ?p: citizenship P27 or ethnic group
 // P172) and names whose language (P407) is the culture's; `lang` is the label language, the script the
 // culture holds today (Thai in Thai, Ukrainian in Cyrillic, Mongolian and Nepalese in Latin letters).
@@ -26,6 +26,7 @@ export const SOURCES = {
 const people = (...countries) => countries.map(q => `wdt:P27 wd:${q}`);
 // Milestone 15: `people` as above; `languages` are those whose items of the class unisex given name (P31 Q3409032) propose
 // a name; `lang` the label language. A 10b2 culture keeps its own people, names and lang, so its stored queries serve.
+// `forms`: the label language of the characters a romanised name is written in.
 export const UNISEX_SOURCES = {
     albanian: { people: people('Q222', 'Q1246'), languages: ['Q8748'], lang: 'sq' },
     arabic: { people: people('Q851', 'Q79', 'Q1028', 'Q796', 'Q810', 'Q822', 'Q858'), languages: ['Q13955'], lang: 'ar' },
@@ -63,4 +64,12 @@ export const UNISEX_SOURCES = {
     thai: { ...SOURCES.thai, languages: ['Q9217'] },
     turkish: { people: people('Q43'), languages: ['Q256'], lang: 'tr' },
     ukrainian: { ...SOURCES.ukrainian, languages: ['Q8798'] },
+    chinese: { people: people('Q148', 'Q865', 'Q8646'), languages: ['Q7850', 'Q9192'], lang: 'en', forms: 'zh' },
+    german: { people: people('Q183', 'Q40'), languages: ['Q188'], lang: 'de' },
+    ghanaian: { people: people('Q117'), languages: ['Q28026', 'Q36850', 'Q30005', 'Q33287'], lang: 'en' },
+    icelandic: { people: people('Q189'), languages: ['Q294'], lang: 'is' },
+    japanese: { people: people('Q17'), languages: ['Q5287'], lang: 'en', forms: 'ja' },
+    nigerian: { people: people('Q1033'), languages: ['Q56475', 'Q33578'], lang: 'en' },
+    portuguese: { people: people('Q45', 'Q155'), languages: ['Q5146'], lang: 'pt' },
+    spanish: { people: people('Q29', 'Q96', 'Q414', 'Q739'), languages: ['Q1321'], lang: 'es' },
 };
