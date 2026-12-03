@@ -1,8 +1,8 @@
 // Milestone 15's reading of names for both sexes: which names propose themselves (Wikidata's bearers by sex, the
 // class unisex given name, name-dataset's shares), the readers' blind question with a sex per people and its parser,
 // the controls (held names of one sex, unlabelled among the candidates) that say whether a reader counts in a
-// culture, and the rule: a name goes forward where every reader that counts calls it a given name of both sexes
-// there. Run by tools/m15-read.mjs; the first-name question's other fields and the spelling keys are name-read.mjs's.
+// culture, and the rule: a name goes to the review where two readers that count call it a given name of both sexes
+// there, or one and Wikidata's bearers. Run by tools/m15-read.mjs; the first-name question's other fields and the spelling keys are name-read.mjs's.
 import { createHash } from 'node:crypto';
 import { CULTURES, parseAnswers, promptFor } from './name-read.mjs';
 
@@ -51,6 +51,9 @@ export function countingReaders(rows) {
 
 /** Whether every reader that counts, two at least, calls a name both sexes'. */
 export const isBoth = (row, counting) => counting.length >= 2 && counting.every(k => row.sexes[k] === 'b');
+
+/** Whether a new name goes to the review: two counting readers call it both sexes', or one where Wikidata's bearers do too. */
+export const goesForward = (row, counting) => counting.filter(k => row.sexes[k] === 'b').length >= (bothBear(row) ? 1 : 2);
 
 /** A fixed shuffle, so a rerun asks the same question: by the hash of culture and name. */
 export const shuffled = (items, salt, keyOf = e => e.name) => items

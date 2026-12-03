@@ -17,7 +17,7 @@ import { CULTURES, decide, firstNameTags, heldBy, namesFileText, readJobs } from
 import { ancientTags, commonnessFor, listRanks, scriptOf } from './name-tags.mjs';
 import { client } from './nanogpt.mjs';
 import { loadOverused } from './overused.mjs';
-import { bothBear, bothShare, controlCount, countingReaders, isBoth, parseUnisex, sexIn, shuffled, unisexPrompt } from './unisex.mjs';
+import { bothBear, bothShare, controlCount, countingReaders, goesForward, isBoth, parseUnisex, sexIn, shuffled, unisexPrompt } from './unisex.mjs';
 import { nameOfLabel, nameQueries, rankRows, wikidata } from './wikidata.mjs';
 import { UNISEX_SOURCES } from './wikidata-sources.mjs';
 import { norm } from '../picker.js';
@@ -139,7 +139,7 @@ function judge(list) {
     for (const j of jobs) {
         const groups = decide(j.entries.map(e => e.name), j.answers, culture, held, 'first', { also });
         for (const [i, e] of j.entries.entries()) {
-            e.both = isBoth(e, list.counting);
+            e.both = (e.origin === 'new' ? goesForward : isBoth)(e, list.counting);
             const g = groups.find(x => x.members.includes(i + 1));
             if (e.origin !== 'new' || !e.both) continue;
             e.why = !g ? 'no name on two of three' : g.form !== i + 1 ? `same as ${j.entries[g.form - 1].name}` : g.present ? 'held by another spelling'
@@ -221,7 +221,7 @@ writeFileSync(new URL('read.txt', OUT), 'culture | origin | gender held | both |
 writeFileSync(new URL('proposed.json', OUT), JSON.stringify(parts.flatMap(b => b.entries.map((e, k) => ({ id: `${b.culture}/${k + 1}`, culture: b.culture, name: e.name, origin: e.origin, gender: e.gender ?? null }))), null, 1));
 if (flag('write')) writeFileSync(new URL('m15-names.txt', import.meta.url), namesFileText([
     'Milestone 15: given names for both sexes that the cultures without an ambiguous human name lacked, proposed by Wikidata and',
-    'name-dataset, called both by every counting reader of three vendors; made by tools/m15-read.mjs, commonest first per culture.',
+    'name-dataset, called both by two counting readers of three vendors, or by one and by Wikidata; made by tools/m15-read.mjs, commonest first per culture.',
     'Not all enter: only those the review calls both, at most 20 a culture. Fields: first | culture | name | gender | source |',
     'ages | eras | roles | intelligence | allure | commonness | genres | themes'],
 lists.flatMap(l => l.forward.slice(0, SEND).map(e => ({ culture: l.culture, name: e.name, gender: 'ambiguous', tags: e.tags,
