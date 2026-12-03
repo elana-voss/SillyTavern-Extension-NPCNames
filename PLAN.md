@@ -47,7 +47,7 @@ Run by the skill software-project. Every token figure is Claude's estimate (inpu
 | 11b | Genre tags for fantasy: a read of which names were borne in the middle ages | R11, R12 | To do | Low | 12M | 0.6M | Optional, later (as 11a) |
 | 12 | A name is kept back until the story reveals it, and a quick on/off switch | R10, R12, R13 | Done | | 5M | 0.2M | Claude 7.2M (Opus 5.5 medium, 95 turns), nano-gpt 0.29M input (live run, 20 chats); tests `npm test` 85 of 85; test bed 28 of 28 (quickSwitch, openai, statusBadge); no code review due (about 80 lines of product code) |
 | 13 | Names made from syllables: investigation and evaluation only, nothing built; findings put to the owner (the two sources, their licences, sample names judged against R2's "real world names") | R14 | To do | Medium | 2M | 0 | |
-| 14 | Feedback on names and reveals | R2, R4, R10, R12, R13, R15 | In progress | High | 10M | 0.22M | |
+| 14 | Feedback on names and reveals | R2, R4, R10, R12, R13, R15 | Done | | 10M | 0.22M | Claude 6.8M (four Opus 5.5 medium build agents 3.6M; Fable 5.2 medium: options 0.35M, plan review 0.95M, the review the owner ordered 1.88M), nano-gpt 0.226M; no code review of its own (about 100 product lines) |
 | | Total | | | | 116.5M | 6.78M | |
 
 Each milestone ends with `npm test` passing and the extension working on the test bed.
@@ -69,8 +69,7 @@ Each milestone ends with `npm test` passing and the extension working on the tes
 
 ## Questions for the owner
 
-- Milestone 14, open, not yet put (Fable's): asking the user for model, version and tool line where Tiffany shows (not in the data).
-- Milestone 14, open: thin groups in data from before this milestone. Era timeless: 233 first names of 9807 (32 English, 0 German; 170 of the 233 rare). Ambiguous in Scandinavian: 11, no human; all are Norse beings tagged `race: mythical`, Hrist and Audhumbla too, so their tag is right. Mistral asked for a human adult of ambiguous gender (station, both calls); no such name exists, so `DROP_ORDER` (picker.js:5) drops race before culture and gender, which leaves the 8 adult gods and monsters, without a surname.
+- Milestone 14, open, put to the owner 2026-12-03 (may a request for a human get a mythical being; not answered); the push and release also wait for his word: thin groups in data from before this milestone. Era timeless: 233 first names of 9807 (32 English, 0 German; 170 of the 233 rare). Ambiguous in Scandinavian: 11, no human; all are Norse beings tagged `race: mythical`, Hrist and Audhumbla too, so their tag is right. Mistral asked for a human adult of ambiguous gender (station, both calls); no such name exists, so `DROP_ORDER` (picker.js:5) drops race before culture and gender, which leaves the 8 adult gods and monsters, without a surname.
 - Milestones 9 and 10a to 10d: Claude 53.5M tokens (the owner, 2026-11-19: "yes, and work through it without stops"), then until done (the owner, 2026-11-19: "go on until you are done, stop bugging me because of tokens. do not stop all the time."); nano-gpt up to 15M (the owner, 2026-11-19: "you can use more nano-gpt tokens if you like, it is near unlimited for this work, 15 million easily"). Next: milestone 13's investigation, waiting for the owner's yes (nano-gpt: none).
 - Thin after 10b2, no honest source for more: Mayan first names (0) and surnames (1), tried Wikidata given and family names of people of Maya ethnic groups and names in Mayan languages.
 - Thin after 10b2: Native American first names (0), tried Wikidata given names of people of Native American ethnic groups.
