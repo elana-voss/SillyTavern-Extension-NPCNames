@@ -1,0 +1,452 @@
+# Milestone 15: the names review's verdict (Fable 5.2 medium) on each name read, as given; origin new, held (a held one-sex name the readers
+# called both), control (a held one-sex name, unlabelled in the review) or ambiguous (held as ambiguous); gender as held then, - where new.
+# Fields: culture/number | name | women, men, both, short form, not a name, unknown | reason | origin | gender
+arabic/1 | Shams | both | women mostly; men too, less sure | new | -
+arabic/2 | بيان | both | women mostly, men in Iraq and Gulf | new | -
+arabic/3 | إحسان | both | given to both sexes | new | -
+arabic/4 | جود | both | modern, girls mostly, boys too | new | -
+arabic/5 | زين | both | men mostly, women in the Levant | new | -
+arabic/6 | نهاد | both | classic name for both sexes | new | -
+arabic/7 | صفاء | both | women mostly, men in Iraq | new | -
+arabic/8 | Ikram | women | female among Arabs; male is Akram | new | -
+arabic/9 | نضال | both | men mostly, women in the Levant | new | -
+arabic/10 | ماي | women | female; usual Arabic spelling is مي | control | female
+arabic/11 | مختار | men | male name | control | male
+arabic/12 | عطية | men | male, older; female use rare | new | -
+arabic/13 | خالد | men | male name | control | male
+arabic/14 | براء | men | mostly male; female use uncommon | new | -
+azerbaijani/1 | Xayal | men | male; proper spelling Xəyal, female Xəyalə | new | -
+azerbaijani/2 | Seyran | men | male in Azerbaijan | new | -
+azerbaijani/3 | Ceyhun | men | male name | control | male
+azerbaijani/4 | Ramil | men | male name | control | male
+azerbaijani/5 | Nigar | women | female name | control | female
+dutch/1 | Jesse | men | male in Dutch use | new | -
+dutch/2 | Mattheus | men | male name | control | male
+dutch/3 | Hennie | both | registered for men and women | new | -
+dutch/4 | Pleun | both | given to both sexes | new | -
+dutch/5 | Adrie | both | given to both sexes | new | -
+dutch/6 | Juul | both | given to both sexes | new | -
+dutch/7 | Tonny | both | given to both sexes | new | -
+dutch/8 | Lou | both | older men, younger girls | new | -
+dutch/9 | Jip | both | given to both sexes | new | -
+dutch/10 | Diede | both | given to both, women more | new | -
+dutch/11 | Adri | both | given to both sexes | new | -
+dutch/12 | Jaimy | both | Dutch spelling of Jamie, both | new | -
+dutch/13 | Gijsbert | men | male name | control | male
+dutch/14 | Jente | both | girls in Netherlands, boys in Flanders | new | -
+dutch/15 | Kim | women | female; male bearers are few | new | -
+dutch/16 | Indy | both | modern, boys and girls | new | -
+dutch/17 | Mischa | both | given to both in the Netherlands | new | -
+dutch/18 | Elke | women | female name | control | female
+dutch/19 | Dicky | unknown | nickname of Dick; female use unverified | new | -
+dutch/20 | Gerrie | both | given to both sexes | new | -
+dutch/21 | Koos | men | male as held; from Jacobus | control | male
+dutch/22 | Sofie | women | female name | control | female
+dutch/23 | Wies | women | mostly female; male Wies regional, few | new | -
+dutch/24 | Marijn | both | men more, women common too | new | -
+dutch/25 | Dominique | both | given to both sexes | new | -
+dutch/26 | Co | short form | call name for Jacobus, Cornelis, Jacoba | new | -
+dutch/27 | Machiel | men | male name | control | male
+dutch/28 | Bo | both | given to both sexes | new | -
+dutch/29 | Ilse | women | female name | control | female
+dutch/30 | Beau | both | given to both in the Netherlands | new | -
+dutch/31 | Ilja | both | men and women in the Netherlands | new | -
+dutch/32 | Wil | both | registered for both; also call name | new | -
+dutch/33 | Vivian | women | female in Dutch use | new | -
+dutch/34 | Yvon | both | women in Dutch use, men too | new | -
+dutch/35 | Rinie | both | given to both sexes | new | -
+estonian/1 | Margit | women | female name | control | female
+estonian/2 | Ennu | men | male, rare | control | female
+estonian/3 | Ilo | unknown | do not know its Estonian use | new | -
+estonian/4 | Gerli | women | female name | control | female
+ethiopian/1 | Negash | men | male name | control | male
+ethiopian/2 | Desta | both | joy; given to both sexes | new | -
+ethiopian/3 | ሰይድ | men | male name, Seid | control | male
+ethiopian/4 | Aleshign | unknown | do not know this name | control | female
+finnish/1 | Riitta | women | female name | control | female
+finnish/2 | Eija | women | female name | control | female
+finnish/3 | Jonna | women | female name | control | female
+finnish/4 | Miku | men | male, rare | new | -
+finnish/5 | Tuisku | both | given to both; also a surname | new | -
+french/1 | Lau | short form | clipped form, not given | new | -
+french/2 | Céleste | women | female in France | new | -
+french/3 | Dominique | both | given to both sexes | held | female
+french/4 | Juju | short form | nickname | new | -
+french/5 | Titi | short form | nickname | new | -
+french/6 | Patou | short form | nickname of Patrick, Patricia | new | -
+french/7 | Lou | women | girls overwhelmingly; boys few | new | -
+french/8 | Domi | short form | clipped form of Dominique | new | -
+french/9 | Steph | short form | clipped form of Stéphane, Stéphanie | new | -
+french/10 | Mathilde | women | female name | control | female
+french/11 | Marcellin | men | male name | control | male
+french/12 | Loulou | short form | nickname | new | -
+french/13 | Gwenaëlle | women | female name | control | female
+french/14 | Xavière | women | female name | control | female
+french/15 | Jo | short form | short for Joseph, Joël, Josiane | new | -
+french/16 | Clem | short form | clipped form of Clément, Clémence | new | -
+french/17 | Gaby | short form | short for Gabriel, Gabrielle | new | -
+french/18 | Olympe | women | female; male use historic and rare | new | -
+french/19 | Coco | short form | nickname | new | -
+french/20 | Marie-Noël | both | rare double name, borne by both | held | female
+french/21 | Jany | both | rare; borne by both, less sure | new | -
+french/22 | Pat | short form | clipped form of Patrick, Patricia | new | -
+french/23 | Dany | both | from Daniel, Danielle; registered for both | new | -
+french/24 | Marie-Dominique | women | women; the men are religious names | new | -
+french/25 | Camille | both | given to both sexes | held | female
+french/26 | Jacky | men | registered almost only for men | new | -
+french/27 | Gwen | short form | short for Gwenaël, Gwenaëlle | new | -
+french/28 | Stef | short form | clipped form of Stéphane, Stéphanie | new | -
+french/29 | Françoise | women | female name | control | female
+french/30 | Jackie | both | registered for both, mid-century | new | -
+french/31 | Delphine | women | female name | control | female
+french/32 | Flo | short form | short for Florence, Florent, Florian | new | -
+french/33 | Zaza | short form | nickname | new | -
+french/34 | Morgan | men | male in France; female is Morgane | new | -
+french/35 | Alix | both | women mostly, men too | new | -
+french/36 | Jojo | short form | nickname | new | -
+french/37 | Ju | short form | clipped form of Julie, Julien | new | -
+french/38 | Fafa | short form | nickname | new | -
+french/39 | Jonathan | men | male name | control | male
+french/40 | Manu | short form | short for Emmanuel | new | -
+french/41 | Thomas | men | male name | control | male
+french/42 | Sylvie | women | female name | control | female
+hebrew/1 | גילי | both | given to both sexes | new | -
+hebrew/2 | גוני | both | Goni, modern, both; Latin spelling wrong | new | -
+hebrew/3 | Eliya | both | modern use for both sexes | new | -
+hebrew/4 | עופרי | both | women mostly, men too | new | -
+hebrew/5 | אליה | both | same name as Eliya; both | new | -
+hebrew/6 | יוסף | men | male name | control | male
+hebrew/7 | Liron | both | given to both sexes | held | female
+hebrew/8 | טוהר | both | women mostly, men too | new | -
+hebrew/9 | שי | both | Shai; men mostly, women too | held | male
+hebrew/10 | Eitan | men | male name | control | male
+hebrew/11 | Shahar | both | given to both sexes | held | male
+hebrew/12 | Hen | both | same name as Chen; both | new | -
+hebrew/13 | Yam | both | modern, both sexes | new | -
+hebrew/14 | Shaked | both | given to both sexes | new | -
+hebrew/15 | Eden | both | given to both sexes | held | female
+hebrew/16 | Gal | both | given to both sexes | held | male
+hebrew/17 | Mor | both | women mostly, men too | held | male
+hebrew/18 | Yarden | both | given to both sexes | held | female
+hebrew/19 | אבי | men | male; from Avraham, used as name | control | male
+hebrew/20 | Orian | both | women mostly; men too, less sure | new | -
+hebrew/21 | יונה | both | Yona; given to both sexes | new | -
+hebrew/22 | מירי | women | female; from Miriam, used as name | control | female
+hebrew/23 | שלמה | men | male name | control | male
+hebrew/24 | Rotem | both | given to both sexes | held | female
+hebrew/25 | Yahel | both | modern, both sexes | new | -
+hebrew/26 | נוי | both | women mostly; men too, less sure | new | -
+hebrew/27 | אברהם | men | male name | control | male
+hebrew/28 | Agam | both | women mostly, men too | new | -
+hebrew/29 | Tair | women | female; male use rare | new | -
+hebrew/30 | מרים | women | female name | control | female
+hebrew/31 | דליה | women | female name | control | female
+hebrew/32 | יצחק | men | male name | control | male
+hebrew/33 | Stav | both | given to both sexes | new | -
+hebrew/34 | ליאור | both | Lior; given to both sexes | held | male
+hebrew/35 | עדי | both | given to both sexes | held | female
+hebrew/36 | כרמל | both | given to both sexes | new | -
+hebrew/37 | Koren | both | modern, rare; also surname; less sure | new | -
+hebrew/38 | שוהם | both | Shoham; given to both sexes | new | -
+hebrew/39 | אדר | both | given to both sexes | new | -
+hebrew/40 | Roni | both | given to both sexes | held | male
+hebrew/41 | זוהר | both | given to both sexes | new | -
+hebrew/42 | Tal | both | given to both sexes | held | male
+hebrew/43 | Yovel | both | men mostly; women too, less sure | new | -
+hebrew/44 | Chen | both | given to both sexes | held | female
+hebrew/45 | משה | men | male name | control | male
+hebrew/46 | רחל | women | female name | control | female
+hebrew/47 | Or | both | given to both sexes | held | male
+hebrew/48 | חיים | men | male name | control | male
+hebrew/49 | ניצן | both | given to both sexes | new | -
+hebrew/50 | ליאל | both | given to both sexes | new | -
+hebrew/51 | יהלי | both | Yahli; modern, both sexes | new | -
+hebrew/52 | Neri | both | men and women; less sure | new | -
+hebrew/53 | Shahaf | both | given to both sexes | new | -
+hebrew/54 | יובל | both | men mostly, women too | held | male
+hebrew/55 | Saar | men | male; female use rare | new | -
+hebrew/56 | זהר | both | Zohar without vav; same name | new | -
+hebrew/57 | מיקי | short form | nickname of Michael, Michal | new | -
+hindi/1 | Daya | both | given to both sexes | new | -
+hindi/2 | Priya | women | female name | control | female
+hindi/3 | Seema | women | female name | control | female
+hindi/4 | Preet | both | Punjabi; both, often in compounds | new | -
+hindi/5 | Madhu | both | given to both sexes | new | -
+hindi/6 | Teja | men | male, Telugu and Punjabi | new | -
+hindi/7 | Dinesh | men | male name | control | male
+hindi/8 | Anshu | both | given to both sexes | new | -
+hindi/9 | Sandeep | men | male name | control | male
+hindi/10 | Ishu | short form | pet name | new | -
+hindi/11 | Arju | unknown | do not know its use | new | -
+hindi/12 | Sri | not a name | honorific and prefix, not given alone | new | -
+hindi/13 | Sai | both | Marathi women, southern men; less sure | new | -
+hindi/14 | Sudipta | both | Bengali; given to both sexes | new | -
+hindi/15 | Hira | both | given to both sexes | new | -
+hindi/16 | Arya | both | given to both sexes | new | -
+hindi/17 | Shashi | both | given to both sexes | new | -
+indonesian/1 | Pudji | both | Javanese Puji, both sexes | new | -
+indonesian/2 | Tri | both | Javanese birth-order name, both | held | female
+indonesian/3 | Dwi | both | Javanese birth-order name, both | held | female
+indonesian/4 | Apri | both | April-born, both; less sure | new | -
+indonesian/5 | Andi | men | male name; also Bugis noble title | new | -
+indonesian/6 | Widi | both | given to both sexes | new | -
+indonesian/7 | Adhe | both | spelling of Ade, both; less sure | new | -
+indonesian/8 | Fitra | both | men mostly, women too; less sure | new | -
+indonesian/9 | Setia | unknown | mostly a part of longer names | new | -
+indonesian/10 | Wahyu | men | male with few exceptions | control | male
+indonesian/11 | Liliek | both | Javanese Lilik, both; less sure | new | -
+indonesian/12 | Restu | both | given to both sexes | held | female
+indonesian/13 | Azka | both | modern; boys mostly, girls too | new | -
+indonesian/14 | Candra | men | mostly male as first name | new | -
+indonesian/15 | Agung | men | male name | control | male
+indonesian/16 | Siti | women | female name | control | female
+indonesian/17 | Komang | both | Balinese birth-order name, both sexes | new | -
+indonesian/18 | Anugerah | unknown | a word; first-name use by sex unverified | new | -
+indonesian/19 | Nana | both | Sundanese men, women elsewhere | new | -
+indonesian/20 | Bintang | both | star; given to both sexes | new | -
+indonesian/21 | Agustin | both | women mostly, men too; less sure | new | -
+indonesian/22 | Sugi | unknown | mostly a part of longer names | new | -
+indonesian/23 | Bambang | men | male name | control | male
+indonesian/24 | Surya | men | male with few exceptions | new | -
+indonesian/25 | Een | women | Sundanese female name | new | -
+indonesian/26 | Nur | both | given to both sexes | new | -
+indonesian/27 | Ferry | men | male name | control | male
+indonesian/28 | Vicky | both | men and women in Indonesia | new | -
+indonesian/29 | Eka | both | Firstborn name, both sexes | new | -
+indonesian/30 | Andrea | both | men and women in Indonesia | new | -
+indonesian/31 | Kartika | women | female name | control | female
+indonesian/32 | Lintang | both | Javanese star, both; less sure | new | -
+indonesian/33 | Dicky | men | male in Indonesia | control | male
+indonesian/34 | Purnama | unknown | a word; first-name use by sex unverified | new | -
+italian/1 | Gigi | short form | nickname of Luigi | new | -
+italian/2 | Fiore | unknown | rare; mostly surname and word | new | -
+italian/3 | Gabry | short form | nickname of Gabriele, Gabriella | new | -
+italian/4 | Ninni | short form | nickname | new | -
+italian/5 | Cris | short form | clipped form of Cristian, Cristina | new | -
+italian/6 | Emanuela | women | female name | control | female
+italian/7 | Giò | short form | nickname of Giovanni, Giorgio | new | -
+italian/8 | Elisa | women | female name | control | female
+italian/9 | Fede | short form | clipped form of Federico, Federica | new | -
+italian/10 | Alessandro | men | male name | control | male
+italian/11 | Celeste | both | women mostly today; men traditionally too | new | -
+korean/1 | 지원 | both | given to both sexes | new | -
+korean/2 | 영준 | men | male name | control | male
+korean/3 | 민서 | both | girls mostly, boys too; less sure | new | -
+korean/4 | 병철 | men | male name | control | male
+korean/5 | 준희 | both | given to both sexes | new | -
+korean/6 | 수민 | both | women mostly, men too | new | -
+korean/7 | 주현 | both | given to both sexes | new | -
+korean/8 | 정원 | both | given to both sexes | new | -
+korean/9 | 재희 | both | given to both sexes | new | -
+korean/10 | 성일 | men | male name | control | male
+korean/11 | 정민 | both | given to both sexes | new | -
+korean/12 | 상철 | men | male name | control | male
+korean/13 | 효진 | both | women mostly, men too | new | -
+korean/14 | 선우 | both | men mostly, women too | new | -
+korean/15 | 현진 | both | given to both sexes | new | -
+korean/16 | 주연 | both | women mostly, men too | new | -
+korean/17 | 민 | both | one-syllable given name, both | new | -
+korean/18 | 민영 | both | women mostly; men too, less sure | new | -
+korean/19 | 수현 | both | given to both sexes | new | -
+korean/20 | 지우 | both | given to both sexes | new | -
+korean/21 | 승현 | both | men mostly, women too | new | -
+korean/22 | 연수 | both | given to both sexes | new | -
+korean/23 | 주원 | both | given to both sexes | new | -
+korean/24 | 재원 | men | mostly male; female bearers few | control | male
+korean/25 | 슬기 | both | women mostly, men too | new | -
+korean/26 | 상희 | both | given to both sexes | new | -
+korean/27 | 광호 | men | male name | control | male
+korean/28 | 정현 | both | given to both sexes | held | male
+korean/29 | 지수 | both | given to both sexes | new | -
+korean/30 | 태호 | men | male name | control | male
+korean/31 | 혜경 | women | female name | control | female
+korean/32 | 승희 | both | given to both sexes | new | -
+korean/33 | 재경 | both | given to both sexes | new | -
+korean/34 | 경민 | both | men mostly, women too | new | -
+korean/35 | 세영 | both | given to both sexes | new | -
+korean/36 | 지민 | both | given to both sexes | new | -
+korean/37 | 은수 | both | given to both sexes | new | -
+korean/38 | 주영 | both | given to both sexes | held | female
+korean/39 | 우영 | men | male; female use rare | new | -
+korean/40 | 유진 | both | given to both sexes | new | -
+norwegian/1 | Janne | women | female in Norway; male only in Finland | new | -
+norwegian/2 | Kristian | men | male name | control | male
+norwegian/3 | Mie | women | female name | control | female
+norwegian/4 | Gøran | men | male name | control | male
+persian/1 | Vafa | unknown | male bearers known; female use unverified | new | -
+persian/2 | Shahin | men | male in Iran; female use rare | new | -
+persian/3 | Hamid | men | male name | control | male
+persian/4 | Amir | men | male name | control | male
+persian/5 | Mehr | unknown | mostly a part of compound names | new | -
+persian/6 | Farnaz | women | female name | control | female
+romanian/1 | Ionel | men | male name | control | male
+romanian/2 | Nicolae | men | male name | control | male
+romanian/3 | Titi | short form | nickname of Constantin and others | new | -
+romanian/4 | Anna | women | female; Romanian spelling is Ana | control | female
+romanian/5 | Irinel | both | given to both sexes | new | -
+scandinavian/1 | Lisbeth | women | female name | control | female
+scandinavian/2 | Eli | both | women in Norway, men in Denmark | new | -
+scandinavian/3 | Conny | both | men in Sweden, women in Denmark | new | -
+scandinavian/4 | Tonni | unknown | Danish spelling of Tonny; sex unverified | new | -
+scandinavian/5 | Niels | men | male name | control | male
+scandinavian/6 | Christina | women | female name | control | female
+scandinavian/7 | Gulli | women | Swedish female name, old-fashioned | new | -
+slavicOther/1 | Aleksandar | men | male name | control | male
+slavicOther/2 | Vanja | both | given to both sexes | new | -
+slavicOther/3 | Deni | men | male, Croatian and Bosnian | new | -
+slavicOther/4 | Iveta | women | female name | control | female
+slavicOther/5 | Mirjana | women | female name | control | female
+slavicOther/6 | Saša | both | given to both sexes | held | male
+slavicOther/7 | Miša | short form | pet form of Mihailo, Michaela | new | -
+slavicOther/8 | Alex | short form | short for Aleksandar, Aleksandra | new | -
+slavicOther/9 | Niki | short form | short for Nikola, Nikolina, Nikolay | new | -
+slavicRussian/1 | Нина | women | female name | control | female
+slavicRussian/2 | Ким | men | Soviet-era male name | new | -
+slavicRussian/3 | Оксана | women | female name | control | female
+slavicRussian/4 | Женька | short form | pet form of Yevgeny, Yevgeniya | new | -
+slavicRussian/5 | Женя | short form | short form of Yevgeny, Yevgeniya | new | -
+slavicRussian/6 | Алекс | short form | short for Aleksandr, Aleksey; not given | control | male
+turkish/1 | Sezer | both | men mostly, women too | new | -
+turkish/2 | Şafak | both | given to both sexes | new | -
+turkish/3 | İlkay | both | given to both sexes | new | -
+turkish/4 | Tuna | both | men mostly, women too | new | -
+turkish/5 | Nur | women | female in Turkey; male alone rare | new | -
+turkish/6 | Göksel | both | given to both sexes | new | -
+turkish/7 | Buse | women | female name | control | female
+turkish/8 | Süreyya | both | given to both sexes | new | -
+turkish/9 | Ümit | both | men mostly, women too | new | -
+turkish/10 | Melek | women | female name | control | female
+turkish/11 | Deniz | both | given to both sexes | held | male
+turkish/12 | Sultan | women | female as a Turkish given name | new | -
+turkish/13 | Güngör | both | men mostly, women too | new | -
+turkish/14 | Güneş | both | given to both sexes | new | -
+turkish/15 | Ekin | both | given to both sexes | new | -
+turkish/16 | Bilge | both | given to both sexes | new | -
+turkish/17 | Hikmet | both | men mostly, women too | new | -
+turkish/18 | Servet | both | given to both sexes | new | -
+turkish/19 | Evren | both | given to both sexes | new | -
+turkish/20 | Günay | both | given to both sexes | new | -
+turkish/21 | Yüksel | both | given to both sexes | new | -
+turkish/22 | Ayça | women | female name | control | female
+turkish/23 | Seyhan | both | given to both sexes | new | -
+turkish/24 | Devrim | both | given to both sexes | new | -
+turkish/25 | Ayşegül | women | female name | control | female
+turkish/26 | Nurhan | both | women mostly, men too | new | -
+turkish/27 | Ülkü | both | women mostly, men too | new | -
+turkish/28 | Olcay | both | given to both sexes | new | -
+turkish/29 | Mehmet | men | male name | control | male
+turkish/30 | Ufuk | men | male; female bearers few | new | -
+turkish/31 | Ege | both | boys mostly, girls too; less sure | new | -
+turkish/32 | Ömür | both | given to both sexes | new | -
+turkish/33 | Özden | both | given to both sexes | new | -
+turkish/34 | Semiha | women | female name | control | female
+turkish/35 | Evrim | both | given to both sexes | new | -
+turkish/36 | Sevda | women | female name | control | female
+turkish/37 | Görkem | both | men mostly; women too, less sure | new | -
+turkish/38 | Çağrı | men | male; female bearers few | new | -
+turkish/39 | Yunus | men | male name | control | male
+chinese/1 | Qianhui | women | female name | control | female
+chinese/2 | Ya-ting | women | female name | control | female
+chinese/3 | Jing | both | several characters, both sexes | control | male
+chinese/4 | Tai | unknown | bare syllable; sex depends on character | ambiguous | ambiguous
+english/1 | Donna | women | female name | control | female
+english/2 | Isabelle | women | female name | control | female
+english/3 | Rowan | both | given to both sexes | ambiguous | ambiguous
+english/4 | Marion | both | women mostly; men in older America | ambiguous | ambiguous
+english/5 | Charley | both | given to both sexes | ambiguous | ambiguous
+english/6 | Quinn | both | given to both sexes | ambiguous | ambiguous
+english/7 | Hillary | women | female name | ambiguous | ambiguous
+english/8 | Joddie | not a name | misspelling of Jodie | ambiguous | ambiguous
+english/9 | Ordie | men | rare old American male name | ambiguous | ambiguous
+english/10 | Jordan | both | given to both sexes | ambiguous | ambiguous
+english/11 | Kakamora | not a name | Solomon Islands mythical beings | ambiguous | ambiguous
+english/12 | Chawn | not a name | misspelling of Shawn | ambiguous | ambiguous
+english/13 | Ashton | men | mostly male | control | male
+english/14 | Layla | women | female name | control | female
+english/15 | Vernie | both | old American, both; rare | ambiguous | ambiguous
+english/16 | Jasmine | women | female name | control | female
+english/17 | Ollie | both | boys today, women in older America | ambiguous | ambiguous
+english/18 | Love | not a name | a word; rare as a name | ambiguous | ambiguous
+english/19 | Kuiam | not a name | Torres Strait legendary hero | ambiguous | ambiguous
+english/20 | Ainsley | both | given to both sexes | ambiguous | ambiguous
+english/21 | Terry | both | given to both sexes | ambiguous | ambiguous
+english/22 | Oza | unknown | rare old American name; sex unverified | ambiguous | ambiguous
+english/23 | Jule | unknown | rare; sex unverified | ambiguous | ambiguous
+english/24 | Bessie | women | female; from Elizabeth, given as name | control | female
+english/25 | Otie | men | rare old American male name | ambiguous | ambiguous
+english/26 | Sam | both | given alone to both; also short | ambiguous | ambiguous
+english/27 | Cora | women | female name | control | female
+english/28 | Arlie | both | old American, both; rare | ambiguous | ambiguous
+english/29 | Gaylin | unknown | rare; sex unverified | ambiguous | ambiguous
+english/30 | Tinker | not a name | a word and nickname | ambiguous | ambiguous
+english/31 | Berlie | unknown | rare; sex unverified | ambiguous | ambiguous
+english/32 | Toy | unknown | a word; rare old American name | ambiguous | ambiguous
+english/33 | Taylor | both | given to both sexes | ambiguous | ambiguous
+english/34 | Golden | unknown | a word; rare old American name | ambiguous | ambiguous
+english/35 | Gybol | not a name | not an English name | control | male
+english/36 | Sharday | women | American phonetic spelling of Sade | control | female
+english/37 | Mearl | men | rare old spelling of Merle | ambiguous | ambiguous
+english/38 | Morgan | both | given to both sexes | ambiguous | ambiguous
+english/39 | Bird | not a name | a word and nickname | ambiguous | ambiguous
+english/40 | Ova | women | rare old American female name | ambiguous | ambiguous
+english/41 | Fardu | not a name | not an English name | ambiguous | ambiguous
+english/42 | Janet | women | female name | control | female
+english/43 | Merlyn | both | given to both; rare | ambiguous | ambiguous
+english/44 | Carmin | unknown | rare variant; sex unverified | ambiguous | ambiguous
+english/45 | Erathipa | not a name | Aboriginal mythological figure | ambiguous | ambiguous
+english/46 | Zell | men | rare old American male name | ambiguous | ambiguous
+english/47 | Sammie | both | given to both sexes | ambiguous | ambiguous
+english/48 | Angel | both | given to both in America | ambiguous | ambiguous
+english/49 | Ara | unknown | Armenian male name; English use unverified | ambiguous | ambiguous
+english/50 | Gillie | unknown | nickname or rare; sex unverified | ambiguous | ambiguous
+english/51 | Cooper | men | male name | control | male
+english/52 | Wallis | unknown | rare, mostly surname; sex unverified | ambiguous | ambiguous
+german/1 | Daniel | men | male name | control | male
+german/2 | Alwine | women | female name | control | female
+german/3 | Sonja | women | female name | control | female
+german/4 | Conny | short form | short for Cornelia, Konrad, Cornelius | ambiguous | ambiguous
+ghanaian/1 | Atta | men | Akan male twin name | ambiguous | ambiguous
+ghanaian/2 | Okyere | men | Akan; male, mostly a surname | control | male
+ghanaian/3 | Mawuli | men | Ewe male name | control | male
+ghanaian/4 | Asabea | women | Akan female name | control | female
+japanese/1 | Naoki | men | male name | control | male
+japanese/2 | Jū-Ō | not a name | Ten Kings of hell, not a name | ambiguous | ambiguous
+japanese/3 | Ryo | men | male with few exceptions | control | male
+japanese/4 | Chujo-Hime | not a name | legendary figure with title hime | control | female
+nigerian/1 | Oby | short form | short for Obiageli | control | female
+nigerian/2 | Ofo | unknown | Igbo word; use as name unverified | ambiguous | ambiguous
+nigerian/3 | Adebayo | men | Yoruba male name | control | male
+nigerian/4 | Oluwatoyosi | both | Yoruba Oluwa- name, both sexes | control | male
+portuguese/1 | Carmo | not a name | part of Maria do Carmo; surname | ambiguous | ambiguous
+portuguese/2 | Diomara | women | female, rare, Brazilian | control | female
+portuguese/3 | Avati | not a name | Guarani word; not a Portuguese name | control | female
+portuguese/4 | Larissa | women | female name | control | female
+swahili/1 | Kheri | unknown | do not know its use by sex | control | male
+swahili/2 | Hassanali | men | male compound; often a surname | control | male
+swahili/3 | Mwadini | men | male, Zanzibar; less sure | control | male
+swahili/4 | Bahati | both | given to both sexes | ambiguous | ambiguous
+irishGaelic/1 | Shay | men | male; anglicised form of Séaghdha | ambiguous | ambiguous
+irishGaelic/2 | Kerry | both | English-language name, not Gaelic; both | ambiguous | ambiguous
+irishGaelic/3 | Míde | women | female saint's name, rare | control | female
+irishGaelic/4 | Maodhóg | men | male saint's name, archaic | control | male
+irishGaelic/5 | Maolruadháin | not a name | genitive as in surname Ó Maolruadháin | control | male
+mongolian/1 | Byambasüren | both | given to both sexes | ambiguous | ambiguous
+mongolian/2 | Tseveendorj | men | male name | control | male
+mongolian/3 | Zolzaya | women | female name | ambiguous | ambiguous
+mongolian/4 | Bilguun | men | male name | control | male
+mongolian/5 | Khuder | men | male, rare | control | male
+spanish/1 | Fátima | women | female name | control | female
+spanish/2 | Homera Vacilon | not a name | a joke, not a name | ambiguous | ambiguous
+spanish/3 | Eliizziithaw | not a name | not a name | ambiguous | ambiguous
+spanish/4 | Joaquín | men | male name | ambiguous | ambiguous
+spanish/5 | Amaro | men | male; also a surname | control | male
+spanish/6 | Flores | not a name | surname | ambiguous | ambiguous
+spanish/7 | Keishla | women | modern Puerto Rican female name | control | female
+icelandic/1 | Friðlín | unknown | cannot confirm it is in use | ambiguous | ambiguous
+icelandic/2 | Meyvant | men | male, rare | ambiguous | ambiguous
+icelandic/3 | Drauma | unknown | cannot confirm it is in use | ambiguous | ambiguous
+icelandic/4 | Viglín | unknown | cannot confirm it is in use | ambiguous | ambiguous
+icelandic/5 | Davíð | men | male name | control | male
+icelandic/6 | Vinjar | men | male, rare | control | male
+icelandic/7 | Karkur | unknown | cannot confirm it is in use | ambiguous | ambiguous
+icelandic/8 | Elísabet | women | female name | control | female

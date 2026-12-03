@@ -192,7 +192,8 @@ function checkCommonNames(data) {
     const held = new Set(['first', 'last'].flatMap(kind => data[`${kind}_names`].map(e => `${kind}/${e.language_ethnicity}/${e.name}/${e.gender ?? '-'}`)));
     for (const file of ['m10a-names.txt', 'm10b-names.txt', 'm10b2-names.txt']) {
         const lines = parseLines(readFileSync(new URL(`./tools/${file}`, ROOT), 'utf8'));
-        assert.deepEqual(lines.map(l => l.slice(0, 4).join('/')).filter(k => !held.has(k)), [], file);
+        const sexNow = new Map([['first/mongolian/Zolzaya/ambiguous', 'first/mongolian/Zolzaya/female'], ['first/irishGaelic/Shay/ambiguous', 'first/irishGaelic/Shay/male']]); // milestone 15's review
+        assert.deepEqual(lines.map(l => l.slice(0, 4).join('/')).map(k => sexNow.get(k) ?? k).filter(k => !held.has(k)), [], file);
     }
 }
 
@@ -208,4 +209,50 @@ test('R12: victorian and child relaxes nothing in any culture that has victorian
         { race: 'human', language_ethnicity: c, era: 'victorian', age: 'child' }, new Set(), new Set()).relaxed_filters);
     assert.ok(cultures.length > 20, `${cultures.length} cultures`);
     assert.deepEqual(relaxed, []);
+});
+
+// Milestone 15. The 35 cultures that had no ambiguous human first name, less those that got one: where the review (tools/m15-verdicts.txt)
+// had no new name, or had some and called none both without doubt.
+const NONE_PROPOSED = ['albanian', 'baltic', 'fijian', 'greek', 'hawaiian', 'hungarian', 'latin', 'maori', 'mayan', 'nativeAmerican', 'nepalese',
+    'serbian', 'slavicPolish', 'swedish', 'thai', 'ukrainian'];
+const NONE_BOTH = ['azerbaijani', 'estonian', 'norwegian', 'persian', 'slavicRussian'];
+const GOT = ['arabic', 'dutch', 'ethiopian', 'finnish', 'french', 'hebrew', 'hindi', 'indonesian', 'italian', 'korean', 'romanian', 'scandinavian',
+    'slavicOther', 'turkish'];
+const unisex = data => data.first_names.filter(e => e.race === 'human' && e.gender === 'ambiguous' && e.language_ethnicity !== 'cyberpunkHandle');
+const m15 = () => ({
+    data: JSON.parse(readFileSync(new URL('./data/name_database.tagged.json', ROOT), 'utf8')),
+    verdicts: parseLines(readFileSync(new URL('./tools/m15-verdicts.txt', ROOT), 'utf8'))
+        .map(([id, name, verdict, reason, origin]) => ({ culture: id.split('/')[0], name, verdict, reason, origin })),
+});
+
+test('milestone 15: every name added for both sexes is both in the review, at most 20 a culture, one spelling each', () => {
+    const { data, verdicts } = m15();
+    const both = new Set(verdicts.filter(v => v.verdict === 'both' && v.origin === 'new' && !v.reason.includes('less sure')).map(v => `${v.culture}/${v.name}`));
+    const added = unisex(data).filter(e => [...GOT, ...NONE_PROPOSED, ...NONE_BOTH].includes(e.language_ethnicity));
+    assert.ok(added.length > 100, `${added.length} added`);
+    assert.deepEqual(added.map(e => `${e.language_ethnicity}/${e.name}`).filter(k => !both.has(k)), []);
+    for (const c of GOT) assert.ok(inCulture(added, c).length <= 20, c);
+    assert.deepEqual(present(keysOf(data.first_names), ['hebrew/Eliya', 'hebrew/Hen', 'hebrew/זהר', 'korean/수민', 'korean/상희', 'korean/지우', 'indonesian/Pudji']), []);
+});
+
+test('milestone 15: an ambiguous human adult asked for is one in each culture that got names; the others are listed', () => {
+    const { data, verdicts } = m15();
+    for (const c of GOT) {
+        const p = pickName(data.first_names, data.last_names, { gender: 'ambiguous', race: 'human', language_ethnicity: c, age: 'adult' }, new Set(), new Set());
+        assert.ok(p.gender === 'ambiguous' && p.race === 'human' && p.language_ethnicity === c && !p.relaxed_filters, `${c}: ${JSON.stringify(p)}`);
+    }
+    const has = new Set(unisex(data).map(e => e.language_ethnicity));
+    assert.equal(GOT.length + NONE_PROPOSED.length + NONE_BOTH.length, 35);
+    assert.deepEqual([...NONE_PROPOSED, ...NONE_BOTH].filter(c => has.has(c)), []);
+    const reviewed = c => verdicts.some(v => v.culture === c && v.origin === 'new');
+    assert.deepEqual([NONE_PROPOSED.filter(reviewed), NONE_BOTH.filter(c => !reviewed(c))], [[], []]);
+});
+
+test('milestone 15: a held ambiguous name takes the sex the review gave, or leaves where it is no name', () => {
+    const { data, verdicts } = m15();
+    const sexOf = v => data.first_names.find(e => e.language_ethnicity === v.culture && e.name === v.name)?.gender ?? 'gone';
+    const want = { men: 'male', women: 'female', 'not a name': 'gone', both: 'ambiguous', 'short form': 'ambiguous', unknown: 'ambiguous' };
+    const held = verdicts.filter(v => v.origin === 'ambiguous');
+    assert.equal(held.length, 61);
+    assert.deepEqual(held.filter(v => sexOf(v) !== want[v.verdict]).map(v => `${v.culture}/${v.name} ${sexOf(v)}`), []);
 });

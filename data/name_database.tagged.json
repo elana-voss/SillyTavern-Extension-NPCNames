@@ -12247,33 +12247,6 @@
       "themes": []
     },
     {
-      "name": "Bird",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "adult",
-        "elder"
-      ],
-      "era": [
-        "victorian",
-        "nineteenTwenties",
-        "contemporary"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "plain",
-      "allure": "pleasant",
-      "commonness": "rare",
-      "genre": [
-        "sliceOfLife",
-        "noirDetective"
-      ],
-      "themes": []
-    },
-    {
       "name": "Birgir",
       "gender": "male",
       "language_ethnicity": "icelandic",
@@ -15430,34 +15403,6 @@
       ]
     },
     {
-      "name": "Carmo",
-      "gender": "ambiguous",
-      "language_ethnicity": "portuguese",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "adult",
-        "elder"
-      ],
-      "era": [
-        "contemporary",
-        "victorian",
-        "nineteenTwenties",
-        "midcentury"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "average",
-      "allure": "pleasant",
-      "commonness": "common",
-      "genre": [
-        "sliceOfLife",
-        "noirDetective"
-      ],
-      "themes": []
-    },
-    {
       "name": "Carolina",
       "gender": "female",
       "language_ethnicity": "spanish",
@@ -16900,29 +16845,6 @@
       "themes": [
         "mystical"
       ]
-    },
-    {
-      "name": "Chawn",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "adult"
-      ],
-      "era": [
-        "midcentury"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "average",
-      "allure": "pleasant",
-      "commonness": "rare",
-      "genre": [
-        "sliceOfLife"
-      ],
-      "themes": []
     },
     {
       "name": "Chelone",
@@ -24793,29 +24715,6 @@
       "themes": []
     },
     {
-      "name": "Eliizziithaw",
-      "gender": "ambiguous",
-      "language_ethnicity": "spanish",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "adult"
-      ],
-      "era": [
-        "contemporary"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "plain",
-      "allure": "unremarkable",
-      "commonness": "rare",
-      "genre": [
-        "sliceOfLife"
-      ],
-      "themes": []
-    },
-    {
       "name": "Elin",
       "gender": "female",
       "language_ethnicity": "norwegian",
@@ -26065,29 +25964,6 @@
       "commonness": "common",
       "genre": [
         "sliceOfLife"
-      ],
-      "themes": []
-    },
-    {
-      "name": "Erathipa",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "elder"
-      ],
-      "era": [
-        "ancient"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "average",
-      "allure": "unremarkable",
-      "commonness": "rare",
-      "genre": [
-        "fantasy"
       ],
       "themes": []
     },
@@ -27493,29 +27369,6 @@
       "themes": []
     },
     {
-      "name": "Fardu",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "elder"
-      ],
-      "era": [
-        "ancient"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "average",
-      "allure": "unremarkable",
-      "commonness": "rare",
-      "genre": [
-        "fantasy"
-      ],
-      "themes": []
-    },
-    {
       "name": "Farha",
       "gender": "female",
       "language_ethnicity": "arabic",
@@ -28614,31 +28467,6 @@
         "noirDetective"
       ],
       "themes": []
-    },
-    {
-      "name": "Flores",
-      "gender": "ambiguous",
-      "language_ethnicity": "spanish",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "adult"
-      ],
-      "era": [
-        "nineteenTwenties"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "plain",
-      "allure": "pleasant",
-      "commonness": "uncommon",
-      "genre": [
-        "sliceOfLife"
-      ],
-      "themes": [
-        "floral"
-      ]
     },
     {
       "name": "Fodhla",
@@ -36111,7 +35939,7 @@
     },
     {
       "name": "Hillary",
-      "gender": "ambiguous",
+      "gender": "female",
       "language_ethnicity": "english",
       "mythology": null,
       "race": "human",
@@ -36792,29 +36620,6 @@
       "commonness": "rare",
       "genre": [
         "fantasy"
-      ],
-      "themes": []
-    },
-    {
-      "name": "Homera Vacilon",
-      "gender": "ambiguous",
-      "language_ethnicity": "spanish",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "adult"
-      ],
-      "era": [
-        "contemporary"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "plain",
-      "allure": "unremarkable",
-      "commonness": "rare",
-      "genre": [
-        "sliceOfLife"
       ],
       "themes": []
     },
@@ -42784,30 +42589,6 @@
       "themes": []
     },
     {
-      "name": "Joddie",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "youngAdult"
-      ],
-      "era": [
-        "nineteenTwenties",
-        "midcentury"
-      ],
-      "role": [
-        "bystander"
-      ],
-      "intelligence": "plain",
-      "allure": "pleasant",
-      "commonness": "rare",
-      "genre": [
-        "sliceOfLife"
-      ],
-      "themes": []
-    },
-    {
       "name": "Joep",
       "gender": "male",
       "language_ethnicity": "dutch",
@@ -43519,7 +43300,7 @@
     },
     {
       "name": "Joaquín",
-      "gender": "ambiguous",
+      "gender": "male",
       "language_ethnicity": "spanish",
       "mythology": null,
       "race": "human",
@@ -44428,31 +44209,6 @@
       "themes": []
     },
     {
-      "name": "Jū-Ō",
-      "gender": "ambiguous",
-      "language_ethnicity": "japanese",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "elder"
-      ],
-      "era": [
-        "ancient"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "plain",
-      "allure": "unremarkable",
-      "commonness": "rare",
-      "genre": [
-        "fantasy"
-      ],
-      "themes": [
-        "celestial"
-      ]
-    },
-    {
       "name": "Jūratė",
       "gender": "female",
       "language_ethnicity": "baltic",
@@ -45250,29 +45006,6 @@
       "allure": "pretty",
       "commonness": "rare",
       "genre": [],
-      "themes": []
-    },
-    {
-      "name": "Kakamora",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "child"
-      ],
-      "era": [
-        "ancient"
-      ],
-      "role": [
-        "comicRelief"
-      ],
-      "intelligence": "plain",
-      "allure": "harsh",
-      "commonness": "rare",
-      "genre": [
-        "fantasy"
-      ],
       "themes": []
     },
     {
@@ -49104,31 +48837,6 @@
       "language_ethnicity": "chinese",
       "mythology": null,
       "race": "mythical",
-      "age": [
-        "adult"
-      ],
-      "era": [
-        "ancient"
-      ],
-      "role": [
-        "neutral"
-      ],
-      "intelligence": "average",
-      "allure": "pleasant",
-      "commonness": "rare",
-      "genre": [
-        "fantasy"
-      ],
-      "themes": [
-        "exotic"
-      ]
-    },
-    {
-      "name": "Kuiam",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
       "age": [
         "adult"
       ],
@@ -53094,31 +52802,6 @@
       ],
       "role": [
         "neutral"
-      ],
-      "intelligence": "plain",
-      "allure": "pleasant",
-      "commonness": "uncommon",
-      "genre": [
-        "sliceOfLife"
-      ],
-      "themes": []
-    },
-    {
-      "name": "Love",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "adult"
-      ],
-      "era": [
-        "victorian",
-        "nineteenTwenties",
-        "midcentury"
-      ],
-      "role": [
-        "loveInterest"
       ],
       "intelligence": "plain",
       "allure": "pleasant",
@@ -57123,7 +56806,7 @@
     },
     {
       "name": "Mearl",
-      "gender": "ambiguous",
+      "gender": "male",
       "language_ethnicity": "english",
       "mythology": null,
       "race": "human",
@@ -58075,7 +57758,7 @@
     },
     {
       "name": "Meyvant",
-      "gender": "ambiguous",
+      "gender": "male",
       "language_ethnicity": "icelandic",
       "mythology": null,
       "race": "human",
@@ -66359,7 +66042,7 @@
     },
     {
       "name": "Ordie",
-      "gender": "ambiguous",
+      "gender": "male",
       "language_ethnicity": "english",
       "mythology": null,
       "race": "human",
@@ -66582,7 +66265,7 @@
     },
     {
       "name": "Otie",
-      "gender": "ambiguous",
+      "gender": "male",
       "language_ethnicity": "english",
       "mythology": null,
       "race": "human",
@@ -66727,7 +66410,7 @@
     },
     {
       "name": "Ova",
-      "gender": "ambiguous",
+      "gender": "female",
       "language_ethnicity": "english",
       "mythology": null,
       "race": "human",
@@ -82269,31 +81952,6 @@
       "themes": []
     },
     {
-      "name": "Tinker",
-      "gender": "ambiguous",
-      "language_ethnicity": "english",
-      "mythology": null,
-      "race": "human",
-      "age": [
-        "adult"
-      ],
-      "era": [
-        "midcentury"
-      ],
-      "role": [
-        "comicRelief"
-      ],
-      "intelligence": "plain",
-      "allure": "unremarkable",
-      "commonness": "rare",
-      "genre": [
-        "sliceOfLife"
-      ],
-      "themes": [
-        "rustic"
-      ]
-    },
-    {
       "name": "Tino Aroha",
       "gender": "male",
       "language_ethnicity": "maori",
@@ -91150,7 +90808,7 @@
     },
     {
       "name": "Zell",
-      "gender": "ambiguous",
+      "gender": "male",
       "language_ethnicity": "english",
       "mythology": null,
       "race": "human",
@@ -141616,7 +141274,7 @@
     },
     {
       "name": "Atta",
-      "gender": "ambiguous",
+      "gender": "male",
       "language_ethnicity": "ghanaian",
       "mythology": null,
       "race": "human",
@@ -257188,7 +256846,7 @@
     },
     {
       "name": "Zolzaya",
-      "gender": "ambiguous",
+      "gender": "female",
       "language_ethnicity": "mongolian",
       "mythology": null,
       "race": "human",
@@ -269133,7 +268791,7 @@
     },
     {
       "name": "Shay",
-      "gender": "ambiguous",
+      "gender": "male",
       "language_ethnicity": "irishGaelic",
       "mythology": null,
       "race": "human",
@@ -270393,6 +270051,3226 @@
       ],
       "themes": [
         "regal"
+      ]
+    },
+    {
+      "name": "صفاء",
+      "gender": "ambiguous",
+      "language_ethnicity": "arabic",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "نضال",
+      "gender": "ambiguous",
+      "language_ethnicity": "arabic",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "military"
+      ]
+    },
+    {
+      "name": "إحسان",
+      "gender": "ambiguous",
+      "language_ethnicity": "arabic",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "religious"
+      ]
+    },
+    {
+      "name": "جود",
+      "gender": "ambiguous",
+      "language_ethnicity": "arabic",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "regal"
+      ]
+    },
+    {
+      "name": "نهاد",
+      "gender": "ambiguous",
+      "language_ethnicity": "arabic",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "زين",
+      "gender": "ambiguous",
+      "language_ethnicity": "arabic",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "adult"
+      ],
+      "era": [
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "بيان",
+      "gender": "ambiguous",
+      "language_ethnicity": "arabic",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Dominique",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Wil",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Hennie",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Gerrie",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Marijn",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Adrie",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Tonny",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Bo",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Adri",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Jaimy",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Lou",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Beau",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "striking",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Indy",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Yvon",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Juul",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Jip",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Mischa",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Jente",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Ilja",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Pleun",
+      "gender": "ambiguous",
+      "language_ethnicity": "dutch",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Desta",
+      "gender": "ambiguous",
+      "language_ethnicity": "ethiopian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Tuisku",
+      "gender": "ambiguous",
+      "language_ethnicity": "finnish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "icy"
+      ]
+    },
+    {
+      "name": "Dany",
+      "gender": "ambiguous",
+      "language_ethnicity": "french",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Alix",
+      "gender": "ambiguous",
+      "language_ethnicity": "french",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Jackie",
+      "gender": "ambiguous",
+      "language_ethnicity": "french",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "זוהר",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "Shaked",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "ניצן",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "floral"
+      ]
+    },
+    {
+      "name": "Stav",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "גילי",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "יונה",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "ליאל",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "יהלי",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "כרמל",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "earthy"
+      ]
+    },
+    {
+      "name": "עופרי",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "אליה",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "religious"
+      ]
+    },
+    {
+      "name": "גוני",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Shahaf",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "אדר",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "earthy"
+      ]
+    },
+    {
+      "name": "Yam",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "watery"
+      ]
+    },
+    {
+      "name": "טוהר",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Agam",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "watery"
+      ]
+    },
+    {
+      "name": "Yahel",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "שוהם",
+      "gender": "ambiguous",
+      "language_ethnicity": "hebrew",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "gemstone"
+      ]
+    },
+    {
+      "name": "Madhu",
+      "gender": "ambiguous",
+      "language_ethnicity": "hindi",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Shashi",
+      "gender": "ambiguous",
+      "language_ethnicity": "hindi",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Anshu",
+      "gender": "ambiguous",
+      "language_ethnicity": "hindi",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Arya",
+      "gender": "ambiguous",
+      "language_ethnicity": "hindi",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "regal"
+      ]
+    },
+    {
+      "name": "Preet",
+      "gender": "ambiguous",
+      "language_ethnicity": "hindi",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Hira",
+      "gender": "ambiguous",
+      "language_ethnicity": "hindi",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "gemstone"
+      ]
+    },
+    {
+      "name": "Daya",
+      "gender": "ambiguous",
+      "language_ethnicity": "hindi",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Sudipta",
+      "gender": "ambiguous",
+      "language_ethnicity": "hindi",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Eka",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Nur",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Vicky",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Bintang",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "Widi",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Nana",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Komang",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Azka",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Andrea",
+      "gender": "ambiguous",
+      "language_ethnicity": "indonesian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Celeste",
+      "gender": "ambiguous",
+      "language_ethnicity": "italian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pretty",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "지원",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "유진",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "정민",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "승현",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "지수",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "수현",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "지민",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "경민",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "현진",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "주현",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "정원",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "승희",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "주연",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "선우",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "슬기",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": []
+    },
+    {
+      "name": "재희",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "연수",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "은수",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "세영",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "재경",
+      "gender": "ambiguous",
+      "language_ethnicity": "korean",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Irinel",
+      "gender": "ambiguous",
+      "language_ethnicity": "romanian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Eli",
+      "gender": "ambiguous",
+      "language_ethnicity": "scandinavian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "victorian",
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Conny",
+      "gender": "ambiguous",
+      "language_ethnicity": "scandinavian",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Vanja",
+      "gender": "ambiguous",
+      "language_ethnicity": "slavicOther",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Ümit",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Yüksel",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Hikmet",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "scholarly"
+      ]
+    },
+    {
+      "name": "Evren",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "Servet",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "nineteenTwenties",
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "unremarkable",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Bilge",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "scholarly"
+      ]
+    },
+    {
+      "name": "Sezer",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Güneş",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "solar"
+      ]
+    },
+    {
+      "name": "Ülkü",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Süreyya",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "İlkay",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Evrim",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Devrim",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Şafak",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "Olcay",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "common",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Tuna",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "watery"
+      ]
+    },
+    {
+      "name": "Güngör",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "Seyhan",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": []
+    },
+    {
+      "name": "Göksel",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult",
+        "elder"
+      ],
+      "era": [
+        "midcentury",
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife",
+        "noirDetective"
+      ],
+      "themes": [
+        "celestial"
+      ]
+    },
+    {
+      "name": "Ekin",
+      "gender": "ambiguous",
+      "language_ethnicity": "turkish",
+      "mythology": null,
+      "race": "human",
+      "age": [
+        "child",
+        "youngAdult",
+        "adult"
+      ],
+      "era": [
+        "modern",
+        "contemporary"
+      ],
+      "role": [
+        "neutral"
+      ],
+      "intelligence": "average",
+      "allure": "pleasant",
+      "commonness": "uncommon",
+      "genre": [
+        "sliceOfLife"
+      ],
+      "themes": [
+        "earthy"
       ]
     }
   ],
