@@ -230,7 +230,7 @@ export function decide(names, readers, culture, present, kind = 'first',
 }
 
 /**
- * The one rule from periods (letters of PERIODS) to tags, for names read in milestone 10: adult unless the periods are only E or F, child F,
+ * The one rule from periods (letters of PERIODS) to tags, for names read in milestone 10: adult always, child F,
  * youngAdult E, elder B or C (people alive today); victorian A, nineteenTwenties B, midcentury C, modern E or F,
  * contemporary B to F; sliceOfLife with contemporary, noirDetective B or C. Returns {age, era, genre} in this order.
  */
@@ -238,7 +238,7 @@ export function periodTags(periods) {
     const has = p => periods.includes(p);
     const living = /[B-F]/.test(periods);
     return {
-        age: [has('F') && 'child', has('E') && 'youngAdult', !/^[EF]+$/.test(periods) && 'adult', (has('B') || has('C')) && 'elder'].filter(Boolean),
+        age: [has('F') && 'child', has('E') && 'youngAdult', 'adult', (has('B') || has('C')) && 'elder'].filter(Boolean),
         era: [has('A') && 'victorian', has('B') && 'nineteenTwenties', has('C') && 'midcentury', (has('E') || has('F')) && 'modern',
             living && 'contemporary'].filter(Boolean),
         genre: [living && 'sliceOfLife', (has('B') || has('C')) && 'noirDetective'].filter(Boolean),

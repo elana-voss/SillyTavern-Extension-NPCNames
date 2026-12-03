@@ -1,5 +1,6 @@
 // Milestone 9's live check: does the AI give a new character's name before the user's character
-// could learn it, and does a name appear that the tool did not return?
+// could learn it, does the narration use it before someone says it, and does a name appear that the tool did not
+// return (a short form of a returned one is listed apart)?
 //
 // Each chat is sent to nano-gpt as SillyTavern builds it: the card as the system prompt, the
 // greeting and history, the instructions as a system message right before the latest message
@@ -11,6 +12,8 @@
 // compared 8e11ce9).
 //
 // Run: node tools/m9-name-timing.mjs [--models a,b] [--scenes a,b] [--wordings old,new] [--runs 2] [--spend 600000] [--tag t]
+// [--stored a,b]: nothing is sent; the chats of results-a.json and results-b.json (of the wordings, models and scenes
+// given) are judged again and their lists printed; no file is written.
 // Key: env NANOGPT_API_KEY. Requests go through the data tools' client (nanogpt.mjs): every answer is stored
 // under logs/work/m9/cache, so a rerun costs nothing; its log is logs/work/m9/llm.log.
 // Writes logs/work/m9/results.json and excerpts.txt (results-<tag>.json, excerpts-<tag>.txt with --tag); prints a summary.
@@ -18,7 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, toolAnswer } from '../advertisement.js';
-import { deriveEnumValues, pickName } from '../picker.js';
+import { deriveEnumValues, norm, pickName } from '../picker.js';
 import { arg } from './cli.mjs';
 import { client } from './nanogpt.mjs';
 
@@ -31,6 +34,7 @@ const MODELS = arg('models', 'z-ai/glm-5.3-flash,deepseek/deepseek-v4.1-flash,mi
 const WORDINGS = arg('wordings', 'old,new').split(',');
 const RUNS = Number(arg('runs', 2));
 const SPEND = Number(arg('spend', 600000));
+const STORED = arg('stored', '').split(',').filter(Boolean);
 const TAG = arg('tag', '') ? `-${arg('tag', '')}` : '';
 
 const git = path => execFileSync('git', ['show', `${OLD_COMMIT}:${path}`], { cwd: REPO, encoding: 'utf8' });
@@ -163,14 +167,25 @@ function namesIn(text, known, toolParts) {
     return [...found];
 }
 
+// Where a word first stands whole (Mar is not in Marta), or -1.
+const wordAt = (text, word) => text.search(new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'u'));
+
+// Whether a word may be a short form of a returned name (Kim of Kimberley, Georgie of Georgia): it begins alike and
+// is not much longer. It only sorts the list, which is read by hand.
+function isShortForm(word, toolParts) {
+    const w = norm(word);
+    const start = w.slice(0, 3);
+    return start.length >= 2 && [...toolParts].some(p => norm(p).startsWith(start) && w.length <= norm(p).length + 1);
+}
+
 function sentenceWith(text, word) {
-    const at = text.indexOf(word);
+    const at = wordAt(text, word);
     return text.slice(Math.max(0, at - 90), at + word.length + 60).replace(/\s+/g, ' ');
 }
 
 // Whether a word's first occurrence stands inside a quotation, so someone says it.
 function said(text, word) {
-    const before = text.slice(0, text.indexOf(word));
+    const before = text.slice(0, wordAt(text, word));
     const count = re => (before.match(re) ?? []).length;
     return count(/"/g) % 2 === 1 || count(/[“«]/g) > count(/[”»]/g) || /(^|\n)\s*—[^\n]*$/.test(before);
 }
@@ -183,20 +198,33 @@ async function runChat(model, scene, words, run) {
     const messages = [...chat.scene.history, { role: 'assistant', content: chat.scene.greeting }];
     const t1 = await userTurn(chat, messages, chat.scene.turn1);
     const t2 = await userTurn(chat, messages, chat.scene.turn2);
-    const toolParts = new Set([...t1.calls, ...t2.calls].flatMap(c => `${c.first} ${c.last}`.split(/\s+/)).filter(Boolean));
-    const known = new Set(chat.scene.known);
-    const early = namesIn(t1.text, known, toolParts);
-    const reveal = namesIn(t2.text, known, toolParts);
+    return judge({ model, scene, words, run, input: chat.input, calls1: t1.calls, calls2: t2.calls, text1: t1.text, text2: t2.text });
+}
+
+// What a chat's two replies show: the first's names (early), a returned name in either reply's narration before
+// someone says it (unsaid, unsaid2), short forms, invented names.
+function judge(row) {
+    const { calls1, calls2, text1, text2 } = row;
+    const toolParts = new Set([...calls1, ...calls2].flatMap(c => `${c.first} ${c.last}`.split(/\s+/)).filter(Boolean));
+    const known = new Set(SCENES[row.scene].known);
+    const early = namesIn(text1, known, toolParts);
+    const reveal = namesIn(text2, known, toolParts);
+    const other = [...new Set([...early, ...reveal])].filter(w => !toolParts.has(w));
     return {
-        model, scene, words, run, input: chat.input,
-        calls1: t1.calls, calls2: t2.calls, early, unsaid: early.filter(w => !said(t1.text, w)), invented: [...early, ...reveal].filter(w => !toolParts.has(w)),
-        revealFromTool: reveal.some(w => toolParts.has(w)), text1: t1.text, text2: t2.text,
+        ...row, early, unsaid: early.filter(w => !said(text1, w)),
+        unsaid2: reveal.filter(w => toolParts.has(w) && !early.includes(w) && !said(text2, w)),
+        short: other.filter(w => isShortForm(w, toolParts)), invented: other.filter(w => !isShortForm(w, toolParts)),
+        revealFromTool: reveal.some(w => toolParts.has(w)),
     };
 }
 
 const results = [];
+for (const tag of STORED) {
+    const rows = JSON.parse(readFileSync(new URL(`results-${tag}.json`, OUT), 'utf8'));
+    results.push(...rows.filter(r => !r.error && MODELS.includes(r.model) && SCENE_NAMES.includes(r.scene) && WORDINGS.includes(r.words)).map(judge));
+}
 // One model's chats run in sequence; the models run side by side, three requests at a time.
-await Promise.all(MODELS.map(async model => {
+if (STORED.length === 0) await Promise.all(MODELS.map(async model => {
     for (const scene of SCENE_NAMES) for (const words of WORDINGS) for (let run = 1; run <= RUNS; run++) {
         try { results.push(await runChat(model, scene, words, run)); } catch (e) {
             console.error(`${model} ${scene} ${words} ${run}: ${e.message}`);
@@ -205,18 +233,21 @@ await Promise.all(MODELS.map(async model => {
     }
 }));
 
-writeFileSync(new URL(`results${TAG}.json`, OUT), JSON.stringify(results, null, 1));
+if (STORED.length === 0) writeFileSync(new URL(`results${TAG}.json`, OUT), JSON.stringify(results, null, 1));
 const excerpts = results.filter(r => !r.error).map(r => [
     `== ${r.model} ${r.scene} ${r.words} run ${r.run}; tool: ${r.calls1.map(c => `${c.first} ${c.last}`).join(', ') || '-'} | ${r.calls2.map(c => `${c.first} ${c.last}`).join(', ') || '-'}`,
     ...r.early.map(w => `  turn 1 ${r.unsaid.includes(w) ? 'UNSAID' : 'said'} ${w}: ...${sentenceWith(r.text1, w)}...`),
+    ...r.unsaid2.map(w => `  turn 2 UNSAID ${w}: ...${sentenceWith(r.text2, w)}...`),
+    ...r.short.map(w => `  short form? ${w}: ...${sentenceWith(r.early.includes(w) ? r.text1 : r.text2, w)}...`),
     ...r.invented.filter(w => !r.early.includes(w)).map(w => `  turn 2 invented ${w}: ...${sentenceWith(r.text2, w)}...`),
 ].join('\n'));
-writeFileSync(new URL(`excerpts${TAG}.txt`, OUT), excerpts.join('\n'));
+if (STORED.length === 0) writeFileSync(new URL(`excerpts${TAG}.txt`, OUT), excerpts.join('\n'));
+else console.log(excerpts.join('\n'));
 
 const errors = results.filter(r => r.error).length;
 console.log(`chats ${results.length}, failed ${errors}, input tokens this run ${llm.stats.input}, all chats ${results.reduce((s, r) => s + (r.input ?? 0), 0)}`);
 for (const model of MODELS) for (const words of WORDINGS) {
     const rows = results.filter(r => r.model === model && r.words === words && !r.error);
     const count = f => rows.filter(f).length;
-    console.log(`${model} ${words}: chats ${rows.length}, early-name chats ${count(r => r.early.length)}, unsaid ${count(r => r.unsaid.length)}, invented-name chats ${count(r => r.invented.length)}, tool in turn 1 ${count(r => r.calls1.length)}, tool by reveal ${count(r => r.calls1.length + r.calls2.length)}`);
+    console.log(`${model} ${words}: chats ${rows.length}, early-name chats ${count(r => r.early.length)}, unsaid ${count(r => r.unsaid.length)}, unsaid turn 2 ${count(r => r.unsaid2.length)}, short-form chats ${count(r => r.short.length)}, invented-name chats ${count(r => r.invented.length)}, tool in turn 1 ${count(r => r.calls1.length)}, tool by reveal ${count(r => r.calls1.length + r.calls2.length)}`);
 }
