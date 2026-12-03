@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadOverused } from '../tools/overused.mjs';
-import { norm } from '../tools/name-lists.mjs';
+import { norm } from '../picker.js';
 import * as overusedModule from '../tools/overused.mjs';
 import { addNames, keepEntered, parseLines } from '../tools/db.mjs';
 import { labelLines, nameOfLabel, nameQueries, parseCsv, rankRows, wikidata } from '../tools/wikidata.mjs';

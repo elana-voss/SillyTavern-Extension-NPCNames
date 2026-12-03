@@ -6,7 +6,7 @@
 // The reader is never told the list's country, the culture asked for or what another reader said.
 // Surnames (10b): any reader's x rejects one; gendered cultures split a surname by sex, patronymic ones take given names;
 // a form its source counts borne by both sexes takes none where a reader says so (10b2: Бойко).
-import { norm } from './name-lists.mjs';
+import { norm } from '../picker.js';
 import { pool } from './nanogpt.mjs';
 
 export const CULTURES = {

@@ -14,7 +14,7 @@
 // The lines hold in their order.
 import assert from 'node:assert/strict';
 import { loadDb, readLines, saveWithChanges } from './db.mjs';
-import { norm } from './name-lists.mjs';
+import { norm } from '../picker.js';
 
 const db = loadDb();
 assert.equal(db.first_names.length, 6864, 'first names');

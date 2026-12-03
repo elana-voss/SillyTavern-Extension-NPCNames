@@ -1,10 +1,10 @@
 // The name database's invariants and the documents that describe it.
 import { test } from 'node:test';
 import { fillAdvertisement } from '../advertisement.js';
-import { deriveEnumValues, pickName } from '../picker.js';
+import { deriveEnumValues, norm, pickName } from '../picker.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isMalformedName, norm } from '../tools/name-lists.mjs';
+import { isMalformedName } from '../tools/name-lists.mjs';
 import { parseLines } from '../tools/db.mjs';
 import { makeEntry, ROOT } from './helpers.js';
 

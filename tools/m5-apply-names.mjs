@@ -13,7 +13,7 @@
 //   remove | culture | name | why
 import assert from 'node:assert/strict';
 import { loadDb, readLines, saveWithChanges } from './db.mjs';
-import { norm } from './name-lists.mjs';
+import { norm } from '../picker.js';
 import { loadOverused } from './overused.mjs';
 
 const db = loadDb();

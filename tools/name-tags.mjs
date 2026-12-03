@@ -5,7 +5,8 @@
 // never common; a name in another script than its list, or of a culture with no list, takes the readers' answer.
 // Shared by tools/m10c-read.mjs (the read), tools/m10c-apply-tags.mjs (the change) and test.js.
 import { agreed, CULTURES, PERIODS, periodTags } from './name-read.mjs';
-import { countriesOf, norm, SEXES } from './name-lists.mjs';
+import { countriesOf, SEXES } from './name-lists.mjs';
+import { norm } from '../picker.js';
 
 /** Where a name with no sign of real use among its people belongs, besides another people of CULTURES. */
 export const PLACES = { fantasy: 'invented or of a fantasy world', future: 'of science fiction', ancient: 'borne only in antiquity' };

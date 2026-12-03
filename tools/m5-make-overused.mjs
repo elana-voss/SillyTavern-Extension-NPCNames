@@ -6,7 +6,7 @@
 // raw: [{m, k, tag, first, last}], k starts with * for a style prompt, else it is a culture.
 // nd: {first|last: {CC: [[rank, name, ...]]}}. sig: {forenames|surnames: {CC: [[y, g, localized, romanized]]}}.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { norm } from './name-lists.mjs';
+import { norm } from '../picker.js';
 
 const VENDORS = 3; // of five, under the generic prompts
 const RANK = 1500; // on any country's list of first or last names (the data's top 1500): real people bear it

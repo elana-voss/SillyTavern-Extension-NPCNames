@@ -1,6 +1,6 @@
 // The extension's own modules: the pick, what the AI is told, the tool-call lines.
 import { test } from 'node:test';
-import { pickName, readUsed } from '../picker.js';
+import { excludedKeys, pickName, readUsed, withoutNames } from '../picker.js';
 import { REVEAL_NOTE, TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, injectBeforeLatest, toolAnswer } from '../advertisement.js';
 import { isInstalledIn } from '../install.js';
 import { HIDDEN_TOOL_CALL_CLASS, markToolCallLines } from '../tool-calls.js';
@@ -337,6 +337,27 @@ test('10d: the lean is set from the unused names, an uncommon one 6x a rare one 
 
 test('10d: a commonness the AI passes keeps an even pick among the names it allows', () => {
     assert.equal(classShares(classList({ common: 1, rare: 19 }), { commonness: ['common', 'rare'] }).common, 5);
+});
+
+test('R15-1: an excluded name is never given, as a whole name, whatever its capitals, accents or script', () => {
+    const keys = excludedKeys('  chloe,TIFFANY\r\nLeo، ليلى，李 、มานี,, \n -', []);
+    assert.deepEqual([...keys].sort(), ['chloe', 'tiffany', 'leo', 'ليلى', '李', 'มาน'].sort());
+    const names = ['Chloé', 'Tiffany', 'Leo', 'Leon', 'ليلى', 'มานี', 'R2-D2', '42'].map(name => makeEntry({ name }));
+    assert.deepEqual(withoutNames(names, keys).map(e => e.name), ['Leon', 'R2-D2', '42']);
+});
+
+test('R4: each word of the persona, character and group names is taken; a missing name is none', () => {
+    const keys = excludedKeys('', ['Anna-Lena Voß', 'Mr. Crane', undefined, '']);
+    assert.deepEqual([...keys], ['annalena', 'voß', 'mr', 'crane']);
+});
+
+test('R15-1: a class the list empties relaxes; a culture whose surnames it empties gives none', () => {
+    const keys = excludedKeys('Leo, Smith', []);
+    const firsts = withoutNames([makeEntry({ name: 'Leo', commonness: 'common' }), makeEntry({ name: 'Ada' })], keys);
+    const pick = pickFresh(firsts, withoutNames([makeSurname({ name: 'Smith' })], keys), { commonness: 'common' });
+    assert.equal(pick.first_name, 'Ada');
+    assert.deepEqual(pick.relaxed_filters, ['commonness']);
+    assert.equal('last_name' in pick, false);
 });
 
 // What must stay true of the data. An apply tool's asserts check its input, once, on the database as

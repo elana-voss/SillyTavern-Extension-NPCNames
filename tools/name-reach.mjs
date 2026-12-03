@@ -3,14 +3,15 @@
 //
 // Run: node tools/name-reach.mjs
 // Writes the per-culture table to logs/work/name-reach.txt; prints a summary of about ten lines.
-// Matching is by spelling with accents removed (tools/name-lists.mjs `norm`), so a name held in
+// Matching is by spelling with accents removed (picker.js `norm`), so a name held in
 // another script than its list counts as missing. Every people (COUNTRIES; not the cyberpunk handles) is measured; one with no
 // list has '-' in the list columns and is left out of their medians.
 // A genre is no filter (picker.js): a request with one counts the names carrying it, those the pick prefers.
 // Every genre the data holds has a row '<genre> adult'.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { deriveEnumValues, filterFirstNames } from '../picker.js';
-import { COUNTRIES, countriesOf, loadLists, norm, rankedEntries } from './name-lists.mjs';
+import { COUNTRIES, countriesOf, loadLists, rankedEntries } from './name-lists.mjs';
+import { norm } from '../picker.js';
 import { loadDb } from './db.mjs';
 
 const db = loadDb();

@@ -1,9 +1,10 @@
 // name-dataset's lists of common names per country, read per culture of the database: which
 // countries stand for a culture, and a culture's entries per sex in rank order; and the one
-// spelling key (`norm`) and malformed-name rule (`isMalformedName`) of every data tool and test.
+// malformed-name rule (`isMalformedName`) of every data tool and test.
 // Shared by tools/name-reach.mjs and milestone 10's tools. The list file is milestone 5's download,
 // git-ignored at logs/work/m5/nd.json: `first`/`last` per country code, rows [rank, name, M, F].
 import { readFileSync } from 'node:fs';
+import { norm } from '../picker.js';
 
 /**
  * Countries whose lists stand for a culture; an empty list, or countries with no list, gives none. Ireland's list is
@@ -20,9 +21,6 @@ export const COUNTRIES = {
     swedish: ['SE'], thai: ['TH'], turkish: ['TR'], ukrainian: ['UA'], vietnamese: ['VN'], swahili: ['TZ', 'KE'],
     yoruba: [], maori: [], hawaiian: [], mayan: [], mongolian: ['MN'], nativeAmerican: [], latin: [],
 };
-
-/** Comparison key of a spelling: lower case, accents and non-letters removed, đ as d (Đỗ, Do); scripts stay apart. */
-export const norm = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd').replace(/[^\p{L}]/gu, '');
 
 /**
  * A malformed name, which the database never holds: an uncapitalised start (ffrench-O'Carroll), two names in one

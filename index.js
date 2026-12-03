@@ -5,14 +5,14 @@ import {
     renderExtensionTemplateAsync,
     saveMetadataDebounced,
 } from '../../../extensions.js';
-import { chat, chat_metadata, name1, saveSettingsDebounced } from '../../../../script.js';
+import { chat, chat_metadata, name1, name2, saveSettingsDebounced } from '../../../../script.js';
 import { eventSource, event_types } from '../../../events.js';
-import { selected_group } from '../../../group-chats.js';
+import { getGroupNames, selected_group } from '../../../group-chats.js';
 import { ToolManager } from '../../../tool-calling.js';
 import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import { SlashCommandArgument } from '../../../slash-commands/SlashCommandArgument.js';
 import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
-import { pickName, deriveEnumValues, readUsed } from './picker.js';
+import { pickName, deriveEnumValues, excludedKeys, readUsed, withoutNames } from './picker.js';
 import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, injectBeforeLatest, toolAnswer } from './advertisement.js';
 import { isInstalledIn } from './install.js';
 import { markToolCallLines } from './tool-calls.js';
@@ -20,7 +20,7 @@ import { markToolCallLines } from './tool-calls.js';
 const MODULE = 'npcNames';
 const EXT_DIR = 'third-party/SillyTavern-Extension-NPCNames';
 const LOG_TAG = '[NPCNames]';
-const DEFAULT_SETTINGS = { enabled: true, debugLog: false, showToolCalls: false };
+const DEFAULT_SETTINGS = { enabled: true, debugLog: false, showToolCalls: false, excludedNames: '' };
 // Matches ST's own noToolCallTypes in tool-calling.js: generation types
 // where tool calls are blocked, so injecting the advertisement on these
 // would just be wasted context.
@@ -60,7 +60,11 @@ function callPicker(args) {
     const meta = chat_metadata[MODULE] ?? {};
     const usedFirst = readUsed(meta.usedFirst, firstNames);
     const usedLast = readUsed(meta.usedLast, lastNames);
-    const result = pickName(firstNames, lastNames, args ?? {}, usedFirst, usedLast);
+    const taken = [name1, ...(selected_group ? getGroupNames() : [name2])];
+    const keys = excludedKeys(extension_settings[MODULE].excludedNames, taken);
+    const result = pickName(
+        withoutNames(firstNames, keys), withoutNames(lastNames, keys), args ?? {}, usedFirst, usedLast,
+    );
     chat_metadata[MODULE] = {
         usedFirst: [...usedFirst],
         usedLast: [...usedLast],
@@ -242,6 +246,10 @@ jQuery(async () => {
     registerSlashCommand();
     bindSettingCheckbox('#npc_names_debug', 'debugLog');
     bindSettingCheckbox('#npc_names_show_tool_calls', 'showToolCalls', applyToolCallVisibility);
+    $('#npc_names_excluded').val(extension_settings[MODULE].excludedNames).on('input', function () {
+        extension_settings[MODULE].excludedNames = String($(this).val());
+        saveSettingsDebounced();
+    });
 
     // Source / model change events don't fire when the user toggles the
     // standalone `Enable function calling` checkbox or loads an OAI preset

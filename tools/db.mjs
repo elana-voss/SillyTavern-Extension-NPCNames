@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { norm } from './name-lists.mjs';
+import { norm } from '../picker.js';
 
 const dbUrl = new URL('../data/name_database.tagged.json', import.meta.url);
 const serialise = db => JSON.stringify(db, null, 2).replace(/\n/g, '\r\n');

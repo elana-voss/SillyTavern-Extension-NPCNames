@@ -1,6 +1,7 @@
 // The name pick: filters (dropped in DROP_ORDER when nothing matches), the used list per chat, a
 // first name leaning to names of the story's genre (never a filter) and to common names (leanPick),
-// and a surname of the first name's culture.
+// and a surname of the first name's culture. Before it, the names the user excludes and the chat's own
+// people's names are left out (withoutNames); `norm` is the spelling key, the data tools' too.
 export const DROP_ORDER = [
     'themes',
     'allure',
@@ -108,6 +109,19 @@ function leanPick(unused, rng) {
     return unused[unused.length - 1]; // rounding left the ticket at the very end
 }
 
+/** Comparison key of a spelling: lower case, accents and non-letters removed, đ as d (Đỗ, Do); scripts stay apart. */
+export const norm = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd').replace(/[^\p{L}]/gu, '');
+
+// The spelling keys of the names no pick may give: the entries of the user's list (one per line or
+// comma, of any script) and each word of the names the chat's people carry.
+export function excludedKeys(listText, takenNames) {
+    const words = takenNames.flatMap(name => String(name ?? '').split(/\s+/));
+    const entries = String(listText ?? '').split(/[\n,،，、､]/);
+    return new Set([...entries, ...words].map(norm).filter(Boolean));
+}
+
+export const withoutNames = (entries, keys) => (keys.size === 0 ? entries : entries.filter(e => !keys.has(norm(e.name))));
+
 function secureRandom(max) {
     const buf = new Uint32Array(1);
     crypto.getRandomValues(buf);
@@ -115,8 +129,8 @@ function secureRandom(max) {
 }
 
 export function pickName(firstNames, lastNames, filters, usedFirst, usedLast, rng = secureRandom) {
-    if (firstNames.length === 0 || lastNames.length === 0) {
-        throw new Error('Name database is empty');
+    if (firstNames.length === 0) {
+        throw new Error('No first names to pick from');
     }
     const { current, relaxed } = relaxFilters(firstNames, normalizeFilters(filters));
     const firstCandidates = filterFirstNames(firstNames, current);

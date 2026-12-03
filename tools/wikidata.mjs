@@ -7,7 +7,8 @@
 // So queries run one at a time, 2 s apart; a 429 waits its Retry-After; three failures give up the query.
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { isMalformedName, norm } from './name-lists.mjs';
+import { isMalformedName } from './name-lists.mjs';
+import { norm } from '../picker.js';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
 // A generic client name, no personal details.
