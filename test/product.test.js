@@ -346,9 +346,19 @@ test('R15-1: an excluded name is never given, as a whole name, whatever its capi
     assert.deepEqual(withoutNames(names, keys).map(e => e.name), ['Leon', 'R2-D2', '42']);
 });
 
+test('R15-1: semicolons of any script separate too; a space never does', () => {
+    assert.deepEqual([...excludedKeys('Chloe; Tiffany；Leo؛ Mary Ann', [])], ['chloe', 'tiffany', 'leo', 'maryann']);
+});
+
+test('R15-1: a name typed in plain letters excludes the name with letters of its own (Soren, Søren)', () => {
+    const names = ['Søren', 'Voß', 'Błażej', 'Sævar', 'Aslıhan', 'Arnfríður', 'Aþena', 'Həsən', 'Kahaʻi', 'Lœuiz', 'Đỗ'].map(name => makeEntry({ name }));
+    const keys = excludedKeys('soren, Voss, Blazej, Saevar, ASLIHAN, Arnfridur, Athena, Hasan, Kahai, Loeuiz, Do', []);
+    assert.deepEqual(withoutNames(names, keys).map(e => e.name), []);
+});
+
 test('R4: each word of the persona, character and group names is taken; a missing name is none', () => {
     const keys = excludedKeys('', ['Anna-Lena Voß', 'Mr. Crane', undefined, '']);
-    assert.deepEqual([...keys], ['annalena', 'voß', 'mr', 'crane']);
+    assert.deepEqual([...keys], ['annalena', 'voss', 'mr', 'crane']);
 });
 
 test('R15-1: a class the list empties relaxes; a culture whose surnames it empties gives none', () => {

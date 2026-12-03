@@ -62,7 +62,7 @@ Three checkboxes and a text box:
 - **Enable suggest_npc_name tool**: on by default. Two quicker ways do the same and keep this tickbox in step: the entry **NPC names: on/off** in the extensions (wand) menu beside the chat input, and the slash command `/npcnames on`, `/npcnames off` or `/npcnames toggle` (plain `/npcnames` toggles), which fits a Quick Reply button.
 - **Log tool calls to console (debug)**: off by default.
 - **Show Suggest NPC Name tool calls in chat**: off by default. While off, the "Tool calls: Suggest NPC Name" lines are hidden; the AI still receives the name. A line that also holds another extension's tool stays visible.
-- **Excluded names**: empty by default. First names and surnames the tool never gives, in any culture, separated by commas or new lines. A name counts as a whole, whatever its capitals and accents: Leo does not block Leon. The AI is not told the list.
+- **Excluded names**: empty by default. First names and surnames the tool never gives, in any culture, one per line, or between commas or semicolons. A name counts as a whole, whatever its capitals and accents (Soren also blocks Søren): Leo does not block Leon. The AI is not told the list.
 
 The extension also adds a chunk of text just before the latest chat message, explaining the tool to the AI. See [assets/advertisement.txt](assets/advertisement.txt) for the wording.
 

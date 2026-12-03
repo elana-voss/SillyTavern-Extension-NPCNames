@@ -13,6 +13,7 @@ import { labelLines, nameOfLabel, nameQueries, parseCsv, rankRows, wikidata } fr
 import { client } from '../tools/nanogpt.mjs';
 import { ancientTags, applyTags, commonnessFor, decideNew, decideTags, isBlanket, listRanks, parseTagAnswers, tagsFor } from '../tools/name-tags.mjs';
 import { bothSexes, decide, firstNameTags, heldBy, knownKeys, lastNameTags, mergeSexes, newFirstNames, newSurnames, parseAnswers, readJobs } from '../tools/name-read.mjs';
+import { isShortForm } from '../tools/short-form.mjs';
 import { ROOT } from './helpers.js';
 
 test('overused check folds case and accents, and no name of the new batch is on the list', () => {
@@ -45,6 +46,12 @@ test('a real name marked not slop stays off the overused list, and the making to
     const marked = readFileSync(new URL('./tools/overused-names.txt', ROOT), 'utf8').split(/\r?\n/).filter(l => l.startsWith('#not-slop '));
     assert.deepEqual(marked.map(l => l.split(' ')[1]), ['jese', 'xaviere']);
     assert.match(readFileSync(new URL('./tools/m5-make-overused.mjs', ROOT), 'utf8'), /#not-slop /);
+});
+
+test('the name-timing check: a short form may be the end or some letters of the returned name; an unrelated name is none', () => {
+    const of = (word, name) => isShortForm(word, new Set([name]));
+    assert.deepEqual([of('Waa', 'Asantewaa'), of('Gema', 'Germania'), of('Kim', 'Kimberley'), of('Georgie', 'Georgia')], [true, true, true, true]);
+    assert.deepEqual([of('Dana', 'White-Cow'), of('Nash', 'White-Cow'), of('Bill', 'William')], [false, false, false]);
 });
 
 test('a data tool\'s list reads the same with either line end', () => {

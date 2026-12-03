@@ -1,6 +1,7 @@
 // Milestone 9's live check: does the AI give a new character's name before the user's character
 // could learn it, does the narration use it before someone says it, and does a name appear that the tool did not
-// return (a short form of a returned one is listed apart)?
+// return (a short form of a returned one is listed apart, as far as its letters tell; Bill for William, or Tanya for Таня,
+// stays among the invented names)? The lists are read by hand.
 //
 // Each chat is sent to nano-gpt as SillyTavern builds it: the card as the system prompt, the
 // greeting and history, the instructions as a system message right before the latest message
@@ -21,9 +22,10 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, toolAnswer } from '../advertisement.js';
-import { deriveEnumValues, norm, pickName } from '../picker.js';
+import { deriveEnumValues, pickName } from '../picker.js';
 import { arg } from './cli.mjs';
 import { client } from './nanogpt.mjs';
+import { isShortForm } from './short-form.mjs';
 
 const REPO = new URL('..', import.meta.url);
 const OUT = new URL('logs/work/m9/', REPO);
@@ -169,14 +171,6 @@ function namesIn(text, known, toolParts) {
 
 // Where a word first stands whole (Mar is not in Marta), or -1.
 const wordAt = (text, word) => text.search(new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'u'));
-
-// Whether a word may be a short form of a returned name (Kim of Kimberley, Georgie of Georgia): it begins alike and
-// is not much longer. It only sorts the list, which is read by hand.
-function isShortForm(word, toolParts) {
-    const w = norm(word);
-    const start = w.slice(0, 3);
-    return start.length >= 2 && [...toolParts].some(p => norm(p).startsWith(start) && w.length <= norm(p).length + 1);
-}
 
 function sentenceWith(text, word) {
     const at = wordAt(text, word);

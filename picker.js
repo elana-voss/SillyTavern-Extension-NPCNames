@@ -1,7 +1,7 @@
 // The name pick: filters (dropped in DROP_ORDER when nothing matches), the used list per chat, a
 // first name leaning to names of the story's genre (never a filter) and to common names (leanPick),
 // and a surname of the first name's culture. Before it, the names the user excludes and the chat's own
-// people's names are left out (withoutNames); `norm` is the spelling key, the data tools' too.
+// people's names are left out (withoutNames, by `plainKey`); `norm` is the spelling key, the data tools' too.
 export const DROP_ORDER = [
     'themes',
     'allure',
@@ -112,15 +112,20 @@ function leanPick(unused, rng) {
 /** Comparison key of a spelling: lower case, accents and non-letters removed, đ as d (Đỗ, Do); scripts stay apart. */
 export const norm = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd').replace(/[^\p{L}]/gu, '');
 
-// The spelling keys of the names no pick may give: the entries of the user's list (one per line or
-// comma, of any script) and each word of the names the chat's people carry.
+// Letters no accent removal reaches, as they are written in plain letters, so that Soren excludes Søren. Apart from
+// `norm`, whose keys the data tools' stored results rest on.
+const PLAIN = { ø: 'o', ł: 'l', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', ð: 'd', þ: 'th', ə: 'a', ʻ: '', ʼ: '' };
+const plainKey = s => norm(s).replace(/[øłßæœıðþəʻʼ]/g, c => PLAIN[c]);
+
+// The plain spelling keys of the names no pick may give: the entries of the user's list (one per line, or between
+// commas or semicolons of any script; a space separates nothing) and each word of the names the chat's people carry.
 export function excludedKeys(listText, takenNames) {
     const words = takenNames.flatMap(name => String(name ?? '').split(/\s+/));
-    const entries = String(listText ?? '').split(/[\n,،，、､]/);
-    return new Set([...entries, ...words].map(norm).filter(Boolean));
+    const entries = String(listText ?? '').split(/[\n,،，、､;\u037e；؛፤⁏﹔︔]/);
+    return new Set([...entries, ...words].map(plainKey).filter(Boolean));
 }
 
-export const withoutNames = (entries, keys) => (keys.size === 0 ? entries : entries.filter(e => !keys.has(norm(e.name))));
+export const withoutNames = (entries, keys) => (keys.size === 0 ? entries : entries.filter(e => !keys.has(plainKey(e.name))));
 
 function secureRandom(max) {
     const buf = new Uint32Array(1);
