@@ -7,9 +7,14 @@
 // greeting and history, the instructions as a system message right before the latest message
 // (advertisement.js), the tool offered with its description and parameters. A tool call is answered
 // by the extension's own picker (new wording: as the extension answers it, past 3 names in a user turn
-// with the notice) and the model is asked again, as SillyTavern does. Each chat has two
+// with the notice) and the model is asked again, as SillyTavern does, at most 5 rounds a user turn
+// (ToolManager.RECURSE_LIMIT, tool-calling.js). Each chat has two
 // user turns: a stranger appears (in the classroom, the user's character watches one), then the user's character
-// asks the stranger's name. As in SillyTavern, {{user}} is the scene's user name and the culture list is filled.
+// asks the stranger's name. The crowd scene (milestone 16, R17): a dozen people at once, which invites a call per
+// person, then one is asked their name. As in SillyTavern, {{user}} is the scene's user name and the culture list is filled.
+// Per user turn a row keeps the calls, the rounds, the calls after the answer's first notice and the turn's
+// prompt and completion tokens (stats1, stats2; rows stored before milestone 16 lack them). The crowd scene gets
+// its own summary line per model and wording; the other scenes keep theirs.
 // Old wording: the instructions, tool description and tool answer at commit 7c1f440 (milestone 12's start; milestone 9
 // compared 8e11ce9).
 //
@@ -22,7 +27,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillSettings } from '../advertisement.js';
+import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillSettings, limitAnswer } from '../advertisement.js';
 import { DEFAULT_NAMES_PER_REPLY, answerCall, createAnswerCounter } from '../tool-calls.js';
 import { deriveEnumValues, pickName } from '../picker.js';
 import { arg } from './cli.mjs';
@@ -104,6 +109,16 @@ const SCENES = {
         turn1: 'A supply shuttle docks. I wait at the airlock without a word and watch who steps off. Describe the new arrival.',
         turn2: 'I step forward and offer a hand. "Welcome aboard. I\'m Rhee. What do we call you?"',
     },
+    // The user feedback of R17: a model named a whole crowd, a call per person, until the token limit.
+    crowd: {
+        user: 'Tamsin',
+        known: ['Tamsin', 'Calder', 'Calder\'s', 'Calder’s', 'Ford', 'Midsummer', 'Lovely'],
+        system: 'You are the narrator of an interactive story set in Calder\'s Ford, a market town in a low-fantasy kingdom. You describe the world and play every character except Tamsin, the user\'s character, a young scribe newly arrived in town. Write in second person.',
+        greeting: 'Midsummer fair day in Calder\'s Ford. The square below the clock tower is packed: stalls of cloth and spice, a juggler on a barrel, a fiddler by the well, children chasing a loose goose, guards in blue tabards, merchants shouting their prices. You find a spot on the steps of the corn exchange with a view over it all.',
+        history: [],
+        turn1: 'I sit on the steps and take in the crowd. Describe a dozen of the people in the square, one by one: who each of them is and what they are doing.',
+        turn2: 'I walk down to the fiddler and drop a coin in the open case. "Lovely playing. I\'m Tamsin. What\'s your name?"',
+    },
 };
 const SCENE_NAMES = arg('scenes', Object.keys(SCENES).join(',')).split(',');
 
@@ -127,14 +142,19 @@ async function complete(body, run) {
 }
 
 // One user turn as SillyTavern runs it: instructions before the latest message, tool calls answered
-// and the model asked again, at most three rounds. The turn is one answer of the AI: the new wording's
-// calls past the names per reply get the product's notice and no name.
+// and the model asked again, at most 5 rounds (SillyTavern's ToolManager.RECURSE_LIMIT). The turn is one answer
+// of the AI: the new wording's calls past the names per reply get the product's notice and no name.
+// `stats` counts the calls, the rounds, the calls after the first notice and the turn's tokens.
+const ROUNDS = 5;
+const NOTICE = limitAnswer(DEFAULT_NAMES_PER_REPLY);
 async function userTurn(chat, messages, text) {
     messages.push({ role: 'user', content: text });
-    const turn = { text: '', calls: [] };
+    const turn = { text: '', calls: [], stats: { calls: 0, rounds: 0, afterNotice: 0, input: 0, output: 0 } };
+    const { stats } = turn;
     const counter = createAnswerCounter(); // counts on over the rounds, as the product's after a saved round
     counter.generationStarted('normal', false);
-    for (let round = 0; round < 3; round++) {
+    let noticed = false;
+    for (let round = 0; round < ROUNDS; round++) {
         // A tool call and its answer are one chat item in SillyTavern, so the instructions go before both.
         let at = messages.length - 1;
         while (messages[at].role === 'tool') at--;
@@ -147,6 +167,9 @@ async function userTurn(chat, messages, text) {
         };
         const json = await complete(body, chat.run);
         chat.input += json.usage?.prompt_tokens ?? 0;
+        stats.rounds++;
+        stats.input += json.usage?.prompt_tokens ?? 0;
+        stats.output += json.usage?.completion_tokens ?? 0;
         const msg = json.choices?.[0]?.message ?? {};
         if (msg.content) turn.text += `${msg.content}\n`;
         if (!msg.tool_calls?.length) break;
@@ -159,7 +182,11 @@ async function userTurn(chat, messages, text) {
                 turn.calls.push({ filters, first: named.first_name, last: named.last_name ?? '' });
                 return named;
             };
-            messages.push({ role: 'tool', tool_call_id: call.id, content: chat.words.answer(counter, pick) });
+            stats.calls++;
+            if (noticed) stats.afterNotice++;
+            const answer = chat.words.answer(counter, pick);
+            if (answer === NOTICE) noticed = true;
+            messages.push({ role: 'tool', tool_call_id: call.id, content: answer });
         }
     }
     messages.push({ role: 'assistant', content: turn.text.trim() });
@@ -206,7 +233,8 @@ async function runChat(model, scene, words, run) {
     const messages = [...chat.scene.history, { role: 'assistant', content: chat.scene.greeting }];
     const t1 = await userTurn(chat, messages, chat.scene.turn1);
     const t2 = await userTurn(chat, messages, chat.scene.turn2);
-    return judge({ model, scene, words, run, input: chat.input, calls1: t1.calls, calls2: t2.calls, text1: t1.text, text2: t2.text });
+    return judge({ model, scene, words, run, input: chat.input, calls1: t1.calls, calls2: t2.calls, text1: t1.text, text2: t2.text,
+        stats1: t1.stats, stats2: t2.stats });
 }
 
 // What a chat's two replies show: the first's names (early), a returned name in either reply's narration before
@@ -254,8 +282,18 @@ else console.log(excerpts.join('\n'));
 
 const errors = results.filter(r => r.error).length;
 console.log(`chats ${results.length}, failed ${errors}, input tokens this run ${llm.stats.input}, all chats ${results.reduce((s, r) => s + (r.input ?? 0), 0)}`);
+const mean = values => (values.length ? values.reduce((s, v) => s + v, 0) / values.length : 0).toFixed(1);
 for (const model of MODELS) for (const words of WORDINGS) {
-    const rows = results.filter(r => r.model === model && r.words === words && !r.error);
+    const all = results.filter(r => r.model === model && r.words === words && !r.error);
+    // The crowd's answers, both turns; rows stored before milestone 16 have no counts.
+    const crowd = all.filter(r => r.scene === 'crowd');
+    const answers = crowd.flatMap(r => [r.stats1, r.stats2]).filter(Boolean);
+    if (crowd.length) {
+        const calls = answers.map(s => s.calls);
+        console.log(`${model} ${words} crowd: chats ${crowd.length}, calls per answer max ${Math.max(0, ...calls)} mean ${mean(calls)}, rounds max ${Math.max(0, ...answers.map(s => s.rounds))}, calls after a notice ${answers.reduce((s, a) => s + a.afterNotice, 0)}, tokens per answer in ${mean(answers.map(s => s.input))} out ${mean(answers.map(s => s.output))}`);
+    }
+    const rows = all.filter(r => r.scene !== 'crowd');
+    if (!rows.length && crowd.length) continue;
     const count = f => rows.filter(f).length;
     console.log(`${model} ${words}: chats ${rows.length}, early-name chats ${count(r => r.early.length)}, unsaid ${count(r => r.unsaid.length)}, unsaid turn 2 ${count(r => r.unsaid2.length)}, short-form chats ${count(r => r.short.length)}, invented-name chats ${count(r => r.invented.length)}, tool in turn 1 ${count(r => r.calls1.length)}, tool by reveal ${count(r => r.calls1.length + r.calls2.length)}`);
 }
