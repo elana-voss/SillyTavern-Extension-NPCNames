@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOOL_NAME as TOOL } from '../advertisement.js';
+import { DEFAULT_NAMES_PER_REPLY } from '../tool-calls.js';
 import { FINAL_TEXT, startFakeLlm } from './fake-llm.mjs';
 import { API } from './nanogpt.mjs';
 
@@ -159,22 +160,40 @@ function newChat(page, oldMessages = 0) {
     }, { oldMessages, OLDEST });
 }
 
+// The extension's settings as a run starts them: on, the names per reply and the tags at their defaults.
+async function resetSettings(page) {
+    await page.evaluate(limit => {
+        $('#npc_names_enabled').prop('checked', true).trigger('change');
+        $('#npc_names_per_reply_counter').val(String(limit)).trigger('change');
+        $('#npc_names_send_tags').prop('checked', false).trigger('change');
+    }, DEFAULT_NAMES_PER_REPLY);
+}
+
+// Polls every `interval` ms, at most `tries` times, until the send button is back and `done(state)` holds;
+// `state` is the page's chat (last message, whether it is the user's or holds tool calls).
+async function waitForChat(page, done, { tries = 90, interval = 500 } = {}) {
+    for (let i = 0; i < tries; i++) {
+        const state = await page.evaluate(async () => {
+            const { chat } = await import('/script.js');
+            const last = chat.at(-1);
+            return {
+                last: last?.mes ?? '',
+                lastIsUser: !!last?.is_user,
+                lastHasTools: !!last?.extra?.tool_invocations,
+                busy: document.getElementById('send_but')?.classList.contains('displayNone'),
+            };
+        });
+        if (!state.busy && done(state)) return;
+        await page.waitForTimeout(interval);
+    }
+}
+
 // Sends through the page's own send button, and waits until the chat settles.
 async function send(page, fake, expected = FINAL_TEXT) {
     const before = fake.requests.length;
     await page.fill('#send_textarea', USER_TEXT);
     await page.click('#send_but', { timeout: 10000 });
-    for (let i = 0; i < 90; i++) {
-        const state = await page.evaluate(async () => {
-            const { chat } = await import('/script.js');
-            return {
-                last: chat.at(-1)?.mes ?? '',
-                busy: document.getElementById('send_but')?.classList.contains('displayNone'),
-            };
-        });
-        if (state.last.includes(expected) && !state.busy) break;
-        await page.waitForTimeout(500);
-    }
+    await waitForChat(page, state => state.last.includes(expected));
     await page.waitForTimeout(300);
     return fake.requests.slice(before);
 }
@@ -366,7 +385,10 @@ async function checkNamesPanel(page) {
                     return box.width === 0 || box.left < panel.left || box.right > panel.right;
                 });
                 return { out, panel: [panel.left, panel.right], page: innerWidth, scroll: block.scrollWidth - block.clientWidth,
-                    editors: document.querySelectorAll('.npc-names-settings textarea, .npc-names-settings [contenteditable]').length };
+                    // Anything that takes free text: a text box, an input that takes text, an editable element.
+                    editors: [...document.querySelectorAll('.npc-names-settings *')].filter(el => el.isContentEditable
+                        || el.tagName === 'TEXTAREA'
+                        || (el.tagName === 'INPUT' && ['text', 'search', 'url', 'email', 'tel', 'password'].includes(el.type))).length };
             }, ids);
             check(`names per reply: the controls fit the panel at ${width} px`, fit.out.length === 0 && fit.panel[0] >= 0
                 && fit.panel[1] <= fit.page && fit.scroll <= 0, JSON.stringify(fit));
@@ -378,11 +400,14 @@ async function checkNamesPanel(page) {
     }
 }
 
-// The extension's tool answers in a chat, oldest first, parsed where they are JSON.
-function toolResults(chat) {
-    return chat.flatMap(m => m.tools ?? []).filter(t => t.name === TOOL)
-        .map(t => { try { return JSON.parse(t.result); } catch { return t.result; } });
+// The extension's tool's invocations in a chat, oldest first.
+const ourTools = chat => chat.flatMap(m => m.tools ?? []).filter(t => t.name === TOOL);
+// An invocation's answer, parsed where it is JSON.
+function parseResult(t) {
+    try { return JSON.parse(t.result); } catch { return t.result; }
 }
+// The extension's tool answers in a chat, oldest first.
+const toolResults = chat => ourTools(chat).map(parseResult);
 
 // The description of the extension's tool in a request's body.
 function toolDescription(body) {
@@ -391,11 +416,7 @@ function toolDescription(body) {
 
 // Waits until the fake has had `count` requests in all and the send button is back.
 async function settle(page, fake, count) {
-    for (let i = 0; i < 90; i++) {
-        const busy = await page.evaluate(() => document.getElementById('send_but')?.classList.contains('displayNone'));
-        if (fake.requests.length >= count && !busy) break;
-        await page.waitForTimeout(500);
-    }
+    await waitForChat(page, () => fake.requests.length >= count);
     await page.waitForTimeout(300);
 }
 
@@ -415,16 +436,7 @@ async function sendLive(page, text) {
     await page.fill('#send_textarea', text);
     await page.click('#send_but', { timeout: 10000 });
     await page.waitForTimeout(2000);
-    for (let i = 0; i < 180; i++) {
-        const settled = await page.evaluate(async () => {
-            const { chat } = await import('/script.js');
-            const last = chat.at(-1);
-            return !document.getElementById('send_but')?.classList.contains('displayNone')
-                && !last?.is_user && !last?.extra?.tool_invocations;
-        });
-        if (settled) break;
-        await page.waitForTimeout(1000);
-    }
+    await waitForChat(page, state => !state.lastIsUser && !state.lastHasTools, { tries: 180, interval: 1000 });
 }
 
 const SCENARIOS = {
@@ -437,8 +449,8 @@ const SCENARIOS = {
             await newChat(page);
             await sendLive(page, ask);
             const chat = await chatState(page);
-            const invoked = chat.flatMap(m => m.tools ?? []).filter(t => t.name === TOOL);
-            const result = toolResults(chat);
+            const invoked = ourTools(chat);
+            const result = invoked.map(parseResult);
             const requests = fake.requests.slice(before);
             const reply = chat.at(-1)?.mes ?? '';
             recorded.live.push({
@@ -456,18 +468,19 @@ const SCENARIOS = {
     // fourth call of one reply at 3 gets the notice and a swipe after it a name; the answer follows the tags tickbox.
     async 'names-per-reply'({ page, fake }) {
         await configure(page, fake.port, {});
-        const saved = page.waitForResponse(r => r.url().includes('/api/settings/save'), { timeout: 10000 });
-        await page.evaluate(() => {
-            $('#npc_names_per_reply_counter').val('7').trigger('change');
-            $('#npc_names_send_tags').prop('checked', true).trigger('change');
-        });
-        await saved;
-        await checkNamesPanel(page);
-        // The slider moved as a user drags it: 7 to 3.
-        await page.evaluate(() => $('#npc_names_per_reply').val('3').trigger('input'));
-        await newChat(page);
-        fake.callsPerReply = 4;
+        // Stored 7 and tags on; whatever throws, they go back to the defaults for the later scenarios.
         try {
+            const saved = page.waitForResponse(r => r.url().includes('/api/settings/save'), { timeout: 10000 });
+            await page.evaluate(() => {
+                $('#npc_names_per_reply_counter').val('7').trigger('change');
+                $('#npc_names_send_tags').prop('checked', true).trigger('change');
+            });
+            await saved;
+            await checkNamesPanel(page);
+            // The slider moved as a user drags it: 7 to 3.
+            await page.evaluate(() => $('#npc_names_per_reply').val('3').trigger('input'));
+            await newChat(page);
+            fake.callsPerReply = 4;
             const requests = await send(page, fake);
             const results = toolResults(await chatState(page));
             const named = results.map(r => !!r?.first_name);
@@ -487,16 +500,19 @@ const SCENARIOS = {
             const swiped = toolResults(await chatState(page));
             check('names per reply: a swipe after the notice gets a name', !!swiped.at(-1)?.first_name && swiped.length > 4,
                 JSON.stringify(swiped.slice(4)).slice(0, 300));
+            fake.callsPerReply = 1;
+            await page.evaluate(() => $('#npc_names_send_tags').prop('checked', false).trigger('change'));
+            await newChat(page);
+            const offRequests = await send(page, fake);
+            const [answer] = toolResults(await chatState(page));
+            check('tags off: the answer holds names, gender and the reveal note only', !!answer?.first_name
+                && Object.keys(answer).every(k => ['first_name', 'last_name', 'gender', 'relaxed_filters', 'reveal'].includes(k)), JSON.stringify(answer));
+            check('tags off: the tool description leaves the tags out', !toolDescription(offRequests[0]?.body ?? {}).includes('classification tags'));
         } finally {
             fake.callsPerReply = 1;
+            // A failed reset is its own check, so the scenario's own error stays the one reported.
+            await resetSettings(page).catch(e => check('names per reply: the settings go back to the defaults', false, e.message.slice(0, 200)));
         }
-        await page.evaluate(() => $('#npc_names_send_tags').prop('checked', false).trigger('change'));
-        await newChat(page);
-        const requests = await send(page, fake);
-        const [answer] = toolResults(await chatState(page));
-        check('tags off: the answer holds names, gender and the reveal note only', !!answer?.first_name
-            && Object.keys(answer).every(k => ['first_name', 'last_name', 'gender', 'relaxed_filters', 'reveal'].includes(k)), JSON.stringify(answer));
-        check('tags off: the tool description leaves the tags out', !toolDescription(requests[0]?.body ?? {}).includes('classification tags'));
     },
     async openai({ page, fake }) {
         await configure(page, fake.port, {});
@@ -834,9 +850,9 @@ async function main() {
     const st = await startSillyTavern();
     const browser = await chromium.launch({ headless: true });
     const { page, errors } = await openPage(browser);
-    // The status badge scenario turns the extension off and on; a run can end before SillyTavern's
-    // debounce saves the on, and the next run would start with it off.
-    await page.evaluate(() => $('#npc_names_enabled').prop('checked', true).trigger('change'));
+    // The status badge scenario turns the extension off and on, names-per-reply changes two settings; a run can
+    // end before SillyTavern's debounce saves them back, and the next run would start with them changed.
+    await resetSettings(page);
     try {
         for (const name of names) {
             scenarioName = name;

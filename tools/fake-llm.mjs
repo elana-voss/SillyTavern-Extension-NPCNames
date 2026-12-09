@@ -17,13 +17,14 @@ function callsThisReply(messages) {
 
 function openAi(body, res, callsPerReply) {
     const offered = (body.tools ?? []).some(t => t.function?.name === TOOL);
-    const wantsTool = offered && callsThisReply(body.messages) < callsPerReply;
+    const calls = callsThisReply(body.messages);
+    const wantsTool = offered && calls < callsPerReply;
     const message = wantsTool
         ? {
             role: 'assistant',
             content: null,
             tool_calls: [{
-                id: `call_${callsThisReply(body.messages) + 1}`,
+                id: `call_${calls + 1}`,
                 type: 'function',
                 function: { name: TOOL, arguments: JSON.stringify(TOOL_ARGS) },
             }],
