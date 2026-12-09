@@ -624,11 +624,15 @@ test('16: a call whose pick fails is not counted', () => {
 
 test('16: one name, more names: the limit reads right at 1 in the instructions, the description and the notice', () => {
     const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
+    // A plural after the number 1, also with words between ("1 different names").
+    const pluralAfterOne = /\b1 (?:[\w-]+ ){0,3}names\b/i;
+    const atOne = [JSON.parse(limitAnswer(1)).note];
     for (const [label, text] of [['advertisement', ad], ['advertisement.js', TOOL_DESCRIPTION]]) {
         assert.ok(fillSettings(text, 1, false).includes('At most 1 name per reply'), label);
-        assert.ok(!fillSettings(text, 1, false).includes('1 names'), label);
+        atOne.push(fillSettings(text, 1, false), fillSettings(text, 1, true));
         assert.ok(fillSettings(text, 2, false).includes('At most 2 names per reply'), label);
     }
+    for (const text of atOne) assert.doesNotMatch(text, pluralAfterOne);
     assert.ok(JSON.parse(limitAnswer(1)).note.includes('the limit of 1 name per reply is reached'));
     assert.ok(JSON.parse(limitAnswer(2)).note.includes('the limit of 2 names per reply is reached'));
 });

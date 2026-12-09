@@ -41,7 +41,11 @@ function namesPerReply() {
 // marks the body `data-generating` from the start of a generation's request until it ends,
 // across all its tool rounds (script.js deactivateSendButtons, activateSendButtons); a
 // /tools-invoke, typed or from a Quick Reply, runs while it is unmarked (its command runs before
-// the mark, script.js Generate).
+// the mark, script.js Generate). The mark is a UI lock that other code sets and clears, so the guess
+// fails both ways: a quiet generation's end (another extension's) clears it while a non-streaming
+// answer still waits on the model (script.js unblockGeneration), so that round's calls go
+// uncounted; a Quick Reply's /tools-invoke clicked while an answer generates is counted against
+// that answer. SillyTavern gives no surer signal: both paths call ToolManager.invokeFunctionTool.
 function isAnswerRunning() {
     return document.body.dataset.generating === 'true';
 }
