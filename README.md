@@ -57,7 +57,7 @@ Only works with AI backends that support tool calling. Most modern Chat Completi
 
 ## Settings
 
-Three checkboxes, a slider and a text box:
+Four checkboxes, a slider and a text box:
 
 - **Enable suggest_npc_name tool**: on by default. Two quicker ways do the same and keep this tickbox in step: the entry **NPC names: on/off** in the extensions (wand) menu beside the chat input, and the slash command `/npcnames on`, `/npcnames off` or `/npcnames toggle` (plain `/npcnames` toggles), which fits a Quick Reply button.
 - **Log tool calls to console (debug)**: off by default.
