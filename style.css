@@ -25,3 +25,27 @@
     background-color: #5c4400;
     color: #ffe082;
 }
+
+/* SillyTavern's look for the number box beside a slider (style.css .range-block-counter),
+   under our own class: its delegated handlers on `.range-block-counter input` (script.js)
+   would judge the raw text and warn, where ours brings it into range without a warning. */
+.npc-names-counter {
+    margin-left: 5px;
+    font-size: calc(var(--mainFontSize) * 0.95);
+    color: var(--SmartThemeBodyColor);
+    flex: 1;
+    gap: 5px;
+    display: flex;
+}
+
+.npc-names-counter input {
+    display: block;
+    cursor: text;
+    background-color: var(--black30a);
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 5px;
+    padding: 2px;
+    flex: 1;
+    text-align: center;
+    width: 75px;
+}

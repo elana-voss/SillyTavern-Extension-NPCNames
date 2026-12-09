@@ -360,7 +360,16 @@ async function checkPanel(page, fake, text) {
     }
 }
 
-// The names-per-reply settings in a newly loaded page: the stored values, and each control's fit at each width;
+// Runs a slash command in the page as a Quick Reply would; returns its output.
+function runSlash(page, text) {
+    return page.evaluate(async text => {
+        const { executeSlashCommandsWithOptions } = await import('/scripts/slash-commands.js');
+        return (await executeSlashCommandsWithOptions(text, { handleExecutionErrors: true }))?.pipe;
+    }, text);
+}
+
+// The names-per-reply settings in a newly loaded page: the stored values, each control's fit at each width, and
+// typed values brought into range with no warning;
 // the panel has no box for editing the instructions (its one text box is the excluded names).
 async function checkNamesPanel(page) {
     const { page: second } = await openPage(page.context().browser());
@@ -395,6 +404,20 @@ async function checkNamesPanel(page) {
             check(`names per reply: no control for editing the instructions at ${width} px`, fit.editors === 1, String(fit.editors));
             await second.locator('.npc-names-settings').screenshot({ path: join(ROOT, `shot-names-${width}.png`) });
         }
+        // Typed out of range, the box is brought into range with no warning: 25 and Enter, then 0 and a click away.
+        const box = second.locator('#npc_names_per_reply_counter');
+        await box.fill('25');
+        await box.press('Enter');
+        await second.waitForTimeout(300);
+        const afterEnter = await second.evaluate(() => [$('#npc_names_per_reply').val(), $('#npc_names_per_reply_counter').val()].join());
+        await box.click();
+        await box.fill('0');
+        await second.click('label[for="npc_names_per_reply_counter"]');
+        await second.waitForTimeout(500);
+        const typed = await second.evaluate(() => ({ values: [$('#npc_names_per_reply').val(), $('#npc_names_per_reply_counter').val()].join(),
+            toast: document.querySelector('#toast-container')?.textContent ?? '' }));
+        check('names per reply: 25 and Enter, then 0 and a click away, come into range with no "Invalid value" toast',
+            afterEnter === '10,10' && typed.values === '1,1' && !typed.toast.includes('Invalid value'), `${afterEnter} ${JSON.stringify(typed)}`);
     } finally {
         await second.close();
     }
@@ -465,7 +488,8 @@ const SCENARIOS = {
         }
     },
     // Milestone 16: both settings are stored and fit the panel; the slider's number reaches the request; the
-    // fourth call of one reply at 3 gets the notice and a swipe after it a name; the answer follows the tags tickbox.
+    // fourth call of one reply at 3 gets the notice and a swipe after it a name; /tools-invoke outside a reply always gets
+    // a name; the box brings typed values into range with no warning; the answer follows the tags tickbox.
     async 'names-per-reply'({ page, fake }) {
         await configure(page, fake.port, {});
         // Stored 7 and tags on; whatever throws, they go back to the defaults for the later scenarios.
@@ -500,6 +524,11 @@ const SCENARIOS = {
             const swiped = toolResults(await chatState(page));
             check('names per reply: a swipe after the notice gets a name', !!swiped.at(-1)?.first_name && swiped.length > 4,
                 JSON.stringify(swiped.slice(4)).slice(0, 300));
+            // Outside an answer of the AI, as from a Quick Reply: every /tools-invoke gets a name, not the notice.
+            const invoked = [];
+            for (let i = 0; i < 4; i++) invoked.push(parseResult({ result: await runSlash(page, `/tools-invoke parameters={} ${TOOL}`) }));
+            check('names per reply: /tools-invoke outside a reply gets a name each time', invoked.every(r => !!r?.first_name),
+                JSON.stringify(invoked).slice(0, 300));
             fake.callsPerReply = 1;
             await page.evaluate(() => $('#npc_names_send_tags').prop('checked', false).trigger('change'));
             await newChat(page);
@@ -660,10 +689,7 @@ const SCENARIOS = {
         await newChat(page);
         let requests = await send(page, fake);
         check('switch: off from the menu sends no tool', !JSON.stringify(requests[0]?.body ?? '').includes(TOOL), requests.length);
-        const slash = text => page.evaluate(async text => {
-            const { executeSlashCommandsWithOptions } = await import('/scripts/slash-commands.js');
-            return (await executeSlashCommandsWithOptions(text, { handleExecutionErrors: true }))?.pipe;
-        }, text);
+        const slash = text => runSlash(page, text);
         let out = await slash('/npcnames on');
         s = await state();
         check('switch: /npcnames on turns it on, tickbox, menu and badge follow', out === 'on' && s.box && s.menu === 'NPC names: on' && s.badge.includes('Extension active'), `${out} ${JSON.stringify(s)}`);

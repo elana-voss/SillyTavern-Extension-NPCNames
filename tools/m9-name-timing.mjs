@@ -142,7 +142,7 @@ async function complete(body, run) {
 }
 
 // One user turn as SillyTavern runs it: instructions before the latest message, tool calls answered
-// and the model asked again, at most 5 rounds (SillyTavern's ToolManager.RECURSE_LIMIT). The turn is one answer
+// and the model asked again, at most 5 rounds (SillyTavern's ToolManager.RECURSE_LIMIT at its default). The turn is one answer
 // of the AI: the new wording's calls past the names per reply get the product's notice and no name.
 // `stats` counts the calls, the rounds, the calls after the first notice and the turn's tokens.
 const ROUNDS = 5;
