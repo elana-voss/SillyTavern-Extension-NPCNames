@@ -1,14 +1,98 @@
 {
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Agent", "hooks": [{ "type": "command", "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/agent_gate.py\"" }] },
-      { "matcher": "Edit|Write", "hooks": [{ "type": "command", "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/agent_context.py\"" }] },
-      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/one_run.py\"", "timeout": 20 }] },
-      { "matcher": "Bash|Read|Grep", "hooks": [{ "type": "command", "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/review_reads.py\"" }] },
-      { "matcher": "Read", "hooks": [{ "type": "command", "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/read_size.py\"" }] }
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/agent_gate.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/agent_context.py\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/main_writes.py\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/one_run.py\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Read|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/review_reads.py\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/read_size.py\"",
+            "timeout": 30
+          }
+        ]
+      }
     ],
     "PostToolUse": [
-      { "hooks": [{ "type": "command", "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/agent_context.py\"" }] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/agent_context.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/handback.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$USERPROFILE/.claude/skills/software-project/hooks/handback.py\"",
+            "timeout": 60
+          }
+        ]
+      }
     ]
   }
 }
