@@ -51,7 +51,7 @@ Run by the skill software-project. Every token figure is Claude's estimate (inpu
 | 13 | Names made from syllables: investigation and evaluation only, nothing built; findings put to the owner (the two sources, their licences, sample names judged against R2's "real world names") | R14 | To do | Medium | 2M | 0 | |
 | 14 | Feedback on names and reveals | R2, R4, R10, R12, R13, R15 | Done | | 10M | 0.22M | Claude 6.8M (four Opus 5.5 medium build agents 3.6M; Fable 5.2 medium: options 0.35M, plan review 0.95M, the review the owner ordered 1.88M), nano-gpt 0.566M; no code review of its own (about 100 product lines) |
 | 15 | Unisex names | R2, R4, R5, R16 | Done | | 10M | 0.5M | Claude 6.4M (four Opus 5.5 medium build agents 5.6M; Fable 5.2 medium: plan review 0.41M, names review 0.44M), nano-gpt 0.327M; 167 names that Fable 5.2 medium judged given to both sexes, in 21 cultures, 36 held ones given for all three genders; no code review (24 product lines) |
-| 16 | At most a set number of names per reply, and instructions that leave a crowd unnamed | R4, R10, R17 | In progress | High | | 0.1M (live check, waiting for the owner's yes) | |
+| 16 | At most a set number of names per reply, and instructions that leave a crowd unnamed | R4, R10, R17 | In progress | High | | 0.1M (the owner's cap: 5M) | |
 | | Total | | | | 126.5M | 7.28M | |
 
 Each milestone ends with `npm test` passing and the extension working on the test bed.
@@ -81,7 +81,7 @@ Each milestone ends with `npm test` passing and the extension working on the tes
 - Past the limit the tool gives no name: its answer tells the AI that no more names are given in this reply and to describe the other people without names. The excluded and taken names are untouched.
 - Instructions (R17, reworded, "fine"): assets/advertisement.txt and `TOOL_DESCRIPTION` say plainly that only a character who speaks or matters to the scene gets a name, that a crowd or a group stays unnamed, and the limit with its number (`%LIMIT%` filled like `%CULTURES%`).
 - Done when (one test each): no call in the reply yet gives a name; the call at the limit gives a name, the one after it the notice; calls before the last non-tool message do not count; a group's next speaker starts at 0; limit 1 and 10; a stored value missing (old settings) means 3; the number box given 0, 11, 2.5 or text keeps a value in 1 to 10; the instructions carry the number set; test bed: the setting survives a reload and the fourth call in a reply at the default gets the notice.
-- Live check, once, with the finished code (waiting for the owner's yes, about 0.1M nano-gpt input): a crowd scene on the four models of milestone 12; the AI names at most the limit and the reply ends.
+- Live check, once, with the finished code (about 0.1M nano-gpt input; the owner, 2026-12-09: "yes, up to 5 m illion nano-gpt tokens"): a crowd scene on the four models of milestone 12; the AI names at most the limit and the reply ends.
 
 ## Questions for the owner
 
