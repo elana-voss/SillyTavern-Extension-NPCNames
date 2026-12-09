@@ -1,11 +1,12 @@
 // What the AI is told about the tool: its name, description and parameters, the
-// instructions placed in the chat (their culture list filled from the data), and the
-// tool's answer with its note on when the name may be revealed.
+// instructions placed in the chat (their culture list filled from the data, the names
+// per reply from the setting), and the tool's answer: the name with its note on when it
+// may be revealed, or past the limit a notice.
 
 export const TOOL_NAME = 'suggest_npc_name';
 
 export const TOOL_DESCRIPTION =
-    `Settle a new character's name: call ${TOOL_NAME}, with filters that fit the character as already established, at the latest before the reply in which their name first appears. An earlier call is fine if you keep the name back: it is the narrator's until the user's character hears or reads it (someone says it, it is written somewhere visible); until then, describe them. Returns a curated first name, with a last name where the culture has surnames, and classification tags (era, role, intelligence, allure, etc). Do NOT invent names yourself. Pass race: human for every person; race: mythical only for a god, spirit or monster; race: elf, race: dwarf or race: dragon for those; a mythology filter goes with race: mythical, never human. Pass commonness only when the story calls for it; otherwise leave it out. Pass role, intelligence, allure and themes only when the story calls for a name that sounds so; otherwise leave them out.`;
+    `Settle a new character's name: call ${TOOL_NAME}, with filters that fit the character as already established, at the latest before the reply in which their name first appears. An earlier call is fine if you keep the name back: it is the narrator's until the user's character hears or reads it (someone says it, it is written somewhere visible); until then, describe them. Name only a character who speaks or matters to the scene; a crowd or a group stays unnamed. At most %LIMIT% names per reply. Returns a curated first name, with a last name where the culture has surnames, and classification tags (era, role, intelligence, allure, etc). Do NOT invent names yourself. Pass race: human for every person; race: mythical only for a god, spirit or monster; race: elf, race: dwarf or race: dragon for those; a mythology filter goes with race: mythical, never human. Pass commonness only when the story calls for it; otherwise leave it out. Pass role, intelligence, allure and themes only when the story calls for a name that sounds so; otherwise leave them out.`;
 
 // Sent with every name: the last thing the AI reads before it writes on.
 export const REVEAL_NOTE =
@@ -14,6 +15,19 @@ export const REVEAL_NOTE =
 // The tool's answer: the pick and the note.
 export function toolAnswer(pick) {
     return JSON.stringify({ ...pick, reveal: REVEAL_NOTE });
+}
+
+// Past the names per reply: no name, and what the AI does instead.
+export function limitAnswer(limit) {
+    return JSON.stringify({
+        note: `No more names in this reply: the limit of ${limit} names per reply is reached. Describe the other people without names.`,
+    });
+}
+
+// The instructions and the tool's description, with the names per reply in place of LIMIT_MARK.
+export const LIMIT_MARK = '%LIMIT%';
+export function fillLimit(text, limit) {
+    return text.replaceAll(LIMIT_MARK, String(limit));
 }
 
 // The instructions, with the cultures the data holds in place of CULTURES_MARK.

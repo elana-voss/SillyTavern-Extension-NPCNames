@@ -1,6 +1,6 @@
 // A fake AI for the test bed: speaks the OpenAI, Claude and Gemini wire formats,
-// records every request and answers with a call to the extension's tool, then
-// with a closing text once the tool's result comes back. Costs no provider tokens, unless a
+// records every request and answers with a call to the extension's tool (OpenAI: `callsPerReply`
+// rounds of one), then with a closing text once the tool's result comes back. Costs no provider tokens, unless a
 // live run gives it a provider to forward OpenAI requests to (startFakeLlm's `forward`).
 import { createServer } from 'node:http';
 import { TOOL_NAME as TOOL } from '../advertisement.js';
@@ -9,15 +9,21 @@ const TOOL_ARGS = { gender: 'female', language_ethnicity: 'japanese' };
 
 const usage = { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 };
 
-function openAi(body, res) {
+// The tool's results since the user's last message: the calls the reply has made.
+function callsThisReply(messages) {
+    const sinceUser = messages.slice(messages.findLastIndex(m => m.role === 'user') + 1);
+    return sinceUser.filter(m => m.role === 'tool').length;
+}
+
+function openAi(body, res, callsPerReply) {
     const offered = (body.tools ?? []).some(t => t.function?.name === TOOL);
-    const wantsTool = offered && body.messages.at(-1)?.role !== 'tool';
+    const wantsTool = offered && callsThisReply(body.messages) < callsPerReply;
     const message = wantsTool
         ? {
             role: 'assistant',
             content: null,
             tool_calls: [{
-                id: 'call_1',
+                id: `call_${callsThisReply(body.messages) + 1}`,
                 type: 'function',
                 function: { name: TOOL, arguments: JSON.stringify(TOOL_ARGS) },
             }],
@@ -124,9 +130,11 @@ async function forwardOpenAi(body, res, forward, entry) {
     res.end(text);
 }
 
-/** `forward` ({ url, key, model }) sends OpenAI requests to a real provider instead of faking them. */
+/** `forward` ({ url, key, model }) sends OpenAI requests to a real provider instead of faking them.
+ * The fake's `callsPerReply` (1) is how many rounds of one OpenAI call it makes before its text. */
 export async function startFakeLlm(port = 0, forward = null) {
     const requests = [];
+    const fake = { requests, callsPerReply: 1 };
     const server = createServer(async (req, res) => {
         const path = req.url.split('?')[0];
         if (req.method === 'GET' && path.endsWith('/models')) {
@@ -139,16 +147,15 @@ export async function startFakeLlm(port = 0, forward = null) {
         const body = JSON.parse(await readBody(req));
         const entry = { path, body };
         requests.push(entry);
-        if (path.endsWith('/chat/completions')) return forward ? forwardOpenAi(body, res, forward, entry) : openAi(body, res);
+        if (path.endsWith('/chat/completions')) return forward ? forwardOpenAi(body, res, forward, entry) : openAi(body, res, fake.callsPerReply);
         if (path.endsWith('/messages')) return claude(body, res);
         if (path.endsWith(':generateContent')) return gemini(body, res);
         res.writeHead(404);
         res.end();
     });
     await new Promise(resolve => server.listen(port, '127.0.0.1', resolve));
-    return {
-        requests,
+    return Object.assign(fake, {
         port: server.address().port,
         close: () => new Promise(resolve => server.close(resolve)),
-    };
+    });
 }

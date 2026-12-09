@@ -2,7 +2,7 @@
 
 A SillyTavern extension that picks NPC names from a curated database, so the AI stops inventing yet another Elara or Marcus.
 
-- Whenever a new character enters the story, the AI asks the extension for a name. You do not type anything special.
+- Whenever a new character who speaks or matters enters the story, the AI asks the extension for a name. You do not type anything special.
 - The name fits the character: the AI can ask for a gender, culture, era or vibe.
 - Names do not repeat: one already used in the chat stays away while other names fit.
 - It needs an AI backend that supports tool calling; most modern Chat Completion APIs do.
@@ -57,11 +57,12 @@ Only works with AI backends that support tool calling. Most modern Chat Completi
 
 ## Settings
 
-Three checkboxes and a text box:
+Three checkboxes, a slider and a text box:
 
 - **Enable suggest_npc_name tool**: on by default. Two quicker ways do the same and keep this tickbox in step: the entry **NPC names: on/off** in the extensions (wand) menu beside the chat input, and the slash command `/npcnames on`, `/npcnames off` or `/npcnames toggle` (plain `/npcnames` toggles), which fits a Quick Reply button.
 - **Log tool calls to console (debug)**: off by default.
 - **Show Suggest NPC Name tool calls in chat**: off by default. While off, the "Tool calls: Suggest NPC Name" lines are hidden; the AI still receives the name. A line that also holds another extension's tool stays visible.
+- **Names per reply**: 3 by default, a slider from 1 to 10 with a number box beside it. The most names the tool gives in one reply; past it the AI is told to describe the other people without names, so a crowd stays unnamed. In a group chat each speaker's reply counts on its own.
 - **Excluded names**: empty by default. First names and surnames the tool never gives, in any culture, one per line, or between commas or semicolons. A name counts as a whole, whatever its capitals and accents (Soren also blocks Søren): Leo does not block Leon. The AI is not told the list.
 
 The extension also adds a chunk of text just before the latest chat message, explaining the tool to the AI. See [assets/advertisement.txt](assets/advertisement.txt) for the wording.

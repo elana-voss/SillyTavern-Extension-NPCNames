@@ -1,5 +1,6 @@
 // The extension inside SillyTavern: loads the names and the instructions, registers the tool,
-// puts the instructions before the latest message, and the switch: tickbox, wand menu entry, /npcnames.
+// puts the instructions before the latest message, the names per reply, and the switch:
+// tickbox, wand menu entry, /npcnames.
 import {
     extension_settings,
     renderExtensionTemplateAsync,
@@ -13,14 +14,14 @@ import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import { SlashCommandArgument } from '../../../slash-commands/SlashCommandArgument.js';
 import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
 import { pickName, deriveEnumValues, excludedKeys, readUsed, withoutNames } from './picker.js';
-import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, injectBeforeLatest, toolAnswer } from './advertisement.js';
+import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillLimit, injectBeforeLatest, limitAnswer, toolAnswer } from './advertisement.js';
 import { isInstalledIn } from './install.js';
-import { markToolCallLines } from './tool-calls.js';
+import { DEFAULT_NAMES_PER_REPLY, createReplyLimiter, markToolCallLines, readNamesPerReply } from './tool-calls.js';
 
 const MODULE = 'npcNames';
 const EXT_DIR = 'third-party/SillyTavern-Extension-NPCNames';
 const LOG_TAG = '[NPCNames]';
-const DEFAULT_SETTINGS = { enabled: true, debugLog: false, showToolCalls: false, excludedNames: '' };
+const DEFAULT_SETTINGS = { enabled: true, debugLog: false, showToolCalls: false, excludedNames: '', namesPerReply: DEFAULT_NAMES_PER_REPLY };
 // Matches ST's own noToolCallTypes in tool-calling.js: generation types
 // where tool calls are blocked, so injecting the advertisement on these
 // would just be wasted context.
@@ -30,6 +31,11 @@ let firstNames = [];
 let lastNames = [];
 let enumValues = {};
 let advertisement = '';
+const mayName = createReplyLimiter(TOOL_NAME);
+
+function namesPerReply() {
+    return readNamesPerReply(extension_settings[MODULE].namesPerReply);
+}
 
 function loadSettings() {
     extension_settings[MODULE] = Object.assign(
@@ -77,7 +83,7 @@ function registerTool() {
     ToolManager.registerFunctionTool({
         name: TOOL_NAME,
         displayName: 'Suggest NPC Name',
-        description: TOOL_DESCRIPTION,
+        description: fillLimit(TOOL_DESCRIPTION, namesPerReply()),
         parameters: buildToolParameters(enumValues),
         shouldRegister: async () =>
             extension_settings[MODULE].enabled
@@ -86,6 +92,10 @@ function registerTool() {
             try {
                 if (extension_settings[MODULE].debugLog) {
                     console.log(LOG_TAG, 'args:', args);
+                }
+                if (!mayName(chat, name2, namesPerReply())) {
+                    if (extension_settings[MODULE].debugLog) console.log(LOG_TAG, 'names per reply reached');
+                    return limitAnswer(namesPerReply());
                 }
                 const pick = callPicker(args);
                 if (extension_settings[MODULE].debugLog) {
@@ -163,7 +173,7 @@ globalThis.NPCNamesInjectAdvertisement = function (chat, _contextSize, _abort, t
     if (!advertisement) return;
     if (!ToolManager.isToolCallingSupported()) return;
     if (SKIP_INTERCEPTOR_TYPES.has(type)) return;
-    injectBeforeLatest(chat, advertisement, selected_group ? name1 : null);
+    injectBeforeLatest(chat, fillLimit(advertisement, namesPerReply()), selected_group ? name1 : null);
 };
 
 function bindSettingCheckbox(selector, key, sideEffect) {
@@ -174,6 +184,30 @@ function bindSettingCheckbox(selector, key, sideEffect) {
             saveSettingsDebounced();
             sideEffect?.();
         });
+}
+
+// The slider and the number box beside it, as SillyTavern lays out its own number settings;
+// the box takes only whole numbers 1 to 10 and both show the stored value. The tool's
+// description carries the number, so the tool is registered again. While the box is typed in
+// it is left as typed; once it is left, it shows the value kept.
+function bindNamesPerReply() {
+    const range = $('#npc_names_per_reply');
+    const box = $('#npc_names_per_reply_counter');
+    const store = raw => {
+        const value = readNamesPerReply(raw, namesPerReply());
+        range.val(value);
+        if (value !== extension_settings[MODULE].namesPerReply) {
+            extension_settings[MODULE].namesPerReply = value;
+            saveSettingsDebounced();
+            if (extension_settings[MODULE].enabled) registerTool();
+        }
+        return value;
+    };
+    range.val(namesPerReply());
+    box.val(namesPerReply());
+    range.on('input', () => box.val(store(range.val())));
+    box.on('input', () => store(box.val()));
+    box.on('change', () => box.val(store(box.val())));
 }
 
 function applyToolCallVisibility() {
@@ -246,6 +280,7 @@ jQuery(async () => {
     registerSlashCommand();
     bindSettingCheckbox('#npc_names_debug', 'debugLog');
     bindSettingCheckbox('#npc_names_show_tool_calls', 'showToolCalls', applyToolCallVisibility);
+    bindNamesPerReply();
     $('#npc_names_excluded').val(extension_settings[MODULE].excludedNames).on('input', function () {
         extension_settings[MODULE].excludedNames = String($(this).val());
         saveSettingsDebounced();

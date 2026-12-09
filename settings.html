@@ -17,6 +17,19 @@
                 <input id="npc_names_show_tool_calls" type="checkbox" />
                 <span>Show Suggest NPC Name tool calls in chat</span>
             </label>
+            <label for="npc_names_per_reply_counter">Names per reply</label>
+            <div class="range-block-range-and-counter">
+                <div class="range-block-range">
+                    <input type="range" id="npc_names_per_reply" min="1" max="10" step="1" aria-label="Names per reply" />
+                </div>
+                <div class="range-block-counter">
+                    <input type="number" id="npc_names_per_reply_counter" min="1" max="10" step="1" data-for="npc_names_per_reply" aria-describedby="npc_names_per_reply_hint" />
+                </div>
+            </div>
+            <small id="npc_names_per_reply_hint">
+                The most names the tool gives in one reply; past it the AI
+                describes the other people without names.
+            </small>
             <label for="npc_names_excluded">Excluded names</label>
             <textarea id="npc_names_excluded" class="text_pole" rows="3" placeholder="Chloe, Tiffany, Leo" aria-describedby="npc_names_excluded_hint"></textarea>
             <small id="npc_names_excluded_hint">

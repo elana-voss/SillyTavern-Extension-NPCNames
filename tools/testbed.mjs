@@ -394,6 +394,35 @@ const SCENARIOS = {
             check(`live: the returned name reached the reply for "${ask.slice(0, 40)}"`, first && reply.includes(first), `${first} | ${reply.slice(0, 200)}`);
         }
     },
+    // Milestone 16: the slider's value is stored, and the fourth call of one reply at the default 3 gets the notice.
+    async 'names-per-reply'({ page, fake }) {
+        await configure(page, fake.port, {});
+        const saved = page.waitForResponse(r => r.url().includes('/api/settings/save'), { timeout: 10000 });
+        await page.evaluate(() => $('#npc_names_per_reply_counter').val('7').trigger('change'));
+        await saved;
+        const { page: second } = await openPage(page.context().browser());
+        try {
+            const shown = await second.evaluate(() => [$('#npc_names_per_reply').val(), $('#npc_names_per_reply_counter').val()]);
+            check('names per reply: the setting survives a reload', shown.join() === '7,7', shown.join());
+        } finally {
+            await second.close();
+        }
+        await page.evaluate(() => $('#npc_names_per_reply_counter').val('3').trigger('change'));
+        await newChat(page);
+        fake.callsPerReply = 4;
+        try {
+            const requests = await send(page, fake);
+            const results = (await chatState(page)).flatMap(m => m.tools ?? []).filter(t => t.name === TOOL)
+                .map(t => { try { return JSON.parse(t.result); } catch { return t.result; } });
+            const named = results.map(r => !!r?.first_name);
+            check('names per reply: four calls in one reply at the default 3', results.length === 4, JSON.stringify(results).slice(0, 300));
+            check('names per reply: the first three give a name, the fourth the notice', named.join() === 'true,true,true,false'
+                && /No more names in this reply/.test(results[3]?.note), JSON.stringify(results[3]));
+            check('names per reply: the instructions carry the number', requests.some(r => JSON.stringify(r.body).includes('At most 3 names per reply')));
+        } finally {
+            fake.callsPerReply = 1;
+        }
+    },
     async openai({ page, fake }) {
         await configure(page, fake.port, {});
         await newChat(page);
