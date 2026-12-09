@@ -94,16 +94,25 @@ Each milestone ends with `npm test` passing and the extension working on the tes
 
 ### Review (Fable 5.2 medium, 1ce6eec..83869e4, two parts; no must fix)
 - A1 should fix: tools/ad-text-diff.mjs:37-38 prints the instructions and `TOOL_DESCRIPTION` with `%LIMIT%` and `[tags]` marks unfilled; it needs the same filling as index.js `withSettings`.
+  - Fixed in 47d2ce9.
 - A2 should fix: tool-calls.js:30 `readNamesPerReply(null)`, `(false)`, `([])` return 1; a stored `"namesPerReply": null` gives limit 1, not 3 (`Object.assign` in index.js:50 keeps the null). The test checks only `undefined`.
+  - Fixed in 3d7d455.
 - A3 should fix: README.md:60 says "Three checkboxes"; settings.html has four.
+  - Fixed in bf0ce03.
 - A4 should fix (merge duplicate tests "another character's answer" / "same speaker's next reply", and the two round tests): refuted, the plan's "Done when" names each as its own case; kept.
 - A5 should fix: `fillTags(fillLimit(text, limit), tags)` written in index.js:46 and twice in tools/m9-name-timing.mjs:52-53 (a fourth by A1); one exported function in advertisement.js, `fillLimit`, `fillTags`, `LIMIT_MARK` private.
+  - Fixed in 47d2ce9.
 - A6 guess (number box's `data-for` rewrites the box mid-typing): refuted, SillyTavern script.js:12485-12532 writes the box to the slider only on Enter, mouseup or blur.
 - B1 should fix: tools/m9-name-timing.mjs:48-55, 149-154 answers every call with a name; past the limit the product gives the notice. It must count per answer as the product does (`createAnswerCounter`/`answerCall`).
+  - Fixed in 47d2ce9.
 - B2 should fix: tools/testbed.mjs:457-499 resets the tags tickbox (493) and the limit after the `try/finally`, not in it; a throw leaves tags on and limit 7 for later scenarios and runs.
+  - Fixed in 4a91ba8.
 - B3 should fix: tools/testbed.mjs:369-372 counts only `textarea` and `[contenteditable]`; an `<input type="text">` editor would pass.
+  - Fixed in 4a91ba8.
 - B4 should fix: tools/testbed.mjs:393-400 `settle` is the third copy of the `#send_but` polling loop (`send` 167-177, `sendLive` 417-427); one shared helper.
+  - Fixed in 4a91ba8.
 - B5 should fix: tools/fake-llm.mjs:20, 26 runs `callsThisReply(body.messages)` twice per request; tools/testbed.mjs:440-441 filters the chat for the tool's invocations twice.
+  - Fixed in 4a91ba8.
 
 ## Questions for the owner
 
