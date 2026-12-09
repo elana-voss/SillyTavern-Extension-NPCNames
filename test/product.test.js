@@ -656,6 +656,19 @@ test('16: tags on, the answer is the whole pick with the reveal note', () => {
     assert.equal(toolAnswer(TAGGED_PICK, true), JSON.stringify({ ...TAGGED_PICK, reveal: REVEAL_NOTE }));
 });
 
+test('16: the instructions fill alike with LF and CRLF line ends (git on Windows checks them out as CRLF)', () => {
+    const lf = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8').replace(/\r\n/g, '\n');
+    const crlf = lf.replace(/\n/g, '\r\n');
+    for (const withTags of [true, false]) {
+        const fromLf = fillSettings(lf, 1, withTags);
+        const fromCrlf = fillSettings(crlf, 1, withTags);
+        assert.equal(fromCrlf.replace(/\r\n/g, '\n'), fromLf, `tags ${withTags}: same text apart from line ends`);
+        assert.ok(!/\r(?!\n)|(?<!\r)\n/.test(fromCrlf), `tags ${withTags}: CRLF kept whole`);
+        assert.ok(!/\[\/?tags\]/.test(fromLf) && !/\n\n\n/.test(fromLf) && !/given for\.\n- /.test(fromLf), `tags ${withTags}: no marker, blank lines single`);
+        assert.ok(fromLf.includes('1 name') && !fromLf.includes('1 names') && !fromLf.includes('%LIMIT%'), `tags ${withTags}: singular`);
+    }
+});
+
 test('16: a stored tags setting missing (old settings) means off', () => {
     assert.equal(readSendTags(undefined), false);
     assert.equal(readSendTags(true), true);
@@ -675,7 +688,7 @@ test('16: the instructions and TOOL_DESCRIPTION follow the tags tickbox; relaxed
         assert.ok(on.includes(line), `on: ${line}`);
         assert.ok(!off.includes(line), `off: ${line}`);
     }
-    assert.ok(off.includes('given for.\n\n- `relaxed_filters`'), 'off: relaxed_filters follows the answer\'s paragraph');
+    assert.match(off, /given for\.\r?\n\r?\n- `relaxed_filters`/, 'off: relaxed_filters follows the answer\'s paragraph');
     assert.ok(fillSettings(TOOL_DESCRIPTION, 3, true).includes('and classification tags (era, role, intelligence, allure, etc).'));
     assert.ok(!fillSettings(TOOL_DESCRIPTION, 3, false).includes('classification tags'));
     assert.ok(fillSettings(TOOL_DESCRIPTION, 3, false).includes('where the culture has surnames. Do NOT invent'));
