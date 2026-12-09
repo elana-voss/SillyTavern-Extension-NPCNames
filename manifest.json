@@ -7,7 +7,7 @@
     "css": "style.css",
     "generate_interceptor": "NPCNamesInjectAdvertisement",
     "author": "Elana Voss",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "auto_update": true,
     "homePage": "https://github.com/elana-voss/SillyTavern-Extension-NPCNames"
 }
