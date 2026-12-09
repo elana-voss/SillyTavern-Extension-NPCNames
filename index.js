@@ -16,7 +16,7 @@ import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.j
 import { pickName, deriveEnumValues, excludedKeys, readUsed, withoutNames } from './picker.js';
 import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillLimit, injectBeforeLatest, limitAnswer, toolAnswer } from './advertisement.js';
 import { isInstalledIn } from './install.js';
-import { DEFAULT_NAMES_PER_REPLY, createReplyLimiter, markToolCallLines, readNamesPerReply } from './tool-calls.js';
+import { DEFAULT_NAMES_PER_REPLY, createAnswerCounter, markToolCallLines, readNamesPerReply } from './tool-calls.js';
 
 const MODULE = 'npcNames';
 const EXT_DIR = 'third-party/SillyTavern-Extension-NPCNames';
@@ -31,7 +31,7 @@ let firstNames = [];
 let lastNames = [];
 let enumValues = {};
 let advertisement = '';
-const mayName = createReplyLimiter(TOOL_NAME);
+const answer = createAnswerCounter();
 
 function namesPerReply() {
     return readNamesPerReply(extension_settings[MODULE].namesPerReply);
@@ -93,7 +93,7 @@ function registerTool() {
                 if (extension_settings[MODULE].debugLog) {
                     console.log(LOG_TAG, 'args:', args);
                 }
-                if (!mayName(chat, name2, namesPerReply())) {
+                if (!answer.mayName(namesPerReply())) {
                     if (extension_settings[MODULE].debugLog) console.log(LOG_TAG, 'names per reply reached');
                     return limitAnswer(namesPerReply());
                 }
@@ -298,6 +298,10 @@ jQuery(async () => {
     ]) {
         eventSource.on(evt, updateStatusBadge);
     }
+
+    // Names per reply count per answer of the AI (tool-calls.js createAnswerCounter).
+    eventSource.on(event_types.GENERATION_STARTED, (type, _options, dryRun) => answer.generationStarted(type, dryRun));
+    eventSource.on(event_types.TOOL_CALLS_PERFORMED, () => answer.roundSaved());
 
     applyEnabled(extension_settings[MODULE].enabled);
 });

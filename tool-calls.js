@@ -1,5 +1,5 @@
-// Our tool's calls in the chat: the lines SillyTavern shows for them, and how many
-// names one reply has had.
+// Our tool's calls: the chat lines SillyTavern shows for them, and how many names one
+// answer of the AI has had.
 
 // Marks the chat lines SillyTavern shows for tool calls. Its manual gives the
 // `toolCall` class for hiding them with CSS; that class is on every tool's
@@ -31,39 +31,29 @@ export function readNamesPerReply(value, fallback = DEFAULT_NAMES_PER_REPLY) {
     return Math.min(MAX_NAMES_PER_REPLY, Math.max(MIN_NAMES_PER_REPLY, Math.round(number)));
 }
 
-function callsOf(message, toolName) {
-    const invocations = message?.extra?.tool_invocations;
-    return Array.isArray(invocations) ? invocations.filter(invocation => invocation.name === toolName).length : 0;
-}
-
-// SillyTavern (tool-calling.js, script.js) saves each round of calls as one system message
-// after the round, and the text the AI writes beside its calls as the speaker's own message.
-// So a reply is the run of call messages and the speaker's own text at the chat's end; a user
-// message, another speaker's (a group's last speaker) or any other message ends it.
-function callsThisReply(chat, toolName, speaker) {
-    let count = 0;
-    for (let i = chat.length - 1; i >= 0; i--) {
-        const message = chat[i];
-        if (Array.isArray(message?.extra?.tool_invocations)) count += callsOf(message, toolName);
-        else if (message?.is_user || message?.is_system || message?.name !== speaker) break;
-    }
-    return count;
-}
-
-// Whether the next call may give a name, at most `limit` a reply; each call counts. The calls
-// of one round run before SillyTavern saves any of them, so those are kept here until the
-// chat's last message changes.
-export function createReplyLimiter(toolName) {
-    let roundAfter = null;
-    let roundCalls = 0;
-    return (chat, speaker, limit) => {
-        const last = chat[chat.length - 1] ?? null;
-        if (last !== roundAfter) {
-            roundAfter = last;
-            roundCalls = 0;
-        }
-        const calls = callsThisReply(chat, toolName, speaker) + roundCalls;
-        roundCalls += 1;
-        return calls < limit;
+// How many names one answer of the AI has had. SillyTavern (script.js Generate,
+// tool-calling.js saveFunctionToolInvocations) emits GENERATION_STARTED for every generation;
+// after a round of tool calls it saves them, emits TOOL_CALLS_PERFORMED and generates the
+// answer's next round (type normal, up to 5 rounds). So a generation right after a saved
+// round goes on with the answer; any other (a new reply, a swipe, a regenerate, a continue,
+// a group's next speaker) starts a new answer at 0. A prompt dry run and a quiet generation
+// call no tools and leave the count alone.
+export function createAnswerCounter() {
+    let calls = 0;
+    let afterRound = false;
+    return {
+        generationStarted(type, dryRun) {
+            if (dryRun || type === 'quiet') return;
+            if (!afterRound) calls = 0;
+            afterRound = false;
+        },
+        roundSaved() {
+            afterRound = true;
+        },
+        // Whether this call may give a name, at most `limit` an answer; each call counts.
+        mayName(limit) {
+            calls += 1;
+            return calls <= limit;
+        },
     };
 }

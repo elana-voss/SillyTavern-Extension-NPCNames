@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { excludedKeys, pickName, readUsed, withoutNames } from '../picker.js';
 import { LIMIT_MARK, REVEAL_NOTE, TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillLimit, injectBeforeLatest, limitAnswer, toolAnswer } from '../advertisement.js';
 import { isInstalledIn } from '../install.js';
-import { DEFAULT_NAMES_PER_REPLY, HIDDEN_TOOL_CALL_CLASS, createReplyLimiter, markToolCallLines, readNamesPerReply } from '../tool-calls.js';
+import { DEFAULT_NAMES_PER_REPLY, HIDDEN_TOOL_CALL_CLASS, createAnswerCounter, markToolCallLines, readNamesPerReply } from '../tool-calls.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeEntry, makeSurname, fixedRng, pickFresh, ROOT } from './helpers.js';
@@ -477,54 +477,68 @@ test('R15-1: a class the list empties relaxes; a culture whose surnames it empti
     assert.equal('last_name' in pick, false);
 });
 
-// What must stay true of the data. An apply tool's asserts check its input, once, on the database as
+// Milestone 16: names per reply, counted per answer of the AI. SillyTavern (script.js,
+// tool-calling.js) emits GENERATION_STARTED for every generation, TOOL_CALLS_PERFORMED when it
+// saves a round's calls, and then starts the answer's next round as a new generation.
+function answerWithCalls(counter, type, ...rounds) {
+    const results = [];
+    counter.generationStarted(type, false);
+    for (const calls of rounds) {
+        for (let i = 0; i < calls; i++) results.push(counter.mayName(3));
+        counter.roundSaved();
+        counter.generationStarted('normal', false);
+    }
+    return results;
+}
 
-// Milestone 16: names per reply. SillyTavern saves a round's calls as one system message after
-// the round, and text the AI writes beside its calls as the speaker's own message.
-const said = (name, mes = 'text') => ({ name, is_user: false, is_system: false, mes });
-const calls = (...names) => ({ name: 'SillyTavern System', is_user: false, is_system: true, extra: { tool_invocations: names.map(name => ({ name })) } });
-const userSays = { name: 'User', is_user: true, is_system: false, mes: 'hi' };
-
-test('16: no call yet in the reply gives a name', () => {
-    assert.equal(createReplyLimiter('ours')([userSays], 'Ann', 3), true);
+test('16: the calls of one answer count across its rounds; each call counts', () => {
+    const counter = createAnswerCounter();
+    assert.deepEqual(answerWithCalls(counter, 'normal', 2, 2, 1), [true, true, true, false, false]);
 });
 
-test('16: the call at the limit gives a name, the one after it the notice', () => {
-    const chat = [userSays, calls('ours', 'theirs'), said('Ann'), calls('ours')];
-    const mayName = createReplyLimiter('ours');
-    assert.equal(mayName(chat, 'Ann', 3), true);
-    chat.push(calls('ours'));
-    assert.equal(mayName(chat, 'Ann', 3), false);
+test('16: the same speaker\'s next reply starts at 0', () => {
+    const counter = createAnswerCounter();
+    answerWithCalls(counter, 'normal', 3);
+    assert.deepEqual(answerWithCalls(counter, 'normal', 1), [true]);
 });
 
-test('16: the calls of one round count before SillyTavern saves them', () => {
-    const mayName = createReplyLimiter('ours');
-    const chat = [userSays];
-    assert.deepEqual([1, 2, 3, 4].map(() => mayName(chat, 'Ann', 3)), [true, true, true, false]);
-    chat.push(calls('ours', 'ours', 'ours', 'ours'), said('Ann'), { ...userSays });
-    assert.equal(mayName(chat, 'Ann', 3), true, 'a new reply starts at 0');
+test('16: a swipe starts at 0', () => {
+    const counter = createAnswerCounter();
+    answerWithCalls(counter, 'normal', 3);
+    assert.deepEqual(answerWithCalls(counter, 'swipe', 1), [true]);
 });
 
-test('16: calls before the last message that is neither a call nor the speaker\'s own text do not count', () => {
-    const chat = [said('Ann'), calls('ours', 'ours', 'ours'), said('Ann'), userSays, calls('ours', 'ours')];
-    assert.equal(createReplyLimiter('ours')(chat, 'Ann', 3), true);
-    assert.equal(createReplyLimiter('ours')([...chat, said('Ann'), calls('ours')], 'Ann', 3), false, 'text beside calls keeps the count');
-    const hidden = { ...said('Ann'), is_system: true };
-    assert.equal(createReplyLimiter('ours')([calls('ours', 'ours', 'ours'), hidden], 'Ann', 3), true, 'any other message ends the reply');
+test('16: a regenerate starts at 0', () => {
+    const counter = createAnswerCounter();
+    answerWithCalls(counter, 'normal', 3);
+    assert.deepEqual(answerWithCalls(counter, 'regenerate', 1), [true]);
 });
 
-test('16: a group\'s next speaker starts at 0', () => {
-    const chat = [userSays, calls('ours', 'ours', 'ours'), said('Ann')];
-    assert.equal(createReplyLimiter('ours')(chat, 'Bob', 3), true);
-    assert.equal(createReplyLimiter('ours')(chat, 'Ann', 3), false);
+test('16: a continue starts at 0', () => {
+    const counter = createAnswerCounter();
+    answerWithCalls(counter, 'normal', 3);
+    counter.generationStarted('continue', false);
+    assert.equal(counter.mayName(3), true);
+});
+
+test('16: a prompt dry run or a quiet generation between rounds does not end the answer', () => {
+    const counter = createAnswerCounter();
+    counter.generationStarted('normal', false);
+    [1, 2, 3].forEach(() => counter.mayName(3));
+    counter.roundSaved();
+    counter.generationStarted('normal', true);
+    counter.generationStarted('quiet', false);
+    counter.generationStarted('normal', false);
+    assert.equal(counter.mayName(3), false);
 });
 
 test('16: limit 1 and limit 10', () => {
-    const one = createReplyLimiter('ours');
-    assert.deepEqual([one([userSays], 'Ann', 1), one([userSays], 'Ann', 1)], [true, false]);
-    const chat = [userSays, calls(...Array(9).fill('ours'))];
-    const ten = createReplyLimiter('ours');
-    assert.deepEqual([ten(chat, 'Ann', 10), ten(chat, 'Ann', 10)], [true, false]);
+    const one = createAnswerCounter();
+    one.generationStarted('normal', false);
+    assert.deepEqual([one.mayName(1), one.mayName(1)], [true, false]);
+    const ten = createAnswerCounter();
+    ten.generationStarted('normal', false);
+    assert.deepEqual(Array.from({ length: 11 }, () => ten.mayName(10)).slice(9), [true, false]);
 });
 
 test('16: a stored value missing (old settings) means 3', () => {
@@ -548,4 +562,14 @@ test('16: the instructions carry the number set; past it the AI is told to descr
     const notice = JSON.parse(limitAnswer(3));
     assert.equal(notice.first_name, undefined);
     assert.ok(/No more names in this reply.*3 names per reply.*Describe the other people without names/.test(notice.note), notice.note);
+});
+
+test('16: past the limit the instructions, the description and the notice say to describe and call no more', () => {
+    const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
+    const past = 'describe the other people without names and do not call the tool again in this reply';
+    for (const [label, text] of [['advertisement', ad], ['advertisement.js', TOOL_DESCRIPTION], ['notice', JSON.parse(limitAnswer(3)).note]]) {
+        assert.ok(text.toLowerCase().includes(past), label);
+    }
+    assert.ok(!ad.includes('once per character'), 'no call for every character past the limit');
+    assert.ok(ad.includes('Never invent a name yourself'));
 });
