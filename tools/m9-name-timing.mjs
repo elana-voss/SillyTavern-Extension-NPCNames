@@ -21,7 +21,8 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, toolAnswer } from '../advertisement.js';
+import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillLimit, fillTags, toolAnswer } from '../advertisement.js';
+import { DEFAULT_NAMES_PER_REPLY } from '../tool-calls.js';
 import { deriveEnumValues, pickName } from '../picker.js';
 import { arg } from './cli.mjs';
 import { client } from './nanogpt.mjs';
@@ -46,7 +47,12 @@ const enumValues = deriveEnumValues(db.first_names);
 const parameters = buildToolParameters(enumValues);
 const wording = {
     old: { ad: git('assets/advertisement.txt'), description: oldDescription, answer: pick => JSON.stringify(pick) },
-    new: { ad: readFileSync(new URL('assets/advertisement.txt', REPO), 'utf8'), description: TOOL_DESCRIPTION, answer: toolAnswer },
+    // As a user has it by default: names per reply 3, tags off.
+    new: {
+        ad: fillTags(fillLimit(readFileSync(new URL('assets/advertisement.txt', REPO), 'utf8'), DEFAULT_NAMES_PER_REPLY), false),
+        description: fillTags(fillLimit(TOOL_DESCRIPTION, DEFAULT_NAMES_PER_REPLY), false),
+        answer: pick => toolAnswer(pick, false),
+    },
 };
 
 // A long chat: twenty earlier messages of routine station life among the crew already named.

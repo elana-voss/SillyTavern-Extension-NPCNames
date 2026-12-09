@@ -1,5 +1,6 @@
-// Our tool's calls: the chat lines SillyTavern shows for them, and how many names one
-// answer of the AI has had.
+// Our tool's calls: the chat lines SillyTavern shows for them, how many names one answer of
+// the AI has had, and what one call answers.
+import { limitAnswer, toolAnswer } from './advertisement.js';
 
 // Marks the chat lines SillyTavern shows for tool calls. Its manual gives the
 // `toolCall` class for hiding them with CSS; that class is on every tool's
@@ -56,4 +57,17 @@ export function createAnswerCounter() {
             return calls <= limit;
         },
     };
+}
+
+// The tags setting: off unless stored as on, so installs from before it get it off.
+export function readSendTags(value) {
+    return value === true;
+}
+
+// One call of the tool: a name while the answer is within the limit, else the notice. `pick`
+// reads and writes the used names and applies the excluded and taken ones, so past the limit
+// it does not run and they stay as they were.
+export function answerCall(counter, limit, withTags, pick) {
+    if (!counter.mayName(limit)) return limitAnswer(limit);
+    return toolAnswer(pick(), withTags);
 }

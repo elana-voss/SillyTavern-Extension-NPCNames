@@ -1,6 +1,6 @@
 // The extension inside SillyTavern: loads the names and the instructions, registers the tool,
-// puts the instructions before the latest message, the names per reply, and the switch:
-// tickbox, wand menu entry, /npcnames.
+// puts the instructions before the latest message, the names per reply, the tags tickbox, and
+// the switch: tickbox, wand menu entry, /npcnames.
 import {
     extension_settings,
     renderExtensionTemplateAsync,
@@ -14,14 +14,14 @@ import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import { SlashCommandArgument } from '../../../slash-commands/SlashCommandArgument.js';
 import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
 import { pickName, deriveEnumValues, excludedKeys, readUsed, withoutNames } from './picker.js';
-import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillLimit, injectBeforeLatest, limitAnswer, toolAnswer } from './advertisement.js';
+import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillLimit, fillTags, injectBeforeLatest } from './advertisement.js';
 import { isInstalledIn } from './install.js';
-import { DEFAULT_NAMES_PER_REPLY, createAnswerCounter, markToolCallLines, readNamesPerReply } from './tool-calls.js';
+import { DEFAULT_NAMES_PER_REPLY, answerCall, createAnswerCounter, markToolCallLines, readNamesPerReply, readSendTags } from './tool-calls.js';
 
 const MODULE = 'npcNames';
 const EXT_DIR = 'third-party/SillyTavern-Extension-NPCNames';
 const LOG_TAG = '[NPCNames]';
-const DEFAULT_SETTINGS = { enabled: true, debugLog: false, showToolCalls: false, excludedNames: '', namesPerReply: DEFAULT_NAMES_PER_REPLY };
+const DEFAULT_SETTINGS = { enabled: true, debugLog: false, showToolCalls: false, excludedNames: '', namesPerReply: DEFAULT_NAMES_PER_REPLY, sendTags: false };
 // Matches ST's own noToolCallTypes in tool-calling.js: generation types
 // where tool calls are blocked, so injecting the advertisement on these
 // would just be wasted context.
@@ -35,6 +35,15 @@ const answer = createAnswerCounter();
 
 function namesPerReply() {
     return readNamesPerReply(extension_settings[MODULE].namesPerReply);
+}
+
+function sendTags() {
+    return readSendTags(extension_settings[MODULE].sendTags);
+}
+
+// The instructions or the tool's description with the settings in place.
+function withSettings(text) {
+    return fillTags(fillLimit(text, namesPerReply()), sendTags());
 }
 
 function loadSettings() {
@@ -83,7 +92,7 @@ function registerTool() {
     ToolManager.registerFunctionTool({
         name: TOOL_NAME,
         displayName: 'Suggest NPC Name',
-        description: fillLimit(TOOL_DESCRIPTION, namesPerReply()),
+        description: withSettings(TOOL_DESCRIPTION),
         parameters: buildToolParameters(enumValues),
         shouldRegister: async () =>
             extension_settings[MODULE].enabled
@@ -93,15 +102,15 @@ function registerTool() {
                 if (extension_settings[MODULE].debugLog) {
                     console.log(LOG_TAG, 'args:', args);
                 }
-                if (!answer.mayName(namesPerReply())) {
-                    if (extension_settings[MODULE].debugLog) console.log(LOG_TAG, 'names per reply reached');
-                    return limitAnswer(namesPerReply());
-                }
-                const pick = callPicker(args);
-                if (extension_settings[MODULE].debugLog) {
-                    console.log(LOG_TAG, 'pick:', pick);
-                }
-                return toolAnswer(pick);
+                let named = false;
+                const text = answerCall(answer, namesPerReply(), sendTags(), () => {
+                    named = true;
+                    const pick = callPicker(args);
+                    if (extension_settings[MODULE].debugLog) console.log(LOG_TAG, 'pick:', pick);
+                    return pick;
+                });
+                if (!named && extension_settings[MODULE].debugLog) console.log(LOG_TAG, 'names per reply reached');
+                return text;
             } catch (e) {
                 console.error(LOG_TAG, 'action error:', e);
                 return JSON.stringify({ error: e.message });
@@ -173,7 +182,7 @@ globalThis.NPCNamesInjectAdvertisement = function (chat, _contextSize, _abort, t
     if (!advertisement) return;
     if (!ToolManager.isToolCallingSupported()) return;
     if (SKIP_INTERCEPTOR_TYPES.has(type)) return;
-    injectBeforeLatest(chat, fillLimit(advertisement, namesPerReply()), selected_group ? name1 : null);
+    injectBeforeLatest(chat, withSettings(advertisement), selected_group ? name1 : null);
 };
 
 function bindSettingCheckbox(selector, key, sideEffect) {
@@ -281,6 +290,10 @@ jQuery(async () => {
     bindSettingCheckbox('#npc_names_debug', 'debugLog');
     bindSettingCheckbox('#npc_names_show_tool_calls', 'showToolCalls', applyToolCallVisibility);
     bindNamesPerReply();
+    // The tool's description says whether tags come back, so the tool is registered again.
+    bindSettingCheckbox('#npc_names_send_tags', 'sendTags', () => {
+        if (extension_settings[MODULE].enabled) registerTool();
+    });
     $('#npc_names_excluded').val(extension_settings[MODULE].excludedNames).on('input', function () {
         extension_settings[MODULE].excludedNames = String($(this).val());
         saveSettingsDebounced();

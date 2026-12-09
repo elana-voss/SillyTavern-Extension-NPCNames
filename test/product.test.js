@@ -1,9 +1,9 @@
 // The extension's own modules: the pick, what the AI is told, the tool-call lines and names per reply.
 import { test } from 'node:test';
 import { excludedKeys, pickName, readUsed, withoutNames } from '../picker.js';
-import { LIMIT_MARK, REVEAL_NOTE, TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillLimit, injectBeforeLatest, limitAnswer, toolAnswer } from '../advertisement.js';
+import { LIMIT_MARK, REVEAL_NOTE, TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillLimit, fillTags, injectBeforeLatest, limitAnswer, toolAnswer } from '../advertisement.js';
 import { isInstalledIn } from '../install.js';
-import { DEFAULT_NAMES_PER_REPLY, HIDDEN_TOOL_CALL_CLASS, createAnswerCounter, markToolCallLines, readNamesPerReply } from '../tool-calls.js';
+import { DEFAULT_NAMES_PER_REPLY, HIDDEN_TOOL_CALL_CLASS, answerCall, createAnswerCounter, markToolCallLines, readNamesPerReply, readSendTags } from '../tool-calls.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeEntry, makeSurname, fixedRng, pickFresh, ROOT } from './helpers.js';
@@ -321,7 +321,8 @@ test('the AI calls the tool when a name is learned, not when a character arrives
 
 test('R13: the tool\'s answer keeps the name the narrator\'s until the user\'s character hears or reads it', () => {
     const pick = { first_name: 'Ana', last_name: 'Lima', age: ['adult'] };
-    assert.deepEqual(JSON.parse(toolAnswer(pick)), { ...pick, reveal: REVEAL_NOTE });
+    assert.deepEqual(JSON.parse(toolAnswer(pick, true)), { ...pick, reveal: REVEAL_NOTE });
+    assert.deepEqual(JSON.parse(toolAnswer(pick, false)), { first_name: 'Ana', last_name: 'Lima', reveal: REVEAL_NOTE });
     assert.ok(/narrator's knowledge.*only once the user's character hears or reads it.*card or the user's instructions/.test(REVEAL_NOTE), REVEAL_NOTE);
     const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
     assert.ok(ad.includes('`reveal`'), 'the instructions name the field');
@@ -572,4 +573,72 @@ test('16: past the limit the instructions, the description and the notice say to
     }
     assert.ok(!ad.includes('once per character'), 'no call for every character past the limit');
     assert.ok(ad.includes('Never invent a name yourself'));
+});
+
+test('16: earlier rounds of the same answer count, with the speaker\'s saved text between, up to 5 rounds', () => {
+    // A round's text is saved as a message (no GENERATION_STARTED); only the events counted here move the count.
+    const counter = createAnswerCounter();
+    assert.deepEqual(answerWithCalls(counter, 'normal', 1, 1, 1, 1, 1), [true, true, true, false, false]);
+});
+
+test('16: another character\'s answer starts at 0', () => {
+    // A group's next speaker is generated as type normal (group-chats.js generateGroupWrapper).
+    const counter = createAnswerCounter();
+    answerWithCalls(counter, 'normal', 2, 2);
+    assert.deepEqual(answerWithCalls(counter, 'normal', 1), [true]);
+});
+
+test('16: a call past the limit gives the notice and leaves the used, excluded and taken names untouched', () => {
+    const counter = createAnswerCounter();
+    counter.generationStarted('normal', false);
+    let picks = 0;
+    const pick = () => { picks += 1; return { first_name: 'Aiko', gender: 'female' }; };
+    const answers = [1, 2].map(() => answerCall(counter, 1, false, pick));
+    assert.equal(JSON.parse(answers[0]).first_name, 'Aiko');
+    assert.deepEqual(JSON.parse(answers[1]), JSON.parse(limitAnswer(1)));
+    assert.equal(picks, 1, 'the picker, which reads and writes those names, ran only for the name given');
+});
+
+const TAGGED_PICK = {
+    first_name: 'Aiko', gender: 'female', language_ethnicity: 'japanese', race: 'human', age: ['adult'], era: ['modern'],
+    role: ['neutral'], intelligence: 'average', allure: 'pretty', commonness: 'common', genre: [], themes: ['floral'],
+    last_name: 'Sato', last_name_role: ['neutral'], last_name_allure: 'pleasant', last_name_commonness: 'common',
+    last_name_genre: [], last_name_themes: [], mythology: 'japanese', relaxed_filters: ['era'],
+};
+
+test('16: tags off, the answer holds the names, the gender, relaxed_filters and the reveal note only', () => {
+    assert.deepEqual(JSON.parse(toolAnswer(TAGGED_PICK, false)), {
+        first_name: 'Aiko', last_name: 'Sato', gender: 'female', relaxed_filters: ['era'], reveal: REVEAL_NOTE,
+    });
+    assert.deepEqual(Object.keys(JSON.parse(toolAnswer({ first_name: 'Aiko', gender: 'female', race: 'human' }, false))),
+        ['first_name', 'gender', 'reveal'], 'no last_name or relaxed_filters when the pick has none');
+});
+
+test('16: tags on, the answer is the whole pick with the reveal note', () => {
+    assert.equal(toolAnswer(TAGGED_PICK, true), JSON.stringify({ ...TAGGED_PICK, reveal: REVEAL_NOTE }));
+});
+
+test('16: a stored tags setting missing (old settings) means off', () => {
+    assert.equal(readSendTags(undefined), false);
+    assert.equal(readSendTags(true), true);
+});
+
+test('16: the instructions and TOOL_DESCRIPTION follow the tags tickbox; relaxed_filters, gender and last_name sentences stay', () => {
+    const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
+    const tagLines = ['`intelligence` and `allure` describe how the name itself sounds', 'The `last_name_*` keys', 'The other fields describe'];
+    const kept = ['`relaxed_filters` is present', '`gender` is the gender the name is given for', 'come with no `last_name`', 'Never invent a name yourself'];
+    const on = fillTags(ad, true);
+    const off = fillTags(ad, false);
+    for (const [label, text] of [['on', on], ['off', off]]) {
+        assert.ok(!/\[\/?tags\]/.test(text), `${label}: no marker left`);
+        for (const line of kept) assert.ok(text.includes(line), `${label}: ${line}`);
+    }
+    for (const line of tagLines) {
+        assert.ok(on.includes(line), `on: ${line}`);
+        assert.ok(!off.includes(line), `off: ${line}`);
+    }
+    assert.ok(off.includes('given for.\n\n- `relaxed_filters`'), 'off: relaxed_filters follows the answer\'s paragraph');
+    assert.ok(fillTags(TOOL_DESCRIPTION, true).includes('and classification tags (era, role, intelligence, allure, etc).'));
+    assert.ok(!fillTags(TOOL_DESCRIPTION, false).includes('classification tags'));
+    assert.ok(fillTags(TOOL_DESCRIPTION, false).includes('where the culture has surnames. Do NOT invent'));
 });

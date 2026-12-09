@@ -1,20 +1,23 @@
 // What the AI is told about the tool: its name, description and parameters, the
 // instructions placed in the chat (their culture list filled from the data, the names
-// per reply from the setting), and the tool's answer: the name with its note on when it
-// may be revealed, or past the limit a notice.
+// per reply and the tags from the settings), and the tool's answer: the name with its note on
+// when it may be revealed, its tags when the setting sends them, or past the limit a notice.
 
 export const TOOL_NAME = 'suggest_npc_name';
 
 export const TOOL_DESCRIPTION =
-    `Settle a new character's name: call ${TOOL_NAME}, with filters that fit the character as already established, at the latest before the reply in which their name first appears. An earlier call is fine if you keep the name back: it is the narrator's until the user's character hears or reads it (someone says it, it is written somewhere visible); until then, describe them. Name only a character who speaks or matters to the scene; a crowd or a group stays unnamed. At most %LIMIT% names per reply; past that, describe the other people without names and do not call the tool again in this reply. Returns a curated first name, with a last name where the culture has surnames, and classification tags (era, role, intelligence, allure, etc). Do NOT invent names yourself. Pass race: human for every person; race: mythical only for a god, spirit or monster; race: elf, race: dwarf or race: dragon for those; a mythology filter goes with race: mythical, never human. Pass commonness only when the story calls for it; otherwise leave it out. Pass role, intelligence, allure and themes only when the story calls for a name that sounds so; otherwise leave them out.`;
+    `Settle a new character's name: call ${TOOL_NAME}, with filters that fit the character as already established, at the latest before the reply in which their name first appears. An earlier call is fine if you keep the name back: it is the narrator's until the user's character hears or reads it (someone says it, it is written somewhere visible); until then, describe them. Name only a character who speaks or matters to the scene; a crowd or a group stays unnamed. At most %LIMIT% names per reply; past that, describe the other people without names and do not call the tool again in this reply. Returns a curated first name, with a last name where the culture has surnames[tags], and classification tags (era, role, intelligence, allure, etc)[/tags]. Do NOT invent names yourself. Pass race: human for every person; race: mythical only for a god, spirit or monster; race: elf, race: dwarf or race: dragon for those; a mythology filter goes with race: mythical, never human. Pass commonness only when the story calls for it; otherwise leave it out. Pass role, intelligence, allure and themes only when the story calls for a name that sounds so; otherwise leave them out.`;
 
 // Sent with every name: the last thing the AI reads before it writes on.
 export const REVEAL_NOTE =
     "The narrator's knowledge: write this name only once the user's character hears or reads it (someone says it, it is written somewhere visible), unless the card or the user's instructions say how names are revealed; until then, describe this person. In the reply where the name first comes out, the narration keeps describing the person until the line that says or shows it.";
 
-// The tool's answer: the pick and the note.
-export function toolAnswer(pick) {
-    return JSON.stringify({ ...pick, reveal: REVEAL_NOTE });
+// The tool's answer: the pick and the note; without the tags, only the names, the gender and
+// the filters relaxed.
+const UNTAGGED_FIELDS = ['first_name', 'last_name', 'gender', 'relaxed_filters'];
+export function toolAnswer(pick, withTags) {
+    const fields = withTags ? pick : Object.fromEntries(UNTAGGED_FIELDS.filter(key => key in pick).map(key => [key, pick[key]]));
+    return JSON.stringify({ ...fields, reveal: REVEAL_NOTE });
 }
 
 // Past the names per reply: no name, and what the AI does instead.
@@ -28,6 +31,14 @@ export function limitAnswer(limit) {
 export const LIMIT_MARK = '%LIMIT%';
 export function fillLimit(text, limit) {
     return text.replaceAll(LIMIT_MARK, String(limit));
+}
+
+// The instructions and the tool's description, with or without what they say of the answer's
+// tags: the text between [tags] and [/tags] (a marker alone on its line takes the line).
+const TAGS_BLOCK = /\[tags\][\s\S]*?\[\/tags\]\r?\n?/g;
+const TAGS_MARKER = /\[\/?tags\]\r?\n?/g;
+export function fillTags(text, withTags) {
+    return text.replace(withTags ? TAGS_MARKER : TAGS_BLOCK, '');
 }
 
 // The instructions, with the cultures the data holds in place of CULTURES_MARK.
