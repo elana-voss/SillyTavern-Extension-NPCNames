@@ -23,18 +23,23 @@ export function toolAnswer(pick, withTags) {
 // Past the names per reply: no name, and what the AI does instead.
 export function limitAnswer(limit) {
     return JSON.stringify({
-        note: `No more names in this reply: the limit of ${limit} names per reply is reached. Describe the other people without names and do not call the tool again in this reply.`,
+        note: `No more names in this reply: the limit of ${namesCount(limit)} per reply is reached. Describe the other people without names and do not call the tool again in this reply.`,
     });
 }
 
+// "1 name", "2 names".
+function namesCount(limit) {
+    return `${limit} ${limit === 1 ? 'name' : 'names'}`;
+}
+
 // The instructions or the tool's description with the settings in place: the names per reply
-// for LIMIT_MARK, and what they say of the answer's tags (the text between [tags] and [/tags];
+// for LIMIT_MARK ("%LIMIT% names" read as "1 name" at 1), and what they say of the answer's tags (the text between [tags] and [/tags];
 // a marker alone on its line takes the line) kept or left out.
 const LIMIT_MARK = '%LIMIT%';
 const TAGS_BLOCK = /\[tags\][\s\S]*?\[\/tags\]\r?\n?/g;
 const TAGS_MARKER = /\[\/?tags\]\r?\n?/g;
 export function fillSettings(text, limit, withTags) {
-    return text.replaceAll(LIMIT_MARK, String(limit)).replace(withTags ? TAGS_MARKER : TAGS_BLOCK, '');
+    return text.replaceAll(`${LIMIT_MARK} names`, namesCount(limit)).replaceAll(LIMIT_MARK, String(limit)).replace(withTags ? TAGS_MARKER : TAGS_BLOCK, '');
 }
 
 // The instructions, with the cultures the data holds in place of CULTURES_MARK.

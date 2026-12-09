@@ -37,6 +37,15 @@ function namesPerReply() {
     return readNamesPerReply(extension_settings[MODULE].namesPerReply);
 }
 
+// Whether an answer of the AI is being generated, so a call is one of its tool rounds. SillyTavern
+// marks the body `data-generating` from the start of a generation's request until it ends,
+// across all its tool rounds (script.js deactivateSendButtons, activateSendButtons); a
+// /tools-invoke, typed or from a Quick Reply, runs while it is unmarked (its command runs before
+// the mark, script.js Generate).
+function isAnswerRunning() {
+    return document.body.dataset.generating === 'true';
+}
+
 function sendTags() {
     return readSendTags(extension_settings[MODULE].sendTags);
 }
@@ -108,7 +117,7 @@ function registerTool() {
                     const pick = callPicker(args);
                     if (extension_settings[MODULE].debugLog) console.log(LOG_TAG, 'pick:', pick);
                     return pick;
-                });
+                }, isAnswerRunning());
                 if (!named && extension_settings[MODULE].debugLog) console.log(LOG_TAG, 'names per reply reached');
                 return text;
             } catch (e) {
@@ -195,8 +204,8 @@ function bindSettingCheckbox(selector, key, sideEffect) {
         });
 }
 
-// The slider and the number box beside it, as SillyTavern lays out its own number settings;
-// the box takes only whole numbers 1 to 10 and both show the stored value. The tool's
+// The slider and the number box beside it, as SillyTavern lays out its own number settings
+// (the box under our own class, out of reach of SillyTavern's handlers, style.css); the box takes only whole numbers 1 to 10 and both show the stored value. The tool's
 // description carries the number, so the tool is registered again. While the box is typed in
 // it is left as typed; once it is left, it shows the value kept.
 function bindNamesPerReply() {

@@ -481,18 +481,25 @@ test('R15-1: a class the list empties relaxes; a culture whose surnames it empti
 // Milestone 16: names per reply, counted per answer of the AI. SillyTavern (script.js,
 // tool-calling.js) emits GENERATION_STARTED for every generation, TOOL_CALLS_PERFORMED when it
 // saves a round's calls, and then starts the answer's next round as a new generation.
+const AIKO = () => ({ first_name: 'Aiko', gender: 'female' });
+
+// One call of the tool inside an answer of the AI: whether it gave a name.
+function named(counter, limit) {
+    return 'first_name' in JSON.parse(answerCall(counter, limit, false, AIKO));
+}
+
 function answerWithCalls(counter, type, ...rounds) {
     const results = [];
     counter.generationStarted(type, false);
     for (const calls of rounds) {
-        for (let i = 0; i < calls; i++) results.push(counter.mayName(3));
+        for (let i = 0; i < calls; i++) results.push(named(counter, 3));
         counter.roundSaved();
         counter.generationStarted('normal', false);
     }
     return results;
 }
 
-test('16: the calls of one answer count across its rounds; each call counts', () => {
+test('16: the calls of one answer count across its rounds; each name given counts', () => {
     const counter = createAnswerCounter();
     assert.deepEqual(answerWithCalls(counter, 'normal', 2, 2, 1), [true, true, true, false, false]);
 });
@@ -519,27 +526,27 @@ test('16: a continue starts at 0', () => {
     const counter = createAnswerCounter();
     answerWithCalls(counter, 'normal', 3);
     counter.generationStarted('continue', false);
-    assert.equal(counter.mayName(3), true);
+    assert.equal(named(counter, 3), true);
 });
 
 test('16: a prompt dry run or a quiet generation between rounds does not end the answer', () => {
     const counter = createAnswerCounter();
     counter.generationStarted('normal', false);
-    [1, 2, 3].forEach(() => counter.mayName(3));
+    [1, 2, 3].forEach(() => named(counter, 3));
     counter.roundSaved();
     counter.generationStarted('normal', true);
     counter.generationStarted('quiet', false);
     counter.generationStarted('normal', false);
-    assert.equal(counter.mayName(3), false);
+    assert.equal(named(counter, 3), false);
 });
 
 test('16: limit 1 and limit 10', () => {
     const one = createAnswerCounter();
     one.generationStarted('normal', false);
-    assert.deepEqual([one.mayName(1), one.mayName(1)], [true, false]);
+    assert.deepEqual([named(one, 1), named(one, 1)], [true, false]);
     const ten = createAnswerCounter();
     ten.generationStarted('normal', false);
-    assert.deepEqual(Array.from({ length: 11 }, () => ten.mayName(10)).slice(9), [true, false]);
+    assert.deepEqual(Array.from({ length: 11 }, () => named(ten, 10)).slice(9), [true, false]);
 });
 
 test('16: a stored value missing (old settings) or not a number or text means 3', () => {
@@ -597,6 +604,33 @@ test('16: a call past the limit gives the notice and leaves the used, excluded a
     assert.equal(JSON.parse(answers[0]).first_name, 'Aiko');
     assert.deepEqual(JSON.parse(answers[1]), JSON.parse(limitAnswer(1)));
     assert.equal(picks, 1, 'the picker, which reads and writes those names, ran only for the name given');
+});
+
+test('16: a call outside an answer of the AI (/tools-invoke) always gets a name and is not counted', () => {
+    const counter = createAnswerCounter();
+    counter.generationStarted('normal', false);
+    assert.deepEqual([named(counter, 3), named(counter, 3)], [true, true]);
+    const invoked = Array.from({ length: 4 }, () => 'first_name' in JSON.parse(answerCall(counter, 3, false, AIKO, false)));
+    assert.deepEqual(invoked, [true, true, true, true]);
+    assert.deepEqual([named(counter, 3), named(counter, 3)], [true, false], 'the answer still has its third name');
+});
+
+test('16: a call whose pick fails is not counted', () => {
+    const counter = createAnswerCounter();
+    counter.generationStarted('normal', false);
+    assert.throws(() => answerCall(counter, 1, false, () => { throw new Error('No first names to pick from'); }));
+    assert.equal(named(counter, 1), true, 'the retry in the same answer gets a name');
+});
+
+test('16: one name, more names: the limit reads right at 1 in the instructions, the description and the notice', () => {
+    const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
+    for (const [label, text] of [['advertisement', ad], ['advertisement.js', TOOL_DESCRIPTION]]) {
+        assert.ok(fillSettings(text, 1, false).includes('At most 1 name per reply'), label);
+        assert.ok(!fillSettings(text, 1, false).includes('1 names'), label);
+        assert.ok(fillSettings(text, 2, false).includes('At most 2 names per reply'), label);
+    }
+    assert.ok(JSON.parse(limitAnswer(1)).note.includes('the limit of 1 name per reply is reached'));
+    assert.ok(JSON.parse(limitAnswer(2)).note.includes('the limit of 2 names per reply is reached'));
 });
 
 const TAGGED_PICK = {

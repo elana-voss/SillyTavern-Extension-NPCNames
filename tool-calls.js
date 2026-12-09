@@ -37,26 +37,29 @@ export function readNamesPerReply(value, fallback = DEFAULT_NAMES_PER_REPLY) {
 // How many names one answer of the AI has had. SillyTavern (script.js Generate,
 // tool-calling.js saveFunctionToolInvocations) emits GENERATION_STARTED for every generation;
 // after a round of tool calls it saves them, emits TOOL_CALLS_PERFORMED and generates the
-// answer's next round (type normal, up to 5 rounds). So a generation right after a saved
-// round goes on with the answer; any other (a new reply, a swipe, a regenerate, a continue,
-// a group's next speaker) starts a new answer at 0. A prompt dry run and a quiet generation
-// call no tools and leave the count alone.
+// answer's next round (type normal; at most the user's setting `tool_call_recurse_limit`
+// rounds, 5 by default, openai.js). So a generation right after a saved round goes on with the
+// answer; any other (a new reply, a swipe, a regenerate, a continue, a group's next speaker)
+// starts a new answer at 0. A prompt dry run and a quiet generation call no tools and leave
+// the count alone. Only a name given counts.
 export function createAnswerCounter() {
-    let calls = 0;
+    let names = 0;
     let afterRound = false;
     return {
         generationStarted(type, dryRun) {
             if (dryRun || type === 'quiet') return;
-            if (!afterRound) calls = 0;
+            if (!afterRound) names = 0;
             afterRound = false;
         },
         roundSaved() {
             afterRound = true;
         },
-        // Whether this call may give a name, at most `limit` an answer; each call counts.
+        // Whether this answer may have another name, at most `limit`.
         mayName(limit) {
-            calls += 1;
-            return calls <= limit;
+            return names < limit;
+        },
+        nameGiven() {
+            names += 1;
         },
     };
 }
@@ -68,8 +71,13 @@ export function readSendTags(value) {
 
 // One call of the tool: a name while the answer is within the limit, else the notice. `pick`
 // reads and writes the used names and applies the excluded and taken ones, so past the limit
-// it does not run and they stay as they were.
-export function answerCall(counter, limit, withTags, pick) {
+// it does not run and they stay as they were; a pick that throws gives no name and is not
+// counted. A call outside an answer of the AI (`inAnswer` false: SillyTavern's /tools-invoke
+// while no generation runs) always gets a name and is not counted.
+export function answerCall(counter, limit, withTags, pick, inAnswer = true) {
+    if (!inAnswer) return toolAnswer(pick(), withTags);
     if (!counter.mayName(limit)) return limitAnswer(limit);
-    return toolAnswer(pick(), withTags);
+    const text = toolAnswer(pick(), withTags);
+    counter.nameGiven();
+    return text;
 }
