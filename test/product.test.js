@@ -1,7 +1,7 @@
 // The extension's own modules: the pick, what the AI is told, the tool-call lines and names per reply.
 import { test } from 'node:test';
 import { excludedKeys, pickName, readUsed, withoutNames } from '../picker.js';
-import { LIMIT_MARK, REVEAL_NOTE, TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillLimit, fillTags, injectBeforeLatest, limitAnswer, toolAnswer } from '../advertisement.js';
+import { REVEAL_NOTE, TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillSettings, injectBeforeLatest, limitAnswer, toolAnswer } from '../advertisement.js';
 import { isInstalledIn } from '../install.js';
 import { DEFAULT_NAMES_PER_REPLY, HIDDEN_TOOL_CALL_CLASS, answerCall, createAnswerCounter, markToolCallLines, readNamesPerReply, readSendTags } from '../tool-calls.js';
 import assert from 'node:assert/strict';
@@ -556,8 +556,8 @@ test('16: the number box given 0, 11, 2.5 or text keeps a value in 1 to 10', () 
 test('16: the instructions carry the number set; past it the AI is told to describe the rest unnamed', () => {
     const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
     for (const [label, text] of [['advertisement', ad], ['advertisement.js', TOOL_DESCRIPTION]]) {
-        const filled = fillLimit(text, 7);
-        assert.ok(!filled.includes(LIMIT_MARK) && filled.includes('At most 7 names per reply'), label);
+        const filled = fillSettings(text, 7, false);
+        assert.ok(!filled.includes('%LIMIT%') && filled.includes('At most 7 names per reply'), label);
         assert.ok(filled.includes('Name only a character who speaks or matters to the scene; a crowd or a group stays unnamed'), label);
     }
     const notice = JSON.parse(limitAnswer(3));
@@ -627,8 +627,8 @@ test('16: the instructions and TOOL_DESCRIPTION follow the tags tickbox; relaxed
     const ad = readFileSync(new URL('./assets/advertisement.txt', ROOT), 'utf8');
     const tagLines = ['`intelligence` and `allure` describe how the name itself sounds', 'The `last_name_*` keys', 'The other fields describe'];
     const kept = ['`relaxed_filters` is present', '`gender` is the gender the name is given for', 'come with no `last_name`', 'Never invent a name yourself'];
-    const on = fillTags(ad, true);
-    const off = fillTags(ad, false);
+    const on = fillSettings(ad, 3, true);
+    const off = fillSettings(ad, 3, false);
     for (const [label, text] of [['on', on], ['off', off]]) {
         assert.ok(!/\[\/?tags\]/.test(text), `${label}: no marker left`);
         for (const line of kept) assert.ok(text.includes(line), `${label}: ${line}`);
@@ -638,7 +638,7 @@ test('16: the instructions and TOOL_DESCRIPTION follow the tags tickbox; relaxed
         assert.ok(!off.includes(line), `off: ${line}`);
     }
     assert.ok(off.includes('given for.\n\n- `relaxed_filters`'), 'off: relaxed_filters follows the answer\'s paragraph');
-    assert.ok(fillTags(TOOL_DESCRIPTION, true).includes('and classification tags (era, role, intelligence, allure, etc).'));
-    assert.ok(!fillTags(TOOL_DESCRIPTION, false).includes('classification tags'));
-    assert.ok(fillTags(TOOL_DESCRIPTION, false).includes('where the culture has surnames. Do NOT invent'));
+    assert.ok(fillSettings(TOOL_DESCRIPTION, 3, true).includes('and classification tags (era, role, intelligence, allure, etc).'));
+    assert.ok(!fillSettings(TOOL_DESCRIPTION, 3, false).includes('classification tags'));
+    assert.ok(fillSettings(TOOL_DESCRIPTION, 3, false).includes('where the culture has surnames. Do NOT invent'));
 });

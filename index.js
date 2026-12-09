@@ -14,7 +14,7 @@ import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import { SlashCommandArgument } from '../../../slash-commands/SlashCommandArgument.js';
 import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
 import { pickName, deriveEnumValues, excludedKeys, readUsed, withoutNames } from './picker.js';
-import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillLimit, fillTags, injectBeforeLatest } from './advertisement.js';
+import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillSettings, injectBeforeLatest } from './advertisement.js';
 import { isInstalledIn } from './install.js';
 import { DEFAULT_NAMES_PER_REPLY, answerCall, createAnswerCounter, markToolCallLines, readNamesPerReply, readSendTags } from './tool-calls.js';
 
@@ -43,7 +43,7 @@ function sendTags() {
 
 // The instructions or the tool's description with the settings in place.
 function withSettings(text) {
-    return fillTags(fillLimit(text, namesPerReply()), sendTags());
+    return fillSettings(text, namesPerReply(), sendTags());
 }
 
 function loadSettings() {

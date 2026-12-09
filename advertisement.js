@@ -27,18 +27,14 @@ export function limitAnswer(limit) {
     });
 }
 
-// The instructions and the tool's description, with the names per reply in place of LIMIT_MARK.
-export const LIMIT_MARK = '%LIMIT%';
-export function fillLimit(text, limit) {
-    return text.replaceAll(LIMIT_MARK, String(limit));
-}
-
-// The instructions and the tool's description, with or without what they say of the answer's
-// tags: the text between [tags] and [/tags] (a marker alone on its line takes the line).
+// The instructions or the tool's description with the settings in place: the names per reply
+// for LIMIT_MARK, and what they say of the answer's tags (the text between [tags] and [/tags];
+// a marker alone on its line takes the line) kept or left out.
+const LIMIT_MARK = '%LIMIT%';
 const TAGS_BLOCK = /\[tags\][\s\S]*?\[\/tags\]\r?\n?/g;
 const TAGS_MARKER = /\[\/?tags\]\r?\n?/g;
-export function fillTags(text, withTags) {
-    return text.replace(withTags ? TAGS_MARKER : TAGS_BLOCK, '');
+export function fillSettings(text, limit, withTags) {
+    return text.replaceAll(LIMIT_MARK, String(limit)).replace(withTags ? TAGS_MARKER : TAGS_BLOCK, '');
 }
 
 // The instructions, with the cultures the data holds in place of CULTURES_MARK.

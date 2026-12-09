@@ -6,7 +6,8 @@
 // Each chat is sent to nano-gpt as SillyTavern builds it: the card as the system prompt, the
 // greeting and history, the instructions as a system message right before the latest message
 // (advertisement.js), the tool offered with its description and parameters. A tool call is answered
-// by the extension's own picker and the model is asked again, as SillyTavern does. Each chat has two
+// by the extension's own picker (new wording: as the extension answers it, past 3 names in a user turn
+// with the notice) and the model is asked again, as SillyTavern does. Each chat has two
 // user turns: a stranger appears (in the classroom, the user's character watches one), then the user's character
 // asks the stranger's name. As in SillyTavern, {{user}} is the scene's user name and the culture list is filled.
 // Old wording: the instructions, tool description and tool answer at commit 7c1f440 (milestone 12's start; milestone 9
@@ -21,8 +22,8 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillLimit, fillTags, toolAnswer } from '../advertisement.js';
-import { DEFAULT_NAMES_PER_REPLY } from '../tool-calls.js';
+import { TOOL_DESCRIPTION, TOOL_NAME, buildToolParameters, fillAdvertisement, fillSettings } from '../advertisement.js';
+import { DEFAULT_NAMES_PER_REPLY, answerCall, createAnswerCounter } from '../tool-calls.js';
 import { deriveEnumValues, pickName } from '../picker.js';
 import { arg } from './cli.mjs';
 import { client } from './nanogpt.mjs';
@@ -45,13 +46,14 @@ const oldDescription = git('advertisement.js').match(/TOOL_DESCRIPTION =\s*`([^`
 const db = JSON.parse(readFileSync(new URL('data/name_database.tagged.json', REPO), 'utf8'));
 const enumValues = deriveEnumValues(db.first_names);
 const parameters = buildToolParameters(enumValues);
+// A wording's answer to one call: `counter` counts the calls of one answer of the AI, `pick` gives a name.
 const wording = {
-    old: { ad: git('assets/advertisement.txt'), description: oldDescription, answer: pick => JSON.stringify(pick) },
-    // As a user has it by default: names per reply 3, tags off.
+    old: { ad: git('assets/advertisement.txt'), description: oldDescription, answer: (counter, pick) => JSON.stringify(pick()) },
+    // As a user has it by default: names per reply 3, tags off; past the limit the product's notice.
     new: {
-        ad: fillTags(fillLimit(readFileSync(new URL('assets/advertisement.txt', REPO), 'utf8'), DEFAULT_NAMES_PER_REPLY), false),
-        description: fillTags(fillLimit(TOOL_DESCRIPTION, DEFAULT_NAMES_PER_REPLY), false),
-        answer: pick => toolAnswer(pick, false),
+        ad: fillSettings(readFileSync(new URL('assets/advertisement.txt', REPO), 'utf8'), DEFAULT_NAMES_PER_REPLY, false),
+        description: fillSettings(TOOL_DESCRIPTION, DEFAULT_NAMES_PER_REPLY, false),
+        answer: (counter, pick) => answerCall(counter, DEFAULT_NAMES_PER_REPLY, false, pick),
     },
 };
 
@@ -125,10 +127,13 @@ async function complete(body, run) {
 }
 
 // One user turn as SillyTavern runs it: instructions before the latest message, tool calls answered
-// and the model asked again, at most three rounds.
+// and the model asked again, at most three rounds. The turn is one answer of the AI: the new wording's
+// calls past the names per reply get the product's notice and no name.
 async function userTurn(chat, messages, text) {
     messages.push({ role: 'user', content: text });
     const turn = { text: '', calls: [] };
+    const counter = createAnswerCounter(); // counts on over the rounds, as the product's after a saved round
+    counter.generationStarted('normal', false);
     for (let round = 0; round < 3; round++) {
         // A tool call and its answer are one chat item in SillyTavern, so the instructions go before both.
         let at = messages.length - 1;
@@ -149,9 +154,12 @@ async function userTurn(chat, messages, text) {
         for (const call of msg.tool_calls) {
             let filters = {};
             try { filters = JSON.parse(call.function.arguments || '{}'); } catch { /* a malformed call gets no filters, as SillyTavern passes it on */ }
-            const pick = pickName(db.first_names, db.last_names, filters, chat.usedFirst, chat.usedLast, chat.rng);
-            turn.calls.push({ filters, first: pick.first_name, last: pick.last_name ?? '' });
-            messages.push({ role: 'tool', tool_call_id: call.id, content: chat.words.answer(pick) });
+            const pick = () => {
+                const named = pickName(db.first_names, db.last_names, filters, chat.usedFirst, chat.usedLast, chat.rng);
+                turn.calls.push({ filters, first: named.first_name, last: named.last_name ?? '' });
+                return named;
+            };
+            messages.push({ role: 'tool', tool_call_id: call.id, content: chat.words.answer(counter, pick) });
         }
     }
     messages.push({ role: 'assistant', content: turn.text.trim() });
