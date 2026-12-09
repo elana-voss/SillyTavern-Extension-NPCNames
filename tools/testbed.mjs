@@ -341,6 +341,64 @@ async function checkPanel(page, fake, text) {
     }
 }
 
+// The names-per-reply settings in a newly loaded page: the stored values, and each control's fit at each width;
+// the panel has no box for editing the instructions (its one text box is the excluded names).
+async function checkNamesPanel(page) {
+    const { page: second } = await openPage(page.context().browser());
+    try {
+        const shown = await second.evaluate(() => [$('#npc_names_per_reply').val(), $('#npc_names_per_reply_counter').val(),
+            $('#npc_names_send_tags').prop('checked')]);
+        check('names per reply: both settings survive a reload', shown.join() === '7,7,true', shown.join());
+        const ids = ['npc_names_per_reply', 'npc_names_per_reply_counter', 'npc_names_per_reply_hint', 'npc_names_send_tags', 'npc_names_send_tags_hint'];
+        for (const width of [1280, 800, 390]) {
+            await second.setViewportSize({ width, height: 900 });
+            if (width === 1280) {
+                await second.click('#extensions-settings-button .drawer-toggle');
+                await second.click('.npc-names-settings .inline-drawer-toggle');
+            }
+            await second.waitForTimeout(1000);
+            await second.locator('#npc_names_per_reply').scrollIntoViewIfNeeded();
+            const fit = await second.evaluate(ids => {
+                const panel = document.querySelector('.npc-names-settings').getBoundingClientRect();
+                const block = document.getElementById('rm_extensions_block');
+                const out = ids.filter(id => {
+                    const box = document.getElementById(id).getBoundingClientRect();
+                    return box.width === 0 || box.left < panel.left || box.right > panel.right;
+                });
+                return { out, panel: [panel.left, panel.right], page: innerWidth, scroll: block.scrollWidth - block.clientWidth,
+                    editors: document.querySelectorAll('.npc-names-settings textarea, .npc-names-settings [contenteditable]').length };
+            }, ids);
+            check(`names per reply: the controls fit the panel at ${width} px`, fit.out.length === 0 && fit.panel[0] >= 0
+                && fit.panel[1] <= fit.page && fit.scroll <= 0, JSON.stringify(fit));
+            check(`names per reply: no control for editing the instructions at ${width} px`, fit.editors === 1, String(fit.editors));
+            await second.locator('.npc-names-settings').screenshot({ path: join(ROOT, `shot-names-${width}.png`) });
+        }
+    } finally {
+        await second.close();
+    }
+}
+
+// The extension's tool answers in a chat, oldest first, parsed where they are JSON.
+function toolResults(chat) {
+    return chat.flatMap(m => m.tools ?? []).filter(t => t.name === TOOL)
+        .map(t => { try { return JSON.parse(t.result); } catch { return t.result; } });
+}
+
+// The description of the extension's tool in a request's body.
+function toolDescription(body) {
+    return body.tools?.find(t => t.function?.name === TOOL)?.function?.description ?? '';
+}
+
+// Waits until the fake has had `count` requests in all and the send button is back.
+async function settle(page, fake, count) {
+    for (let i = 0; i < 90; i++) {
+        const busy = await page.evaluate(() => document.getElementById('send_but')?.classList.contains('displayNone'));
+        if (fake.requests.length >= count && !busy) break;
+        await page.waitForTimeout(500);
+    }
+    await page.waitForTimeout(300);
+}
+
 const LIVE_MODEL = 'z-ai/glm-5.3-flash';
 // Several cultures and kinds of story, each a new chat with the test bed's card.
 const LIVE_ASKS = [
@@ -380,7 +438,7 @@ const SCENARIOS = {
             await sendLive(page, ask);
             const chat = await chatState(page);
             const invoked = chat.flatMap(m => m.tools ?? []).filter(t => t.name === TOOL);
-            const result = invoked.map(t => { try { return JSON.parse(t.result); } catch { return t.result; } });
+            const result = toolResults(chat);
             const requests = fake.requests.slice(before);
             const reply = chat.at(-1)?.mes ?? '';
             recorded.live.push({
@@ -394,34 +452,51 @@ const SCENARIOS = {
             check(`live: the returned name reached the reply for "${ask.slice(0, 40)}"`, first && reply.includes(first), `${first} | ${reply.slice(0, 200)}`);
         }
     },
-    // Milestone 16: the slider's value is stored, and the fourth call of one reply at the default 3 gets the notice.
+    // Milestone 16: both settings are stored and fit the panel; the slider's number reaches the request; the
+    // fourth call of one reply at 3 gets the notice and a swipe after it a name; the answer follows the tags tickbox.
     async 'names-per-reply'({ page, fake }) {
         await configure(page, fake.port, {});
         const saved = page.waitForResponse(r => r.url().includes('/api/settings/save'), { timeout: 10000 });
-        await page.evaluate(() => $('#npc_names_per_reply_counter').val('7').trigger('change'));
+        await page.evaluate(() => {
+            $('#npc_names_per_reply_counter').val('7').trigger('change');
+            $('#npc_names_send_tags').prop('checked', true).trigger('change');
+        });
         await saved;
-        const { page: second } = await openPage(page.context().browser());
-        try {
-            const shown = await second.evaluate(() => [$('#npc_names_per_reply').val(), $('#npc_names_per_reply_counter').val()]);
-            check('names per reply: the setting survives a reload', shown.join() === '7,7', shown.join());
-        } finally {
-            await second.close();
-        }
-        await page.evaluate(() => $('#npc_names_per_reply_counter').val('3').trigger('change'));
+        await checkNamesPanel(page);
+        // The slider moved as a user drags it: 7 to 3.
+        await page.evaluate(() => $('#npc_names_per_reply').val('3').trigger('input'));
         await newChat(page);
         fake.callsPerReply = 4;
         try {
             const requests = await send(page, fake);
-            const results = (await chatState(page)).flatMap(m => m.tools ?? []).filter(t => t.name === TOOL)
-                .map(t => { try { return JSON.parse(t.result); } catch { return t.result; } });
+            const results = toolResults(await chatState(page));
             const named = results.map(r => !!r?.first_name);
-            check('names per reply: four calls in one reply at the default 3', results.length === 4, JSON.stringify(results).slice(0, 300));
+            check('names per reply: four calls in one reply at 3', results.length === 4, JSON.stringify(results).slice(0, 300));
             check('names per reply: the first three give a name, the fourth the notice', named.join() === 'true,true,true,false'
                 && /No more names in this reply/.test(results[3]?.note), JSON.stringify(results[3]));
-            check('names per reply: the instructions carry the number', requests.some(r => JSON.stringify(r.body).includes('At most 3 names per reply')));
+            const body = requests[0]?.body ?? {};
+            check('names per reply: the moved slider reaches the instructions', JSON.stringify(body.messages ?? '').includes('At most 3 names per reply'));
+            check('names per reply: the moved slider reaches the tool description', toolDescription(body).includes('At most 3 names per reply'));
+            check('tags on: the answer holds the tags', results[0]?.era !== undefined, JSON.stringify(results[0]));
+            check('tags on: the tool description names the tags', toolDescription(body).includes('classification tags'));
+            // A swipe of the reply after the notice: the count starts again, so its call gets a name.
+            fake.callsPerReply = 5;
+            const before = fake.requests.length;
+            await page.evaluate(() => $('#chat .last_mes .swipe_right').trigger('click'));
+            await settle(page, fake, before + 2);
+            const swiped = toolResults(await chatState(page));
+            check('names per reply: a swipe after the notice gets a name', !!swiped.at(-1)?.first_name && swiped.length > 4,
+                JSON.stringify(swiped.slice(4)).slice(0, 300));
         } finally {
             fake.callsPerReply = 1;
         }
+        await page.evaluate(() => $('#npc_names_send_tags').prop('checked', false).trigger('change'));
+        await newChat(page);
+        const requests = await send(page, fake);
+        const [answer] = toolResults(await chatState(page));
+        check('tags off: the answer holds names, gender and the reveal note only', !!answer?.first_name
+            && Object.keys(answer).every(k => ['first_name', 'last_name', 'gender', 'relaxed_filters', 'reveal'].includes(k)), JSON.stringify(answer));
+        check('tags off: the tool description leaves the tags out', !toolDescription(requests[0]?.body ?? {}).includes('classification tags'));
     },
     async openai({ page, fake }) {
         await configure(page, fake.port, {});
