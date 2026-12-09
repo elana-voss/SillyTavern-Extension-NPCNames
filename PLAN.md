@@ -51,7 +51,7 @@ Run by the skill software-project. Every token figure is Claude's estimate (inpu
 | 13 | Names made from syllables: investigation and evaluation only, nothing built; findings put to the owner (the two sources, their licences, sample names judged against R2's "real world names") | R14 | To do | Medium | 2M | 0 | |
 | 14 | Feedback on names and reveals | R2, R4, R10, R12, R13, R15 | Done | | 10M | 0.22M | Claude 6.8M (four Opus 5.5 medium build agents 3.6M; Fable 5.2 medium: options 0.35M, plan review 0.95M, the review the owner ordered 1.88M), nano-gpt 0.566M; no code review of its own (about 100 product lines) |
 | 15 | Unisex names | R2, R4, R5, R16 | Done | | 10M | 0.5M | Claude 6.4M (four Opus 5.5 medium build agents 5.6M; Fable 5.2 medium: plan review 0.41M, names review 0.44M), nano-gpt 0.327M; 167 names that Fable 5.2 medium judged given to both sexes, in 21 cultures, 36 held ones given for all three genders; no code review (24 product lines) |
-| 16 | At most a set number of names per reply, instructions that leave a crowd unnamed, and the tags tickbox | R2, R4, R10, R13, R15, R16, R17 | In progress | High | | 0.3M (the owner's cap: 5M) | |
+| 16 | At most a set number of names per reply, instructions that leave a crowd unnamed, and the tags tickbox | R2, R4, R10, R13, R15, R16, R17 | In progress | High | | 0.75M (the owner's cap: 5M) | |
 | | Total | | | | 126.5M | 7.28M | |
 
 Each milestone ends with `npm test` passing and the extension working on the test bed.
@@ -89,7 +89,7 @@ Each milestone ends with `npm test` passing and the extension working on the tes
   - Instructions: carry the number set; the crowd-stays-unnamed sentence is in; the R13 and R15 sentences and "Never invent a name yourself" are unchanged.
   - Tags: off gives no tag field but the names, gender, `relaxed_filters` and reveal note; on gives today's answer; missing setting means off; the instructions and `TOOL_DESCRIPTION` follow the tickbox.
   - Test bed, in SillyTavern itself: both settings survive a reload; the fourth call in an answer at the default gets the notice, and a swipe after it gets a name; the answer follows the tags tickbox; settings fit at 390, 800 and 1280 px; no control for editing the instructions.
-- Live check, once, with the finished code (about 0.3M nano-gpt input, Claude's estimate from milestone 12's 0.22M for 20 chats; the owner, 2026-12-09: "yes, up to 5 m illion nano-gpt tokens"): a crowd scene on the four models of milestone 12, counting the calls, the calls after a notice, the rounds and the answer's tokens; and milestone 12's four scenes with tools/m9-name-timing.mjs, so an early name after the rewording shows (R10, R13).
+- Live check, once, with the finished code (about 0.75M nano-gpt input, Claude's estimate from the stored chats, about 11.5k each, with 2 runs of 5 scenes, the crowd and 5 rounds added; the owner, 2026-12-09: "yes, up to 5 m illion nano-gpt tokens"): a crowd scene on the four models of milestone 12, counting the calls, the calls after a notice, the rounds and the answer's tokens; and milestone 12's four scenes with tools/m9-name-timing.mjs, so an early name after the rewording shows (R10, R13).
 - Plan reviews: Fable 5.2 medium twice on 2026-12-09 (the second after the change, the owner: "if the milestone got changed: it needs to get reviewed again."); the audit the owner asked for (Fable 5.2 medium) found the per-answer count defect and the old last paragraph, both fixed in 45f964d.
 
 ### Review (Fable 5.2 medium, 1ce6eec..83869e4, two parts; no must fix)
