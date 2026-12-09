@@ -25,9 +25,11 @@ export const DEFAULT_NAMES_PER_REPLY = 3;
 const MIN_NAMES_PER_REPLY = 1;
 const MAX_NAMES_PER_REPLY = 10;
 
-// The setting as a whole number from 1 to 10; anything not a number keeps `fallback`.
+// The setting as a whole number from 1 to 10; anything not a number, or text not holding
+// one, keeps `fallback` (a stored null, true or list is not coerced).
 export function readNamesPerReply(value, fallback = DEFAULT_NAMES_PER_REPLY) {
-    const number = typeof value === 'string' && value.trim() === '' ? NaN : Number(value);
+    const number = typeof value === 'number' ? value
+        : typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN;
     if (!Number.isFinite(number)) return fallback;
     return Math.min(MAX_NAMES_PER_REPLY, Math.max(MIN_NAMES_PER_REPLY, Math.round(number)));
 }

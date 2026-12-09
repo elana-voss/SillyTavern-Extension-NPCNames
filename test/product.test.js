@@ -542,9 +542,9 @@ test('16: limit 1 and limit 10', () => {
     assert.deepEqual(Array.from({ length: 11 }, () => ten.mayName(10)).slice(9), [true, false]);
 });
 
-test('16: a stored value missing (old settings) means 3', () => {
+test('16: a stored value missing (old settings) or not a number or text means 3', () => {
     assert.equal(DEFAULT_NAMES_PER_REPLY, 3);
-    assert.equal(readNamesPerReply(undefined), 3);
+    assert.deepEqual([undefined, null, false, true, [], [5], {}].map(value => readNamesPerReply(value)), [3, 3, 3, 3, 3, 3, 3]);
 });
 
 test('16: the number box given 0, 11, 2.5 or text keeps a value in 1 to 10', () => {
